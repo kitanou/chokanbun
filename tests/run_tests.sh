@@ -1022,19 +1022,19 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- M7a: イベント管理 (1.7) 漢令 192〜211 -----------------------------------
         EV_N="$(grep -ac '^件試 ' "$KLOG" 2>/dev/null)"
         EV_BAD="$(grep -a '^件試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${EV_N:-0}" -eq 73 ] && [ "${EV_BAD:-1}" -eq 0 ]; then
+        if [ "${EV_N:-0}" -eq 82 ] && [ "${EV_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 イベント管理 (get_evt・put_evt・clr_evt・get_pdp・set_pdp・get_etm・get_kmp・chg_emk・set_krp・get_krp・set_krm・get_krm・get_kid・get_ktb・set_ktb・chg_pda・sig_buz・ctl_buz・req_evt・las_evt の ${EV_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 イベント管理 (項目=${EV_N:-0}/73、失敗=${EV_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 イベント管理 (項目=${EV_N:-0}/82、失敗=${EV_BAD:-?})"
             grep -a '^件試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- M7b: デバイス管理 (1.8) 漢令 212〜220 -----------------------------------
         DV_N="$(grep -ac '^設試 ' "$KLOG" 2>/dev/null)"
         DV_BAD="$(grep -a '^設試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${DV_N:-0}" -eq 97 ] && [ "${DV_BAD:-1}" -eq 0 ]; then
+        if [ "${DV_N:-0}" -eq 107 ] && [ "${DV_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 デバイス管理 (opn_dev・cls_dev・rea_dev・wri_dev・chg_dmd・dev_sts・get_dev・lst_dev・sus_dev の ${DV_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 デバイス管理 (項目=${DV_N:-0}/97、失敗=${DV_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 デバイス管理 (項目=${DV_N:-0}/107、失敗=${DV_BAD:-?})"
             grep -a '^設試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- vda (virtio-blk): QEMU が終わったあとのディスクイメージに、書いた区画が届いている ----
