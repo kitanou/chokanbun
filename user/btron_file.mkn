@@ -2522,5 +2522,26 @@
     行「BTRON削除」以(0, 緩甲, 1)
     置「失」為 失 加 呼「判定」以(取址(『書込不可のファイルは chg_fmd・chg_ftm・chg_fpw が ER_RONLY、chg_fat の F_RSTRONLY は通る』), 長度(『書込不可のファイルは chg_fmd・chg_ftm・chg_fpw が ER_RONLY、chg_fat の F_RSTRONLY は通る』), 呼「等」以(台属, 0) 位與 呼「等」以(台様禁, 「ER_RONLY」) 位與 呼「等」以(台時禁, 「ER_RONLY」) 位與 呼「等」以(台鍵禁, 「ER_RONLY」) 位與 呼「等」以(台解, 0))
 
+    註 引数・番地・存在の誤り (1.6)
+    行「根取」以(緩根)
+    設「台誤記」之無符六四 為 呼「作」以(緩根, 取址(『ez』), 2, 0)
+    行「鎖写」以(緩乙, 緩出)
+    設「台型誤」之無符六四 為 呼「挿入」以(台誤記, 取址(『a』), 1, 32, 0)
+    設「台解誤」之無符六四 為 呼「BTRON録解像」以(31, 1)
+    行「BTRON閉」以(台誤記)
+    設「台検誤」之無符六四 為 呼「BTRON検」以(悪番地, 「F_READ」, 0)
+    行「鎖写」以(緩甲, 緩乙)
+    行「W置」以(緩甲 加 40, 0x7777)
+    設「台時無」之無符六四 為 呼「BTRON時変」以(緩甲, 0)
+    行「BTRON削除」以(緩根, 緩乙, 1)
+    置「失」為 失 加 呼「判定」以(取址(『ins_rec の型 32 は ER_PAR、ump_rec の無い記述子は ER_FD、chk_fil の番地不正は ER_ADR、chg_ftm の無いファイルは ER_NOEXS』), 長度(『ins_rec の型 32 は ER_PAR、ump_rec の無い記述子は ER_FD、chk_fil の番地不正は ER_ADR、chg_ftm の無いファイルは ER_NOEXS』), 呼「等」以(台型誤, 「ER_PAR」) 位與 呼「等」以(台解誤, 「ER_FD」) 位與 呼「等」以(台検誤, 「ER_ADR」) 位與 呼「等」以(台時無, 「ER_NOEXS」))
+    設「台覧誤」之無符六四 為 呼「BTRON接続一覧」以(緩覧, 0)
+    設「台覧無」之無符六四 為 呼「BTRON接続一覧」以(呼「TC作」以(緩覧, 取址(『NOFS』), 4), 0xFFFFFFFFFFFFFFFF)
+    設「台名長」之無符六四 為 呼「BTRONリンク取」以(呼「路」以(取址(『RAM/abcdefghijklmnopqrstu』), 25), 緩鎖, 「F_NORM」)
+    行「BTRON作業変」以(0)
+    設「台作無」之無符六四 為 呼「BTRONリンク取」以(0, 緩鎖, 「F_NORM」)
+    行「BTRON作業変」以(緩根)
+    置「失」為 失 加 呼「判定」以(取址(『lst_fls の cnt 0 は ER_PAR・接続されていない名前の F_GETDEV は ER_NOFS、get_lnk の 21 文字の名前は ER_FNAME、chg_wrk(NULL) で作業ファイルが無くなると get_lnk(NULL) は ER_NOEXS』), 長度(『lst_fls の cnt 0 は ER_PAR・接続されていない名前の F_GETDEV は ER_NOFS、get_lnk の 21 文字の名前は ER_FNAME、chg_wrk(NULL) で作業ファイルが無くなると get_lnk(NULL) は ER_NOEXS』), 呼「等」以(台覧誤, 「ER_PAR」) 位與 呼「等」以(台覧無, 「ER_NOFS」) 位與 呼「等」以(台名長, 「ER_FNAME」) 位與 呼「等」以(台作無, 「ER_NOEXS」))
+
     歸 失
 終術
