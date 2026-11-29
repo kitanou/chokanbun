@@ -974,11 +974,11 @@ if [ -f "$OUT/kernel.elf" ]; then
         else
             fail "kernel qemu: 長時間 (成功=${LT_OK:-none} 頁残差=${LT_PG:-none} 識=${LT_ID:-none})"
         fi
-        # 子の出力 = 検証 21 + 殻の 問安 1 + 篇試 が術のパスで起動する 問安 1 + 貯試 が起動する 3 役
-        if [ "${K_CH:-0}" -eq $((226 + EX_NUM + 1)) ]; then
-            pass "kernel qemu: 起動・回収を 20 回繰り返しても頁が漏れず、毎回子が走る (子の出力 $((226 + EX_NUM + 1)) 回 = 検証 21 + 長時間 200 + 殻 1 + 篇試 1 + 貯試 3 + 枯渇の試験 $((EX_NUM + 1)))"
+        # 子の出力 = 検証 21 + 殻の 問安 1 + 篇試 が術のパスで起動する 問安 1 + 貯試 が起動する 10 役
+        if [ "${K_CH:-0}" -eq $((233 + EX_NUM + 1)) ]; then
+            pass "kernel qemu: 起動・回収を 20 回繰り返しても頁が漏れず、毎回子が走る (子の出力 $((233 + EX_NUM + 1)) 回 = 検証 21 + 長時間 200 + 殻 1 + 篇試 1 + 貯試 10 + 枯渇の試験 $((EX_NUM + 1)))"
         else
-            fail "kernel qemu: 起動・回収の繰り返し (子の出力=${K_CH:-0} 回、期待 $((226 + EX_NUM + 1)))"
+            fail "kernel qemu: 起動・回収の繰り返し (子の出力=${K_CH:-0} 回、期待 $((233 + EX_NUM + 1)))"
         fi
         # --- M5/P2: 殻が外部命令を起動する (引数 argc/argv と柄の継承) ----------------
         if grep -aq '^子行程起動 日月' "$KLOG" 2>/dev/null; then
@@ -1013,10 +1013,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 M6: メモリ管理 (1.5) get_mbk / rel_mbk / mbk_sts ----------------------
         MB_N="$(grep -ac '^貯試 ' "$KLOG" 2>/dev/null)"
         MB_BAD="$(grep -a '^貯試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${MB_N:-0}" -eq 45 ] && [ "${MB_BAD:-1}" -eq 0 ]; then
+        if [ "${MB_N:-0}" -eq 57 ] && [ "${MB_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 メモリ管理 (get_mbk・rel_mbk・mbk_sts・malloc 族・共有・システム・DELEXIT 権限・枯渇の ${MB_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 メモリ管理 (項目=${MB_N:-0}/45、失敗=${MB_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 メモリ管理 (項目=${MB_N:-0}/57、失敗=${MB_BAD:-?})"
             grep -a '^貯試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- M7a: イベント管理 (1.7) 漢令 192〜211 -----------------------------------
@@ -1086,19 +1086,19 @@ if [ -f "$OUT/kernel.elf" ]; then
         fi
         MH_N="$(grep -ac '^信手試 ' "$KLOG" 2>/dev/null)"
         MH_BAD="$(grep -a '^信手試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${MH_N:-0}" -eq 27 ] && [ "${MH_BAD:-1}" -eq 0 ]; then
+        if [ "${MH_N:-0}" -eq 28 ] && [ "${MH_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 メッセージハンドラ (def_msg・ret_msg・入れ子抑制・MH_NONE/BREAK/TERM の ${MH_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 メッセージハンドラ (項目=${MH_N:-0}/27、失敗=${MH_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 メッセージハンドラ (項目=${MH_N:-0}/28、失敗=${MH_BAD:-?})"
             grep -a '^信手試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- 1.1 副タスク (cre_tsk・ext_tsk・ter_tsk・slp/wup/can_wup・chg_pri・配分比) ------
         SB_N="$(grep -ac '^副試 ' "$KLOG" 2>/dev/null)"
         SB_BAD="$(grep -a '^副試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${SB_N:-0}" -eq 22 ] && [ "${SB_BAD:-1}" -eq 0 ]; then
+        if [ "${SB_N:-0}" -eq 23 ] && [ "${SB_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 副タスク (cre_tsk・ext_tsk・ter_tsk・slp_tsk/wup_tsk/can_wup・chg_pri・get_inf の ${SB_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 副タスク (項目=${SB_N:-0}/22、失敗=${SB_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 副タスク (項目=${SB_N:-0}/23、失敗=${SB_BAD:-?})"
             grep -a '^副試 ' "$KLOG" 2>/dev/null | sed 's/^/      /' | head -40
         fi
         # --- 篇藏 F1〜F3 (#6): 篇ID・屬、章とパス、名替、權・志・器・術・法 ---------------
@@ -1145,19 +1145,19 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 G5: ter_prc (MS_TERM・TERM_ALL・ER_LEVEL・ER_SELF) と prc_sts ------------
         TM_N="$(grep -ac '^強試 ' "$KLOG" 2>/dev/null)"
         TM_BAD="$(grep -a '^強試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${TM_N:-0}" -eq 24 ] && [ "${TM_BAD:-1}" -eq 0 ]; then
+        if [ "${TM_N:-0}" -eq 28 ] && [ "${TM_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 強制終了・行程状態 (${TM_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 強制終了・行程状態 (項目=${TM_N:-0}/24、失敗=${TM_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 強制終了・行程状態 (項目=${TM_N:-0}/28、失敗=${TM_BAD:-?})"
             grep -a '^強試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- #42 G4: 利用者情報 (get_usr / chg_usr) と set_tim / set_tod の権限 --------
         US_N="$(grep -ac '^利試 ' "$KLOG" 2>/dev/null)"
         US_BAD="$(grep -a '^利試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${US_N:-0}" -eq 28 ] && [ "${US_BAD:-1}" -eq 0 ]; then
+        if [ "${US_N:-0}" -eq 30 ] && [ "${US_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (${US_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (項目=${US_N:-0}/28、失敗=${US_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (項目=${US_N:-0}/30、失敗=${US_BAD:-?})"
             grep -a '^利試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # 暦差の検証: 時試が出す現在の日付が、ホストの UTC の日付 (前後 1 日まで許す) に一致する
