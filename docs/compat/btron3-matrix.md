@@ -49,7 +49,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `cre_prc` | `WERR cre_prc(LINK* lnk, W pri, MESSAGE* msg)` | `msg.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMEM` `ER_NOSPC` `ER_PPRI` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
+| `cre_prc` | `WERR cre_prc(LINK* lnk, W pri, MESSAGE* msg)` | `msg.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMEM` `ER_NOSPC` `ER_PPRI` `ER_REC` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ext_prc` | `VOID ext_prc(W code)` | `msg.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ter_prc` | `ERR ter_prc(W pid, W code, W opt)` | `proc.mkn` | ○ | あり | `ER_SELF` `ER_NOPRC` `ER_LEVEL` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `chg_pri` | `WERR chg_pri(W id, W pri, W opt)` | `proc.mkn` | ○ | あり | `ER_NOPRC` `ER_ID` `ER_PPRI` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
