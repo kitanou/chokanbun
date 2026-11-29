@@ -241,7 +241,7 @@
 | `grst_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 復元・EG_ADR | **基準 1 が ×**: 拡大縮小が未対応。EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
 | `grst_mbm` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: マスク NULL の復元 | **基準 1 が ×**: ビットマップのマスクが未対応（EG_NOSPT） |
 | `grot_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID | **基準 1 が ×**: 元と先が重なると EG_NOSPC（原文は重なりを許す）。マスクが未対応 |
-| `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID | **基準 1 が ×**: 長方形のリスト（rlp）を返さない（EG_NOSPT） |
+| `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d9c148c（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID・rlp に水平分解した矩形を順に入れ、要素が足りなければその分だけ・pat が NULL なら矩形だけ・rlp の番地不正は EG_ADR（描試五十七） | **基準 1 が ×**: 前置長方形リストで隠れていた部分が現れたときの塗り（原文）が無い。EG_NOSPC の試験も無い |
 | `gsiz_cbm` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: NOCOMPAC・EG_NOSPT・EG_PAR | **基準 1 が ×**: MH・MR などの圧縮方式が未対応 |
 | `gcom_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: EG_NOSPT・EG_PAR | **基準 1 が ×**: 圧縮できない（NOCOMPAC でも EG_NOSPT） |
 | `gunc_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: EG_PAR | **基準 1 が ×**: 展開できない（EG_NOSPT） |
