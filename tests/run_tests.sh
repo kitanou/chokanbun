@@ -1086,10 +1086,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         fi
         MH_N="$(grep -ac '^信手試 ' "$KLOG" 2>/dev/null)"
         MH_BAD="$(grep -a '^信手試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${MH_N:-0}" -eq 27 ] && [ "${MH_BAD:-1}" -eq 0 ]; then
+        if [ "${MH_N:-0}" -eq 28 ] && [ "${MH_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 メッセージハンドラ (def_msg・ret_msg・入れ子抑制・MH_NONE/BREAK/TERM の ${MH_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 メッセージハンドラ (項目=${MH_N:-0}/27、失敗=${MH_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 メッセージハンドラ (項目=${MH_N:-0}/28、失敗=${MH_BAD:-?})"
             grep -a '^信手試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- 1.1 副タスク (cre_tsk・ext_tsk・ter_tsk・slp/wup/can_wup・chg_pri・配分比) ------
@@ -1145,10 +1145,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 G5: ter_prc (MS_TERM・TERM_ALL・ER_LEVEL・ER_SELF) と prc_sts ------------
         TM_N="$(grep -ac '^強試 ' "$KLOG" 2>/dev/null)"
         TM_BAD="$(grep -a '^強試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${TM_N:-0}" -eq 24 ] && [ "${TM_BAD:-1}" -eq 0 ]; then
+        if [ "${TM_N:-0}" -eq 28 ] && [ "${TM_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 強制終了・行程状態 (${TM_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 強制終了・行程状態 (項目=${TM_N:-0}/24、失敗=${TM_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 強制終了・行程状態 (項目=${TM_N:-0}/28、失敗=${TM_BAD:-?})"
             grep -a '^強試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- #42 G4: 利用者情報 (get_usr / chg_usr) と set_tim / set_tod の権限 --------
