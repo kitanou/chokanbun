@@ -1761,6 +1761,54 @@ PYEOF
             fail "kernel qemu: 窓の重なりの再表示 (画素=${OVL_PX:-none})"
             grep -a '^描試' "$OUT/gpu_ovl.log" 2>/dev/null | sed 's/^/      /' | head -6
         fi
+        # --- 2.6 ポインタの表示: 描試 P が青の画面に標準の矢印のポインタを (200, 100) に置いて gfls_dev で出す。screendump で縁が黒・中が白・外が青、
+        #     出した後の描画環境のビットマップにはポインタが残らない (針戻 1)。
+        gpu_boot "$OUT/gpu_ptr.log" 1 "$OUT/gpu_ptr.ppm" "描試 針提示" P
+        PTR_PX="$(python3 -I - "$OUT/gpu_ptr.ppm" <<'PYEOF' 2>/dev/null
+import sys
+try:
+    d = open(sys.argv[1], "rb").read()
+    head = d.split(b"\n", 3)
+    w, h = map(int, head[1].split())
+    px = head[3]
+    def p(x, y):
+        o = (y * w + x) * 3
+        return tuple(px[o:o + 3])
+    ok = (head[0] == b"P6" and (w, h) == (320, 240) and len(px) >= w * h * 3
+          and p(200, 100) == (0, 0, 0) and p(203, 105) == (255, 255, 255) and p(215, 100) == (0, 0, 255) and p(100, 50) == (0, 0, 255))
+    print("ok" if ok else "bad %s %s %s %s" % (p(200, 100), p(203, 105), p(215, 100), p(100, 50)))
+except Exception as e:
+    print("error", e)
+PYEOF
+)"
+        if [ "$PTR_PX" = "ok" ] && grep -aq '^描試 針戻 0x0000000000000001' "$OUT/gpu_ptr.log" && grep -aq '^描試 針提示 0x0000000000000000' "$OUT/gpu_ptr.log"; then
+            pass "kernel qemu: ポインタの表示 (2.6): gini_ptr・gmov_ptr のポインタが gfls_dev で画面に重なり (screendump の縁が黒・中が白・外が青)、描画環境のビットマップには残らない"
+        else
+            fail "kernel qemu: ポインタの表示 (画素=${PTR_PX:-none})"
+            grep -a '^描試' "$OUT/gpu_ptr.log" 2>/dev/null | sed 's/^/      /' | head -6
+        fi
+        gpu_boot "$OUT/gpu_ptrh.log" 1 "$OUT/gpu_ptrh.ppm" "描試 針提示" Q
+        PTRH_PX="$(python3 -I - "$OUT/gpu_ptrh.ppm" <<'PYEOF' 2>/dev/null
+import sys
+try:
+    d = open(sys.argv[1], "rb").read()
+    head = d.split(b"\n", 3)
+    w, h = map(int, head[1].split())
+    px = head[3]
+    def p(x, y):
+        o = (y * w + x) * 3
+        return tuple(px[o:o + 3])
+    ok = head[0] == b"P6" and (w, h) == (320, 240) and p(200, 100) == (0, 0, 255) and p(203, 105) == (0, 0, 255)
+    print("ok" if ok else "bad %s %s" % (p(200, 100), p(203, 105)))
+except Exception as e:
+    print("error", e)
+PYEOF
+)"
+        if [ "$PTRH_PX" = "ok" ] && grep -aq '^描試 針提示 0x0000000000000000' "$OUT/gpu_ptrh.log"; then
+            pass "kernel qemu: ポインタの消去 (2.6): gdsp_ptr(0) で消去要求数が 1 のポインタは gfls_dev で画面に出ない"
+        else
+            fail "kernel qemu: ポインタの消去 (画素=${PTRH_PX:-none})"
+        fi
         # --- F7 入力 (virtio-input): virtio-keyboard-device・virtio-tablet-device を付けた起動で、キー a の押下と離し・PD の絶対位置 (QMP)・
         #     ボタンの押下と離しを外から注入し、件試 I が get_evt / get_pdp で型・情・位置を出す。装置が無い起動は他の試験が見ている。
         input_boot() {  # $1 = ログ
