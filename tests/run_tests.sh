@@ -1790,6 +1790,22 @@ PYEOF
                 sleep 0.3
             done
             for _ in $(seq 1 40); do grep -aq "入力 座" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            # las_evt: ポインタの移動だけ、次にシフトキーだけを注入する
+            for _ in $(seq 1 40); do grep -aq "入力 移待" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            python3 -I - "$itmp/qmp.sock" <<'PYEOF' >/dev/null 2>&1
+import socket, sys, json
+s = socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); s.settimeout(2)
+def rd():
+    try: return s.recv(4096)
+    except Exception: return b""
+rd()
+s.sendall(b'{"execute":"qmp_capabilities"}\n'); rd()
+ev = [{"type": "abs", "data": {"axis": "x", "value": 8192}}, {"type": "abs", "data": {"axis": "y", "value": 16384}}]
+s.sendall(json.dumps({"execute": "input-send-event", "arguments": {"events": ev}}).encode() + b"\n"); rd()
+PYEOF
+            for _ in $(seq 1 40); do grep -aq "入力 鍵待" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            printf 'sendkey shift\n' | nc -U "$itmp/mon.sock" -w 1 >/dev/null 2>&1
+            for _ in $(seq 1 40); do grep -aq "入力 鍵 " "$ilog" 2>/dev/null && break; sleep 0.25; done
             kill "$iq" 2>/dev/null
             wait "$iq" 2>/dev/null
             kill "$ifp" 2>/dev/null
@@ -1797,11 +1813,11 @@ PYEOF
             rm -rf "$itmp"
         }
         input_boot "$OUT/input_on.log"
-        if [ "$(grep -a '^件試 入力 ' "$OUT/input_on.log" | sed 's/^件試 入力 //' | tr '\n' '|')" = "待機 0x0000000000000000|型 0x0000000000000003|情 0x000000000061001e|型 0x0000000000000004|情 0x000000000061001e|型 0x0000000000000003|情 0x000000000041001e|型 0x0000000000000004|情 0x000000000041001e|型 0x0000000000000001|情 0x0000000000000000|型 0x0000000000000002|情 0x0000000000000000|座 0x00000000003c00a0|" ]; then
-            pass "kernel qemu: 入力装置 (virtio-input): キーボードの a の押下・離しが EV_KEYDWN/EV_KEYUP (キーコード 0x1e と文字 'a'、シフトで 'A'・シフトキー自体はイベントなし)、タブレットのボタンが EV_BUTDWN/EV_BUTUP、絶対位置 (16384, 8192) が画面座標 (160, 60) で get_pdp に出る"
+        if [ "$(grep -a '^件試 入力 ' "$OUT/input_on.log" | sed 's/^件試 入力 //' | tr '\n' '|')" = "待機 0x0000000000000000|型 0x0000000000000003|情 0x000000000061001e|型 0x0000000000000004|情 0x000000000061001e|型 0x0000000000000003|情 0x000000000041001e|型 0x0000000000000004|情 0x000000000041001e|型 0x0000000000000001|情 0x0000000000000000|型 0x0000000000000002|情 0x0000000000000000|座 0x00000000003c00a0|送 0x0000000000000001|信 0x000000000000000a|件 0x0000000000000003|移待 0x0000000000000000|移 0x0000000000000001|鍵待 0x0000000000000000|鍵 0x0000000000000001|" ]; then
+            pass "kernel qemu: 入力装置 (virtio-input): キーボードの a の押下・離しが EV_KEYDWN/EV_KEYUP (キーコード 0x1e と文字 'a'、シフトで 'A'・シフトキー自体はイベントなし)、タブレットのボタンが EV_BUTDWN/EV_BUTUP、絶対位置 (16384, 8192) が画面座標 (160, 60) で get_pdp に出る。req_evt のメッセージの送り手は 1、las_evt の EM_BUTDWN はポインタの移動だけで、EM_KEYDWN はシフトキーだけで 0 に戻る"
         else
             fail "kernel qemu: 入力装置 (virtio-input)"
-            grep -a '^件試 入力 ' "$OUT/input_on.log" 2>/dev/null | sed 's/^/      /' | head -12
+            grep -a '^件試 入力 ' "$OUT/input_on.log" 2>/dev/null | sed 's/^/      /' | head -20
         fi
         # --- 独立ブートローダー: 導 が virtio-blk の核イメージ (KBL1) を読んで、DTB を避難させ、核へ移譲する ----------
         loader_boot() {  # $1 = ログ、$2 = 追加の QEMU 引数 (機械 -machine など)、$3 = ディスクイメージ ("" なら装置なし)
