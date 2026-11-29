@@ -37,18 +37,18 @@
 
 | API | 要点 | 既存実装との対応 | 状態 |
 |---|---|---|---|
-| `cre_prc` | 子行程の生成（ファイル・優先度・メッセージ） | `user/btron/msg.mkn` の `cre_prc`（`BTRON行程作成`）→ 漢令 70（`kernel/file/btron.mkn`）。`LINK` は SYS FS の像ファイル（`att_fls` で接続し `get_lnk` で引く）、`pri` は 0〜255 の検査だけ（スケジューラへは反映しない）、`msg` は型 0 なら本体の NUL 区切りが `argv[1]` 以降。`ER_PPRI`/`ER_SZOVR`/`ER_ADR`/`ER_REC`/`ER_NOEXS`/`ER_NOFS`/`ER_ACCES`/`ER_BUSY`。試験 `録試` | 実装済・検証済（優先度の反映は `録試`、型 1〜31 の起動メッセージの配送は `実試` のアプリ起動で試験。旧形の `BTRON生行程`（漢令 64）は試験と殻の補助として残す） |
-| `ext_prc` | 通常終了＋終了コード通知 | `ext_prc` → 漢令 終行程。BTRON3 流の子は親へ `MS_EXIT {pid, code}` が届き、枠が即解放される（試験 `信試`） | 実装済・検証済（終了時に柄・BTRON のファイル（ロック・写像を含む）・`DELEXIT` のグローバル名・局所塊と `DELEXIT` の共有塊・イベント要求・デバイス・メッセージキューと時限・排他セマフォの返却と `DELEXIT` の同期物（セマフォ・フラグ・メッセージバッファ・ランデブポート）・窓を解放する。`DELEXIT` 無しの共有物は原文どおり残す。試験 `信試`・`貯試`・`同試`・`緩試`） |
-| `ter_prc` | 他行程の強制終了（`TERM_NRM`/`TERM_ALL`） | `user/btron/proc.mkn` → 漢令 強終 68（`kernel/proc/term.mkn`）。`ER_SELF`/`ER_NOPRC`/`ER_LEVEL`/`ER_PAR`、MS_TERM は対象の分だけ、TERM_ALL は子孫を深い順に終える | 実装済・未検証 |
-| `chg_pri` | 優先度変更（`P_ABS`/`P_REL`/`P_TASK`） | 漢令 71（`kernel/proc/term.mkn`）。優先度は行程ごとに優先表（0x403E0880）へ持ち、群 A は厳密な優先順、群 B・C は配分比（B: `192 - 優先度`、C: `256 - 優先度` の重みを仮想時刻で回す）で群内の実行頻度を決める。群の外へ出る変更は `ER_PPRI`、`opt` の不正は `ER_PAR`、無い行程は `ER_NOPRC`。`P_TASK` なしは主と全副タスク、`P_TASK` ありは同じ主の 1 枠（`id=0` は自タスク）を変え、範囲は主の現在の群で検査する。成功は変更後の優先度。`cre_prc` の `pri` も子に効く。試験 `副試` | 実装済・検証済（`P_TASK` の `id` は原文どおり自プロセス内のタスクだけ。他は `ER_ID`） |
-| `prc_sts` | 行程状態の取得 | 漢令 行程状 69。戻り値は pid。state は P_RUN/P_READY/P_WAIT、優先度は優先表の値（既定 128）、名前は `cre_prc` で起動した像ファイルの実身名（それ以外の行程は空） | 実装済・検証済（`録試`・`強試`） |
-| `get_usr` | 利用者情報の取得（pid 0 / -1 / 正） | `user/btron/proc.mkn` → 漢令 利用者取 66（`kernel/proc/user.mkn`）。起動時の値は root・level 0・net_level 1 | 実装済・未検証 |
-| `chg_usr` | 自分の利用者情報の変更 | 漢令 利用者変 67。範囲検査。level 0 の行程だけが実行できる（それ以外は ER_ACCES） | 実装済・未検証 |
-| `get_inf` | 行程統計 | 漢令 72（`kernel/proc/term.mkn`）。`P_INFO` {etime 秒, utime ms, stime ms, tmem（実行に必要な全体のメモリ＝窓の大きさ）, wmem（張られているページのバイト数）, resv[11]} 64 B。utime は EL0 で走っていて刻（25 ms）が進んだ回数×25、stime は刻では測れず 0、tmem は原文の説明が欠落しているので民の窓に張られているページのバイト数（実装依存）。`ER_NOPRC`/`ER_ADR` | 実装済・検証済（stime は EL0 からの同期例外（漢令・ページ不在）で核が費やした時間をシステムカウンタで測った累計。`強試`） |
-| `cre_tsk` / `ext_tsk` / `ter_tsk` | 副タスク | 漢令 185〜187（`kernel/proc/spawn.mkn`・`kernel/proc/term.mkn`）。副タスクは行程表の枠を 1 つ使う（案 A）。`cre_tsk` の入口は像のコード域で 4 B 整列、優先度は主の現在の群、上限は主あたり 4。民スタックは窓内 `0x406D8000` の 16 KiB × 4。成功は新しいタスク ID（主と同じ単調増加）。`cre_tsk` は `ER_ADR`/`ER_PPRI`/`ER_LIMIT`/`ER_NOMEM`、`ter_tsk` は自タスク・主・他プロセス・無い ID に `ER_ID`。副タスクの `ext_tsk` は枠だけを片付け、主の `ext_tsk` は全副タスクを終えてから行程を終える。試験 `副試` 21 項目（[design-subtask.md](../design-subtask.md) §9） | 実装済・検証済（副タスクも `rcv_msg` で待てる。持ったまま終わった排他セマフォは返る。`副試`） |
-| `slp_tsk` / `wup_tsk` / `can_wup` | 眠り・起床・起床要求の取消 | 漢令 73〜75（`kernel/proc/term.mkn`）。`slp_tsk`（ms、-1 は無期限、0 や他の負は `ER_PAR`）の時間切れは `ER_NONE`。`wup_tsk`/`can_wup` は同じ主の別タスクを対象にし、自タスク・他プロセス・無い ID は `ER_ID`、`can_wup(0)` は自分の積まれた要求を消して数を返す。試験 `副試` | 実装済・検証済（主・副タスク間の起床と時間切れ） |
-| `dly_tsk` | 遅延（0 は譲渡） | 漢令 76。ms を刻（25 ms）に切り上げて待つ。0 は譲渡、負は `ER_PAR` | 実装済・未検証（`MH_BREAK` で `ER_MINTR`） |
-| `get_tid` | 自タスク ID | `user/btron/proc.mkn` の `get_tid`（`識別` 番21 に写す）。主タスクは行程の識、副タスクは生成時の ID。試験 `識試` と `副試` で識別との一致と正値を確認 | 実装済・検証済（主・副タスク） |
+| `cre_prc` | 子行程の生成（ファイル・優先度・メッセージ） | `user/btron/msg.mkn` の `cre_prc`（`BTRON行程作成`）→ 漢令 70（`kernel/file/btron.mkn`）。`LINK` は SYS FS の像ファイル（`att_fls` で接続し `get_lnk` で引く）、`pri` は 0〜255 の検査だけ（スケジューラへは反映しない）、`msg` は型 0 なら本体の NUL 区切りが `argv[1]` 以降。`ER_PPRI`/`ER_SZOVR`/`ER_ADR`/`ER_REC`/`ER_NOEXS`/`ER_NOFS`/`ER_ACCES`/`ER_BUSY`。試験 `録試` | 実装済・検証済（台帳で基準 1・2 が ×: 原文の形式-A が無く、形式-B の argv が TC の空白区切りでなくバイトの NUL 区切り。[台帳](btron3-ledger.md)） |
+| `ext_prc` | 通常終了＋終了コード通知 | `ext_prc` → 漢令 終行程。BTRON3 流の子は親へ `MS_EXIT {pid, code}` が届き、枠が即解放される（試験 `信試`） | 適合確認済（[台帳](btron3-ledger.md)） |
+| `ter_prc` | 他行程の強制終了（`TERM_NRM`/`TERM_ALL`） | `user/btron/proc.mkn` → 漢令 強終 68（`kernel/proc/term.mkn`）。`ER_SELF`/`ER_NOPRC`/`ER_LEVEL`/`ER_PAR`、MS_TERM は対象の分だけ、TERM_ALL は子孫を深い順に終える | 適合確認済（[台帳](btron3-ledger.md)） |
+| `chg_pri` | 優先度変更（`P_ABS`/`P_REL`/`P_TASK`） | 漢令 71（`kernel/proc/term.mkn`）。優先度は行程ごとに優先表（0x403E0880）へ持ち、群 A は厳密な優先順、群 B・C は配分比（B: `192 - 優先度`、C: `256 - 優先度` の重みを仮想時刻で回す）で群内の実行頻度を決める。群の外へ出る変更は `ER_PPRI`、`opt` の不正は `ER_PAR`、無い行程は `ER_NOPRC`。`P_TASK` なしは主と全副タスク、`P_TASK` ありは同じ主の 1 枠（`id=0` は自タスク）を変え、範囲は主の現在の群で検査する。成功は変更後の優先度。`cre_prc` の `pri` も子に効く。試験 `副試` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `prc_sts` | 行程状態の取得 | 漢令 行程状 69。戻り値は pid。state は P_RUN/P_READY/P_WAIT、優先度は優先表の値（既定 128）、名前は `cre_prc` で起動した像ファイルの実身名（それ以外の行程は空） | 適合確認済（[台帳](btron3-ledger.md)） |
+| `get_usr` | 利用者情報の取得（pid 0 / -1 / 正） | `user/btron/proc.mkn` → 漢令 利用者取 66（`kernel/proc/user.mkn`）。起動時の値は root・level 0・net_level 1 | 適合確認済（[台帳](btron3-ledger.md)） |
+| `chg_usr` | 自分の利用者情報の変更 | 漢令 利用者変 67。範囲検査。level 0 の行程だけが実行できる（それ以外は ER_ACCES） | 適合確認済（[台帳](btron3-ledger.md)） |
+| `get_inf` | 行程統計 | 漢令 72（`kernel/proc/term.mkn`）。`P_INFO` {etime 秒, utime ms, stime ms, tmem（実行に必要な全体のメモリ＝窓の大きさ）, wmem（張られているページのバイト数）, resv[11]} 64 B。utime は EL0 で走っていて刻（25 ms）が進んだ回数×25、stime は刻では測れず 0、tmem は原文の説明が欠落しているので民の窓に張られているページのバイト数（実装依存）。`ER_NOPRC`/`ER_ADR` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `cre_tsk` / `ext_tsk` / `ter_tsk` | 副タスク | 漢令 185〜187（`kernel/proc/spawn.mkn`・`kernel/proc/term.mkn`）。副タスクは行程表の枠を 1 つ使う（案 A）。`cre_tsk` の入口は像のコード域で 4 B 整列、優先度は主の現在の群、上限は主あたり 4。民スタックは窓内 `0x406D8000` の 16 KiB × 4。成功は新しいタスク ID（主と同じ単調増加）。`cre_tsk` は `ER_ADR`/`ER_PPRI`/`ER_LIMIT`/`ER_NOMEM`、`ter_tsk` は自タスク・主・他プロセス・無い ID に `ER_ID`。副タスクの `ext_tsk` は枠だけを片付け、主の `ext_tsk` は全副タスクを終えてから行程を終える。試験 `副試` 21 項目（[design-subtask.md](../design-subtask.md) §9） | 適合確認済（[台帳](btron3-ledger.md)） |
+| `slp_tsk` / `wup_tsk` / `can_wup` | 眠り・起床・起床要求の取消 | 漢令 73〜75（`kernel/proc/term.mkn`）。`slp_tsk`（ms、-1 は無期限、0 や他の負は `ER_PAR`）の時間切れは `ER_NONE`。`wup_tsk`/`can_wup` は同じ主の別タスクを対象にし、自タスク・他プロセス・無い ID は `ER_ID`、`can_wup(0)` は自分の積まれた要求を消して数を返す。試験 `副試` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `dly_tsk` | 遅延（0 は譲渡） | 漢令 76。ms を刻（25 ms）に切り上げて待つ。0 は譲渡、負は `ER_PAR` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `get_tid` | 自タスク ID | `user/btron/proc.mkn` の `get_tid`（`識別` 番21 に写す）。主タスクは行程の識、副タスクは生成時の ID。試験 `識試` と `副試` で識別との一致と正値を確認 | 適合確認済（[台帳](btron3-ledger.md)） |
 
 **その他の差分**: 状態の名称・遷移は概ね対応（空・実行可能・待機・子待ち・終了済み未回収）するが、BTRON3 に「ゾンビ」はなく、終了通知はメッセージ。親の付け替えは設計済み（`design-process-exec.md` §4: init へ付け替え）で方向は一致するが「祖父へ」か「init へ」かの差は**要確認**。優先度群 A/B/C のスケジューラは未設計。
 
@@ -75,6 +75,8 @@
 - `set_tod` で `time` を渡したときは設定せず変換だけにする（原文の `ER_ACCES` の条件「time が NULL のとき」から読んだ）。年は 1985〜2100 のみ受け付ける。
 
 **要確認**: 副タスクの最大数（`ER_LIMIT`）。（`P_INFO` の項目、`slp_tsk` の時間単位＝ミリ秒、各 `ER_*` の発生条件は原文を復号して確認済み。[spec-verification §8](btron3-spec-verification.md)）
+
+**台帳で直したこと（2026-11-29）**: `get_usr` の戻り値を指定した行程の pid（以前は 0）にし、`buff` = NULL は格納しない（以前は `ER_ADR`）。利用者名・グループ名の隠し名（各 TC[14] の末尾 2 文字）は取り出せず 0 を書く。`wup_tsk` の起床要求は 255 回まで積め、超えると `ER_LIMIT`（以前は上限なし）。
 
 ## 1.2 メッセージ管理（kernel/message.html）
 
@@ -162,10 +164,10 @@
 
 | API | 要点 | 既存実装 | 状態 |
 |---|---|---|---|
-| `get_mbk` | ブロック取得（`M_COMMON`=1／`M_SYSTEM`=3、+`M_RESIDENT`=0x4000・`DELEXIT`=0x8000。`nblk` > 0。余計ビットは `ER_PAR`） | 漢令 120 塊取（`kernel/proc/mem.mkn`、`user/btron/mem.mkn`）。民の窓の頁 8〜247 をローカル塊域（昇順 first-fit・物理頁は需要供給に委ねる）、頁 248〜255 を共有・システム塊域（降順 first-fit・連続物理頁を全行程に同一 VA・同一物理頁で写像）とする。塊表 32 項満杯／共有域が詰まるは `ER_LIMIT`、ローカルの枯渇は `ER_NOMEM`、`M_SYSTEM` はレベル 0 のみ（`ER_CTX`）。試験 `貯試` | 実装済・未検証 |
-| `rel_mbk` | ブロック解放 | 漢令 121 塊放。ローカル塊はデマンドで張られた頁を頁池へ返して 0 に、共有塊は全行程から写像解除して物理頁を解放。非整列・塊途中・未登録・持ち主でない（ローカル = 持主のみ。共有 = 取得行程のみ）は `ER_MPTR`（errno −EBADSLT 55）、システム塊の解放はレベル 0（`ER_CTX`）。試験 `貯試` | 実装済・未検証 |
-| `mbk_sts` | ブロックサイズ・総数・空き | 漢令 122 塊状。blksz=4096、total=4096（物理頁池 4096 枠）、free=空き物理頁数（原文「一意には決まらない、参考値」に沿う選択）。試験 `貯試` | 実装済・未検証 |
-| `malloc` 系（`malloc`/`calloc`/`realloc`/`free`、`S*`、`K*`、`V*`） | ライブラリ。失敗は NULL | `user/btron/mem.mkn`。18 関数。塊の先頭に 16 B の管理部（+0 塊の先頭 VA、+8 要求サイズ）。`malloc` 系 = ローカル DELEXIT、`S*` = `M_COMMON`、`K*` = `M_SYSTEM\|M_RESIDENT`、`V*` = `M_SYSTEM` | 実装済・未検証 |
+| `get_mbk` | ブロック取得（`M_COMMON`=1／`M_SYSTEM`=3、+`M_RESIDENT`=0x4000・`DELEXIT`=0x8000。`nblk` > 0。余計ビットは `ER_PAR`） | 漢令 120 塊取（`kernel/proc/mem.mkn`、`user/btron/mem.mkn`）。民の窓の頁 8〜247 をローカル塊域（昇順 first-fit・物理頁は需要供給に委ねる）、頁 248〜255 を共有・システム塊域（降順 first-fit・連続物理頁を全行程に同一 VA・同一物理頁で写像）とする。塊表 32 項満杯／共有域が詰まるは `ER_NOSPC`（システムのメモリ領域の不足）、ローカルの枯渇は `ER_NOMEM`、`M_SYSTEM` はレベル 0 のみ（`ER_CTX`）。試験 `貯試` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `rel_mbk` | ブロック解放 | 漢令 121 塊放。ローカル塊はデマンドで張られた頁を頁池へ返して 0 に、共有塊は全行程から写像解除して物理頁を解放。非整列・塊途中・未登録・持ち主でない（ローカル = 持主のみ。共有 = 取得行程のみ）は `ER_MPTR`（errno −EBADSLT 55）、システム塊の解放はレベル 0（`ER_CTX`）。試験 `貯試` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `mbk_sts` | ブロックサイズ・総数・空き | 漢令 122 塊状。blksz=4096、total=4096（物理頁池 4096 枠）、free=空き物理頁数（原文「一意には決まらない、参考値」に沿う選択）。試験 `貯試` | 適合確認済（[台帳](btron3-ledger.md)） |
+| `malloc` 系（`malloc`/`calloc`/`realloc`/`free`、`S*`、`K*`、`V*`） | ライブラリ。失敗は NULL | `user/btron/mem.mkn`。18 関数。塊の先頭に 16 B の管理部（+0 塊の先頭 VA、+8 要求サイズ）。`malloc` 系 = ローカル DELEXIT、`S*` = `M_COMMON`、`K*` = `M_SYSTEM\|M_RESIDENT`、`V*` = `M_SYSTEM` | 適合確認済（[台帳](btron3-ledger.md)） |
 
 **M6 の選択（実装依存・解釈）**:
 - 共有・システム塊の戻りアドレスは**窓内の正アドレス**（頁 248〜255 = 0x406F8000〜0x407FFFFF）。原文の「負アドレス」は「原則（CPU 依存でこの限りでない）」なので、行程ごとの窓に共有域を置くこの実装では正アドレスとした。共有塊は全行程に同一 VA・同一物理頁で写像するため、共有の意味（全行程から可・同一内容）は保たれる。
@@ -173,6 +175,8 @@
 - 共有塊の `rel_mbk` は取得行程（持ち主）だけができる（`Sfree` 等の規定と一致させる解釈）。他人の塊・ローカル塊の他人分は `ER_MPTR`。
 - `DELEXIT` の共有塊は持主の行程終了で全行程から写像解除して物理頁を解放する（`塊終了`。試験で子の `DELEXIT` 共有塊が自動解放されることを確認）。
 - 行程生成時には既存の共有・システム塊を子の頁表にも写す（`塊行程張`）。`窓清`（行程終了の頁返却）は共有域（頁 248〜255）の頁を頁池へ返さない。
+
+**台帳で直したこと（2026-11-29）**: (1) システム塊は原文どおり「システムからのみ使用可能」にし、利用者レベル 0 の行程だけに写す（以前は全行程の頁表に EL0 RW で写していた）。0 でない利用者情報を継いだ子と、`chg_usr` で 0 でなくなった行程からは外す。(2) `DELEXIT` の無い共有・システム塊は取った行程が終わっても残し（原文「獲得したプロセスの存在とは無関係に存在」）、持主の無い塊としてどの行程からも解放できる（システム塊は level 0 のみ）。以前は持主が終わると誰も解放できなかった。
 
 ## 1.6 ファイル管理（kernel/file.html）
 
@@ -302,8 +306,8 @@ BTRON3 の `get_tim`・`get_tod`・`set_tim`・`set_tod` の STIME と `DATE_TIM
 |---|---|
 | 実装済（節単位） | 1.6（41 関数。`F_SYSTEM` の写像と `syn_fls` の永続化まで）、1.1（16 関数。`ext_prc` の資源解放・`prc_sts` の名前・`get_inf` の stime・副タスクのメッセージ待ちと排他セマフォの返却まで） |
 | 適合確認済 | 1.4（API 3 本。`名試` 25 項目。[台帳](btron3-ledger.md)） |
-| 実装済・未検証 | 1.5（API 3 本 + `malloc` 系 18 関数。試験は QEMU 上 `貯試` 45 項目）、1.7（API 20 本。試験は QEMU 上 `件試` 73 項目。実機の入力は核内の模型で代用）、1.8（API 9 本。試験は QEMU 上 `設試` 97 項目。実機は核内の模型 4 ユニットで代用） |
-| 実装済・検証済（一部） | 1.2（`信試` 60 項目・`信手試` 27 項目。`def_msg`/`ret_msg`・`MH_*` を含む）、1.10 の `get_ver`/`get_cnf`（`系試` 38 項目）、`def_exc`/`ret_exc`（`例試` 16 項目。同期例外の upcall のみ） |
+| 実装済・未検証 | 1.5（API 3 本 + `malloc` 系 18 関数。試験は QEMU 上 `貯試` 57 項目）、1.7（API 20 本。試験は QEMU 上 `件試` 73 項目。実機の入力は核内の模型で代用）、1.8（API 9 本。試験は QEMU 上 `設試` 97 項目。実機は核内の模型 4 ユニットで代用） |
+| 実装済・検証済（一部） | 1.2（`信試` 60 項目・`信手試` 28 項目。`def_msg`/`ret_msg`・`MH_*` を含む）、1.10 の `get_ver`/`get_cnf`（`系試` 38 項目）、`def_exc`/`ret_exc`（`例試` 16 項目。同期例外の upcall のみ） |
 | 実装済・未検証（API 単位） | 1.1 の `get_usr`/`chg_usr`/`get_tid`/`ter_prc` |
 | 適合確認済 | 1.9（4 本。[台帳](btron3-ledger.md)） |
 | 適合確認済（API 単位） | 1.10 の `ret_exc`・`get_ver`・`get_cnf`（[台帳](btron3-ledger.md)） |

@@ -9,7 +9,7 @@
 - 試験: `user/btron_*.mkn`（互換層の試験プログラム）がその名前を呼んでいるか。
 - 本体に現れないエラー: 原文のエラーコードのうち、**その関数の本体に名前が直接現れないもの**。他の関数が返す場合や、そもそも未対応の場合がある（要確認）。第1章は核が返すので対象外。
 - 3.8 は日本語名の関数で実装している。定義の直前の註に BTRON 名が書いてあるものを実装済みと数える（誤差があり得る）。対応は [design-object-model.md](design-object-model.md) と [btron3-conformance.md](btron3-conformance.md) の 3.8 の行を参照。
-- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（37 関数）。
+- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（71 関数）。
 - 注記: [btron3-matrix-notes.tsv](btron3-matrix-notes.tsv) から入れる。「実装依存」は原文が実装に任せる画面デザイン（[btron3-phase3-gap.md](btron3-phase3-gap.md) の A）で、操作の意味は仕様どおり。注記だけ直すときは `python3 tools/spec_matrix.py renote docs/compat/btron3-matrix.md`。
 
 - 引数: 原型の引数の数と、実装の受ける引数の数が合うか（○ 合う、× 合わない、— 比べられない）。型・意味までは見ない。
@@ -50,21 +50,21 @@
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
 | `cre_prc` | `WERR cre_prc(LINK* lnk, W pri, MESSAGE* msg)` | `msg.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMEM` `ER_NOSPC` `ER_PPRI` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
-| `ext_prc` | `VOID ext_prc(W code)` | `msg.mkn` | ○ | あり | — | —（核が返す） |  |
-| `ter_prc` | `ERR ter_prc(W pid, W code, W opt)` | `proc.mkn` | ○ | あり | `ER_SELF` `ER_NOPRC` `ER_LEVEL` `ER_PAR` | —（核が返す） |  |
-| `chg_pri` | `WERR chg_pri(W id, W pri, W opt)` | `proc.mkn` | ○ | あり | `ER_NOPRC` `ER_ID` `ER_PPRI` `ER_PAR` | —（核が返す） |  |
-| `prc_sts` | `WERR prc_sts(W pid, P_STATE* buff, TC* name)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） |  |
-| `chg_usr` | `ERR chg_usr(P_USER* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） |  |
-| `get_usr` | `WERR get_usr(W pid, P_USER* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） |  |
-| `get_inf` | `ERR get_inf(W pid, P_INFO* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） |  |
-| `cre_tsk` | `WERR cre_tsk(FP entry, W pri, W arg)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_PPRI` `ER_LIMIT` `ER_NOMEM` | —（核が返す） |  |
-| `ext_tsk` | `VOID ext_tsk()` | `proc.mkn` | ○ | あり | — | —（核が返す） |  |
-| `ter_tsk` | `ERR ter_tsk(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` | —（核が返す） |  |
-| `slp_tsk` | `ERR slp_tsk(W time)` | `proc.mkn` | ○ | あり | `ER_NONE` `ER_MINTR` `ER_PAR` | —（核が返す） |  |
-| `wup_tsk` | `ERR wup_tsk(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` `ER_LIMIT` | —（核が返す） |  |
-| `can_wup` | `WERR can_wup(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` | —（核が返す） |  |
-| `dly_tsk` | `ERR dly_tsk(W time)` | `proc.mkn` | ○ | あり | `ER_MINTR` `ER_PAR` | —（核が返す） |  |
-| `get_tid` | `W get_tid()` | `proc.mkn` | ○ | あり | — | —（核が返す） |  |
+| `ext_prc` | `VOID ext_prc(W code)` | `msg.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ter_prc` | `ERR ter_prc(W pid, W code, W opt)` | `proc.mkn` | ○ | あり | `ER_SELF` `ER_NOPRC` `ER_LEVEL` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_pri` | `WERR chg_pri(W id, W pri, W opt)` | `proc.mkn` | ○ | あり | `ER_NOPRC` `ER_ID` `ER_PPRI` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `prc_sts` | `WERR prc_sts(W pid, P_STATE* buff, TC* name)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_usr` | `ERR chg_usr(P_USER* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_usr` | `WERR get_usr(W pid, P_USER* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_inf` | `ERR get_inf(W pid, P_INFO* buff)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_NOPRC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `cre_tsk` | `WERR cre_tsk(FP entry, W pri, W arg)` | `proc.mkn` | ○ | あり | `ER_ADR` `ER_PPRI` `ER_LIMIT` `ER_NOMEM` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ext_tsk` | `VOID ext_tsk()` | `proc.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ter_tsk` | `ERR ter_tsk(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `slp_tsk` | `ERR slp_tsk(W time)` | `proc.mkn` | ○ | あり | `ER_NONE` `ER_MINTR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wup_tsk` | `ERR wup_tsk(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` `ER_LIMIT` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `can_wup` | `WERR can_wup(W tskid)` | `proc.mkn` | ○ | あり | `ER_ID` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dly_tsk` | `ERR dly_tsk(W time)` | `proc.mkn` | ○ | あり | `ER_MINTR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_tid` | `W get_tid()` | `proc.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 1.2 メッセージ管理（8 関数）
 
@@ -115,25 +115,25 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `get_mbk` | `ERR get_mbk( VP *adr, W nblk, UW atr )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `rel_mbk` | `ERR rel_mbk( VP adr )` | `mem.mkn` | ○ | あり | `ER_MPTR` `ER_CTX` | —（核が返す） |  |
-| `mbk_sts` | `ERR mbk_sts( M_STATE *sts )` | `mem.mkn` | ○ | あり | `ER_ADR` | —（核が返す） |  |
-| `malloc` | `void* malloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `calloc` | `void* calloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `realloc` | `void* realloc( void *ptr, size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `free` | `void free( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Smalloc` | `void* Smalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Scalloc` | `void* Scalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Srealloc` | `void* Srealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Sfree` | `void Sfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Kmalloc` | `void* Kmalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Kcalloc` | `void* Kcalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Krealloc` | `void* Krealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Kfree` | `void Kfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Vmalloc` | `void* Vmalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
-| `Vcalloc` | `void* Vcalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Vrealloc` | `void* Vrealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） |  |
-| `Vfree` | `void Vfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） |  |
+| `get_mbk` | `ERR get_mbk( VP *adr, W nblk, UW atr )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `rel_mbk` | `ERR rel_mbk( VP adr )` | `mem.mkn` | ○ | あり | `ER_MPTR` `ER_CTX` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `mbk_sts` | `ERR mbk_sts( M_STATE *sts )` | `mem.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `malloc` | `void* malloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `calloc` | `void* calloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `realloc` | `void* realloc( void *ptr, size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `free` | `void free( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Smalloc` | `void* Smalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Scalloc` | `void* Scalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Srealloc` | `void* Srealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Sfree` | `void Sfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Kmalloc` | `void* Kmalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Kcalloc` | `void* Kcalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Krealloc` | `void* Krealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Kfree` | `void Kfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Vmalloc` | `void* Vmalloc( size_t size )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Vcalloc` | `void* Vcalloc( size_t nelem, size_t elsize )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Vrealloc` | `void* Vrealloc( void *ptr, size_t size )` | `mem.mkn` | ○ | なし | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `Vfree` | `void Vfree( void *ptr )` | `mem.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 1.6 ファイル管理（41 関数）
 
