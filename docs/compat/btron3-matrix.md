@@ -217,8 +217,8 @@
 | `chg_pda` | `WERR chg_pda(W atr)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `sig_buz` | `ERR sig_buz(W type)` | `evt.mkn` | ○ | あり | `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ctl_buz` | `ERR ctl_buz(W kind, UW *val)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `req_evt` | `ERR req_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_LIMIT` | —（核が返す） |  |
-| `las_evt` | `WERR las_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） |  |
+| `req_evt` | `ERR req_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_LIMIT` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `las_evt` | `WERR las_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 1.9 時計管理（4 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
