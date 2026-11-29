@@ -217,16 +217,16 @@
 | `gtst_pnt` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 範囲外は 1 で値を変えない・EG_GID・EG_ADR（描試五十三） | 原文 2.4 gtst_pnt |
 | `gdra_pnt` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 各モード・不正なモードは EG_PAR・EG_GID | 原文 2.4 gdra_pnt |
 | `gfil_pnt` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | af2c8ce（`make test` rc=0） | 描試: BLACK100・WHITE0・クリッピング・EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | 原文 2.4 gfil_pnt |
-| `gfra_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 幅 1・2・0・EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・回転（描試五十一）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT） |
+| `gfra_rec` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 幅 1・2・0・EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・回転（描試五十一）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gfra_rec。枠の線種は枠に沿った位置で決める（実装の選択） |
 | `gfil_rec` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | af2c8ce（`make test` rc=0） | 描試: 半開区間・クリッピング・EG_PAR・EG_ADR・EG_GID・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・回転（描試五十一）・ipat と mpat の形式変換（描試五十二） | 原文 2.4 gfil_rec |
-| `gfra_rrc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfra_rrc` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gfra_rrc。枠の線種は枠に沿った位置で決める（実装の選択） |
 | `gfil_rrc` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・EG_GID・EG_PAR・EG_ADR・モードの EG_PAR（描試五十三） | 原文 2.4 gfil_rrc |
-| `gfra_ovl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfra_ovl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gfra_ovl。枠の線種は枠に沿った位置で決める（実装の選択） |
 | `gfil_ovl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・回転（描試五十一）・ipat と mpat の形式変換（描試五十二）・EG_GID・EG_ADR・モードの EG_PAR（描試五十三） | 原文 2.4 gfil_ovl |
-| `gdra_arc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfra_sec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gdra_arc` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gdra_arc。枠の線種は枠に沿った位置で決める（実装の選択） |
+| `gfra_sec` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gfra_sec。枠の線種は枠に沿った位置で決める（実装の選択） |
 | `gfil_sec` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・EG_GID・EG_PAR・EG_ADR・モードの EG_PAR（描試五十三） | 原文 2.4 gfil_sec |
-| `gfra_cho` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfra_cho` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 2034acb（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・枠の線種（破線）・EG_GID・EG_PAR・EG_ADR（描試五十六） | 原文 2.4 gfra_cho。枠の線種は枠に沿った位置で決める（実装の選択） |
 | `gfil_cho` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・EG_GID・EG_PAR・EG_ADR・モードの EG_PAR（描試五十三） | 原文 2.4 gfil_cho |
 | `gdra_pln` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d422ec7（`make test` rc=0） | 描試: 描画・大きさ 1 は EG_PAR・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | **基準 1 が ×**: round を使わない。EG_LIMIT・EG_NOSPC の試験が無い |
 | `gfra_pol` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d422ec7（`make test` rc=0） | 描試: 枠・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | **基準 1 が ×**: round を使わない。誤りの試験が無い |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
 
-**適合確認済: 189 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 195 関数**（台帳にある 248 関数のうち）。
 
