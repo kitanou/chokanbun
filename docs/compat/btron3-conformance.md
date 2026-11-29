@@ -91,7 +91,7 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)（2.3: 37、2.4: 
 | 2.3 | 基本関数（描画環境、カラーマップ、座標変換） | dp/basic_func.html | 部分適合（`gopn_mem`・`gopn_dev`（`SCREEN` のみ）・`gcls_env`・`gnew_env`・`gini_env`・環境のデータ・座標変換。カラーマップ・クリッピング領域は未実装） |
 | 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（`gdra_pnt`・`gtst_pnt`・`gfil_pnt`・`gfil_rec`・`gfra_rec`・`gcop_bmp`。約 36 関数は未実装） |
 | 2.5 | 文字（列）描画関数 | dp/character_func.html | 一部（18/20 関数。8×8 ASCII のみ。[btron3-dp.md](btron3-dp.md)） |
-| 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | 部分適合: `ptr.mkn` で 6/6 関数（状態の保持だけ。画面には描かない。試験 `描試二十六`。[詳細](btron3-ptr.md)） |
+| 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | **適合確認済**（6 関数すべて。`ptr.mkn` と `dp.mkn` の `gfls_dev` での重ね描き。試験 `描試二十六` と screendump。[台帳](btron3-ledger.md)、[詳細](btron3-ptr.md)） |
 
 ### 第3章 外殻（シェル。HMI・統合情報環境）
 
@@ -127,10 +127,10 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)。関数別の実
 
 | **合計** | **495** | **495** | **482** |
 
-共有データ編は 68 節（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）: 実装済・未検証 4、部分適合 45、未実装 19（Phase 1 の記録は [btron3-phase1.md](btron3-phase1.md)）。**適合確認済みは第2編 第1章の 133 関数だけ**（[台帳](btron3-ledger.md)。関数ごとの機械判定は「名前の有無」であり、仕様どおりかは台帳で確かめる）。
+共有データ編は 68 節（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）: 実装済・未検証 4、部分適合 45、未実装 19（Phase 1 の記録は [btron3-phase1.md](btron3-phase1.md)）。**適合確認済みは第2編 第1章の 133 関数と 2.6 の 6 関数だけ**（[台帳](btron3-ledger.md)。関数ごとの機械判定は「名前の有無」であり、仕様どおりかは台帳で確かめる）。
 
 - 節単位の状態は最も低い API に引きずられるため、実質の進捗は第1章の API 単位表（[btron3-os.md](btron3-os.md)）で見る。
-- **適合確認済は 133 関数**（1.1 の 16 関数、1.6 の 33 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 20 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・849 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
+- **適合確認済は 139 関数**（2.6 の 6 関数、1.1 の 16 関数、1.6 の 33 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 20 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・849 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
 - 1.6 は篇藏 F0〜F3 と録層 B5（作成・削除・開閉・状態・レコード操作・ロック・属性・アクセス制御・パスワード・SYS の像ファイルと `cre_prc` の LINK 版。`gen_fil`・`fnd_lnk` ほか M3 のリンク系、接続系の `syn_fls`/`chg_fls`/`chg_fsm` を含む）まで実装済み。B6（写像・永続化）が次。
 
 ## 次の作業（Phase 0 の残り）

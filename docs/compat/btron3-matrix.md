@@ -356,12 +356,12 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `gini_ptr` | `ERR gini_ptr ( )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gdsp_ptr` | `ERR gdsp_ptr ( W req )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gset_ptr` | `ERR gset_ptr ( PTRSTL style, PTRIMG *img, COLOR fgcol, COLOR bgcol )` | `ptr.mkn` | ○ | あり | `EG_ADR` `EG_PAR` |  |  |
-| `gmov_ptr` | `ERR gmov_ptr ( PNT pos )` | `ptr.mkn` | ○ | あり | `EG_PAR` |  |  |
-| `gmot_ptr` | `ERR gmot_ptr ( W sts )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gget_ptr` | `W gget_ptr ( PTRSTS *sts, PTRIMG *img )` | `ptr.mkn` | ○ | あり | `EG_ADR` |  |  |
+| `gini_ptr` | `ERR gini_ptr ( )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gdsp_ptr` | `ERR gdsp_ptr ( W req )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_ptr` | `ERR gset_ptr ( PTRSTL style, PTRIMG *img, COLOR fgcol, COLOR bgcol )` | `ptr.mkn` | ○ | あり | `EG_ADR` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmov_ptr` | `ERR gmov_ptr ( PNT pos )` | `ptr.mkn` | ○ | あり | `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmot_ptr` | `ERR gmot_ptr ( W sts )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_ptr` | `W gget_ptr ( PTRSTS *sts, PTRIMG *img )` | `ptr.mkn` | ○ | あり | `EG_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.1 ウィンドウマネージャ（51 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
