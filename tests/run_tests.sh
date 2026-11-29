@@ -974,11 +974,11 @@ if [ -f "$OUT/kernel.elf" ]; then
         else
             fail "kernel qemu: 長時間 (成功=${LT_OK:-none} 頁残差=${LT_PG:-none} 識=${LT_ID:-none})"
         fi
-        # 子の出力 = 検証 21 + 殻の 問安 1 + 篇試 が術のパスで起動する 問安 1 + 貯試 が起動する 8 役
-        if [ "${K_CH:-0}" -eq $((231 + EX_NUM + 1)) ]; then
-            pass "kernel qemu: 起動・回収を 20 回繰り返しても頁が漏れず、毎回子が走る (子の出力 $((231 + EX_NUM + 1)) 回 = 検証 21 + 長時間 200 + 殻 1 + 篇試 1 + 貯試 8 + 枯渇の試験 $((EX_NUM + 1)))"
+        # 子の出力 = 検証 21 + 殻の 問安 1 + 篇試 が術のパスで起動する 問安 1 + 貯試 が起動する 10 役
+        if [ "${K_CH:-0}" -eq $((233 + EX_NUM + 1)) ]; then
+            pass "kernel qemu: 起動・回収を 20 回繰り返しても頁が漏れず、毎回子が走る (子の出力 $((233 + EX_NUM + 1)) 回 = 検証 21 + 長時間 200 + 殻 1 + 篇試 1 + 貯試 10 + 枯渇の試験 $((EX_NUM + 1)))"
         else
-            fail "kernel qemu: 起動・回収の繰り返し (子の出力=${K_CH:-0} 回、期待 $((231 + EX_NUM + 1)))"
+            fail "kernel qemu: 起動・回収の繰り返し (子の出力=${K_CH:-0} 回、期待 $((233 + EX_NUM + 1)))"
         fi
         # --- M5/P2: 殻が外部命令を起動する (引数 argc/argv と柄の継承) ----------------
         if grep -aq '^子行程起動 日月' "$KLOG" 2>/dev/null; then
@@ -1013,10 +1013,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 M6: メモリ管理 (1.5) get_mbk / rel_mbk / mbk_sts ----------------------
         MB_N="$(grep -ac '^貯試 ' "$KLOG" 2>/dev/null)"
         MB_BAD="$(grep -a '^貯試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${MB_N:-0}" -eq 56 ] && [ "${MB_BAD:-1}" -eq 0 ]; then
+        if [ "${MB_N:-0}" -eq 57 ] && [ "${MB_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 メモリ管理 (get_mbk・rel_mbk・mbk_sts・malloc 族・共有・システム・DELEXIT 権限・枯渇の ${MB_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 メモリ管理 (項目=${MB_N:-0}/56、失敗=${MB_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 メモリ管理 (項目=${MB_N:-0}/57、失敗=${MB_BAD:-?})"
             grep -a '^貯試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- M7a: イベント管理 (1.7) 漢令 192〜211 -----------------------------------
