@@ -9,7 +9,7 @@
 - 試験: `user/btron_*.mkn`（互換層の試験プログラム）がその名前を呼んでいるか。
 - 本体に現れないエラー: 原文のエラーコードのうち、**その関数の本体に名前が直接現れないもの**。他の関数が返す場合や、そもそも未対応の場合がある（要確認）。第1章は核が返すので対象外。
 - 3.8 は日本語名の関数で実装している。定義の直前の註に BTRON 名が書いてあるものを実装済みと数える（誤差があり得る）。対応は [design-object-model.md](design-object-model.md) と [btron3-conformance.md](btron3-conformance.md) の 3.8 の行を参照。
-- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（71 関数）。
+- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（97 関数）。
 - 注記: [btron3-matrix-notes.tsv](btron3-matrix-notes.tsv) から入れる。「実装依存」は原文が実装に任せる画面デザイン（[btron3-phase3-gap.md](btron3-phase3-gap.md) の A）で、操作の意味は仕様どおり。注記だけ直すときは `python3 tools/spec_matrix.py renote docs/compat/btron3-matrix.md`。
 
 - 引数: 原型の引数の数と、実装の受ける引数の数が合うか（○ 合う、× 合わない、— 比べられない）。型・意味までは見ない。
@@ -185,38 +185,38 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `opn_dev` | `WERR opn_dev(TC* dev, W o_mode, W* error)` | `dev.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_LIMIT` `ER_MINTR` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_PAR` `ER_RONLY` | —（核が返す） |  |
-| `cls_dev` | `ERR cls_dev(W dd, W eject, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_DD` `ER_IO` `ER_MINTR` | —（核が返す） |  |
-| `rea_dev` | `ERR rea_dev(W dd, W start, B* buf, W size, W* a_size, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DD` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_MINTR` `ER_NODEV` `ER_NOMDA` `ER_PAR` | —（核が返す） |  |
-| `wri_dev` | `ERR wri_dev(W dd, W start, B* buf, W size, W* a_size, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DD` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_MINTR` `ER_NODEV` `ER_NOMDA` `ER_PAR` `ER_RONLY` | —（核が返す） |  |
-| `chg_dmd` | `ERR chg_dmd(TC* dev, W mode)` | `dev.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_NOEXS` `ER_PAR` | —（核が返す） |  |
-| `dev_sts` | `ERR dev_sts(TC* dev, DEV_STATE* buf)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_NOEXS` | —（核が返す） |  |
-| `get_dev` | `WERR get_dev(TC* dev, W devno)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_NOEXS` | —（核が返す） |  |
-| `lst_dev` | `WERR lst_dev(DEV_INFO* dev, W ndev)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） |  |
+| `opn_dev` | `WERR opn_dev(TC* dev, W o_mode, W* error)` | `dev.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_LIMIT` `ER_MINTR` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_PAR` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `cls_dev` | `ERR cls_dev(W dd, W eject, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_DD` `ER_IO` `ER_MINTR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `rea_dev` | `ERR rea_dev(W dd, W start, B* buf, W size, W* a_size, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DD` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_MINTR` `ER_NODEV` `ER_NOMDA` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wri_dev` | `ERR wri_dev(W dd, W start, B* buf, W size, W* a_size, W* error)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DD` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_MINTR` `ER_NODEV` `ER_NOMDA` `ER_PAR` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_dmd` | `ERR chg_dmd(TC* dev, W mode)` | `dev.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_NOEXS` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dev_sts` | `ERR dev_sts(TC* dev, DEV_STATE* buf)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_NOEXS` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_dev` | `WERR get_dev(TC* dev, W devno)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_NOEXS` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `lst_dev` | `WERR lst_dev(DEV_INFO* dev, W ndev)` | `dev.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `sus_dev` | `WERR sus_dev(UW mode)` | `dev.mkn` | ○ | あり | `ER_BUSY` `ER_PAR` `ER_LIMIT` `ER_MINTR` | —（核が返す） |  |
 
 ## 1.8 イベント管理（20 関数）
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `get_evt` | `WERR get_evt(W t_mask, EVENT* evt, W opt)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_PAR` `ER_NOSPC` | —（核が返す） |  |
-| `put_evt` | `ERR put_evt(EVENT* evt, W opt)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOSPC` `ER_PAR` | —（核が返す） |  |
-| `clr_evt` | `ERR clr_evt(W t_mask, W last_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） |  |
-| `get_pdp` | `WERR get_pdp(PNT* pos)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） |  |
-| `set_pdp` | `WERR set_pdp(PNT pos)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） |  |
-| `get_etm` | `ERR get_etm(UW* time)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） |  |
-| `get_kmp` | `ERR get_kmp(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） |  |
-| `chg_emk` | `WERR chg_emk(W mask)` | `evt.mkn` | ○ | あり | — | —（核が返す） |  |
-| `set_krp` | `ERR set_krp(W offset, W interval)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） |  |
-| `get_krp` | `ERR get_krp(W* offset, W* interval)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） |  |
-| `set_krm` | `ERR set_krm(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） |  |
-| `get_krm` | `ERR get_krm(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） |  |
-| `get_kid` | `ERR get_kid(KBD_ID* id)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） |  |
-| `get_ktb` | `WERR get_ktb(KeyTab* keytab)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） |  |
-| `set_ktb` | `ERR set_ktb(KeyTab* keytab)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） |  |
-| `chg_pda` | `WERR chg_pda(W atr)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） |  |
-| `sig_buz` | `ERR sig_buz(W type)` | `evt.mkn` | ○ | あり | `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` | —（核が返す） |  |
-| `ctl_buz` | `ERR ctl_buz(W kind, UW *val)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_ADR` | —（核が返す） |  |
+| `get_evt` | `WERR get_evt(W t_mask, EVENT* evt, W opt)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `put_evt` | `ERR put_evt(EVENT* evt, W opt)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOSPC` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `clr_evt` | `ERR clr_evt(W t_mask, W last_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_pdp` | `WERR get_pdp(PNT* pos)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `set_pdp` | `WERR set_pdp(PNT pos)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_etm` | `ERR get_etm(UW* time)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_kmp` | `ERR get_kmp(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_emk` | `WERR chg_emk(W mask)` | `evt.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `set_krp` | `ERR set_krp(W offset, W interval)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_krp` | `ERR get_krp(W* offset, W* interval)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `set_krm` | `ERR set_krm(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_krm` | `ERR get_krm(KeyMap keymap)` | `evt.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_kid` | `ERR get_kid(KBD_ID* id)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `get_ktb` | `WERR get_ktb(KeyTab* keytab)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `set_ktb` | `ERR set_ktb(KeyTab* keytab)` | `evt.mkn` | ○ | あり | `ER_ADR` `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_pda` | `WERR chg_pda(W atr)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `sig_buz` | `ERR sig_buz(W type)` | `evt.mkn` | ○ | あり | `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ctl_buz` | `ERR ctl_buz(W kind, UW *val)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `req_evt` | `ERR req_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_LIMIT` | —（核が返す） |  |
 | `las_evt` | `WERR las_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） |  |
 
