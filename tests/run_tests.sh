@@ -1031,10 +1031,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- M7b: デバイス管理 (1.8) 漢令 212〜220 -----------------------------------
         DV_N="$(grep -ac '^設試 ' "$KLOG" 2>/dev/null)"
         DV_BAD="$(grep -a '^設試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${DV_N:-0}" -eq 97 ] && [ "${DV_BAD:-1}" -eq 0 ]; then
+        if [ "${DV_N:-0}" -eq 107 ] && [ "${DV_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 デバイス管理 (opn_dev・cls_dev・rea_dev・wri_dev・chg_dmd・dev_sts・get_dev・lst_dev・sus_dev の ${DV_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 デバイス管理 (項目=${DV_N:-0}/97、失敗=${DV_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 デバイス管理 (項目=${DV_N:-0}/107、失敗=${DV_BAD:-?})"
             grep -a '^設試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- vda (virtio-blk): QEMU が終わったあとのディスクイメージに、書いた区画が届いている ----
