@@ -1022,10 +1022,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- M7a: イベント管理 (1.7) 漢令 192〜211 -----------------------------------
         EV_N="$(grep -ac '^件試 ' "$KLOG" 2>/dev/null)"
         EV_BAD="$(grep -a '^件試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${EV_N:-0}" -eq 73 ] && [ "${EV_BAD:-1}" -eq 0 ]; then
+        if [ "${EV_N:-0}" -eq 79 ] && [ "${EV_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 イベント管理 (get_evt・put_evt・clr_evt・get_pdp・set_pdp・get_etm・get_kmp・chg_emk・set_krp・get_krp・set_krm・get_krm・get_kid・get_ktb・set_ktb・chg_pda・sig_buz・ctl_buz・req_evt・las_evt の ${EV_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 イベント管理 (項目=${EV_N:-0}/73、失敗=${EV_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 イベント管理 (項目=${EV_N:-0}/79、失敗=${EV_BAD:-?})"
             grep -a '^件試 ' "$KLOG" 2>/dev/null | grep -av '0x0000000000000001$' | sed 's/^/      /' | head -40
         fi
         # --- M7b: デバイス管理 (1.8) 漢令 212〜220 -----------------------------------
