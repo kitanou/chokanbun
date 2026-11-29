@@ -1,0 +1,9 @@
+註 BTRON3 1.1 の形式-A (W MAIN(MESSAGE *msg))。要: lib.mkn。
+註 この取込みを使う命令は 民務 (user_main) を定めず、術曰「MAIN」 受「msg」之無符六四 返 無符六四 を定める。
+註 msg は生成時に指定したメッセージ (cre_prc の MESSAGE。msg_type に関係なく受け取れる。NULL で生成されたら型 0・大きさ 0)。
+註 核は起動メッセージを引数の頁の 0x407FFEC0 に置く (kernel/proc/spawn.mkn の 起写偏)。MAIN からの戻りは ext_prc と同じ。
+常「起信番地」之無符六四 為 0x407FFEC0
+
+公開 記號「user_main」 術曰「民務」 受「引数」之無符六四 受「引表」之無符六四 返 無符六四
+    歸 呼「MAIN」以(起信番地)
+終術

@@ -351,7 +351,15 @@ sh tools/mkimage.sh user/btron_task.mkn "$OUT/btron_task.zo" "$OUT" 2>"$OUT/user
         fail "user: BTRON3 互換層の試験 副試 を漢像にビルド"
         sed 's/^/      /' "$OUT/user_btron_task.build.log" | head -10
     }
-KIMG_ARGS=(問安="$OUT/hello.zo" 數="$OUT/count.zo" 異常試="$OUT/fault.zo" 識試="$OUT/btron_gtid.zo" 名試="$OUT/btron_gname.zo" 時試="$OUT/btron_clk.zo" 時元試="$OUT/time_test.zo" 時="$OUT/time_cmd.zo" 信試="$OUT/btron_msg.zo" 利試="$OUT/btron_usr.zo" 強試="$OUT/btron_term.zo" 同試="$OUT/btron_sync.zo" 緩試="$OUT/btron_comm.zo" 録試="$OUT/btron_file.zo" 篇試="$OUT/pian_test.zo" 永試="$OUT/pian_persist.zo" 貯試="$OUT/btron_mem.zo" 件試="$OUT/btron_evt.zo" 設試="$OUT/btron_dev.zo" 系試="$OUT/btron_sys.zo" 例試="$OUT/btron_exc.zo" 描試="$OUT/btron_dp.zo" 信手試="$OUT/btron_msg_hdr.zo" 副試="$OUT/btron_task.zo" 実試="$OUT/btron_omgr.zo" 実作="$OUT/obj.zo" 仮置="$OUT/obj.zo" 実削="$OUT/obj.zo" 実目="$OUT/obj.zo" 実名="$OUT/obj.zo" objapp="$OUT/obj_app.zo" 標="$OUT/tag_cmd.zo" 索="$OUT/tag_cmd.zo" 競試="$OUT/stress.zo" 管試="$OUT/pipe_test.zo" 換試="$OUT/exec_test.zo" 分試="$OUT/fork_test.zo" 讀="$OUT/cat_cmd.zo" 計="$OUT/wc_cmd.zo" 字句="$OUT/lex_cmd.zo" 構文="$OUT/ast_cmd.zo" 型検="$OUT/tc_cmd.zo" 機譯="$OUT/cc_cmd.zo" 源増="$OUT/src_gen.zo" 源受="$OUT/src_in.zo")
+for fm in a b; do
+    sh tools/mkimage.sh user/btron_main_$fm.mkn "$OUT/btron_main_$fm.zo" "$OUT" 2>"$OUT/user_btron_main_$fm.build.log" \
+        && pass "user: BTRON3 互換層 1.1 の形式-${fm} の子 (btron_main_$fm) を漢像にビルド" || {
+            fail "user: BTRON3 互換層 1.1 の形式-${fm} の子 を漢像にビルド"
+            sed 's/^/      /' "$OUT/user_btron_main_$fm.build.log" | head -10
+        }
+done
+# 形甲・形乙 は cre_prc で SYS から引くので、SYS に公開される先頭 31 件 (録件数 32) に置く。
+KIMG_ARGS=(問安="$OUT/hello.zo" 數="$OUT/count.zo" 異常試="$OUT/fault.zo" 形甲="$OUT/btron_main_a.zo" 名試="$OUT/btron_gname.zo" 時試="$OUT/btron_clk.zo" 形乙="$OUT/btron_main_b.zo" 時="$OUT/time_cmd.zo" 信試="$OUT/btron_msg.zo" 利試="$OUT/btron_usr.zo" 強試="$OUT/btron_term.zo" 同試="$OUT/btron_sync.zo" 緩試="$OUT/btron_comm.zo" 録試="$OUT/btron_file.zo" 篇試="$OUT/pian_test.zo" 永試="$OUT/pian_persist.zo" 貯試="$OUT/btron_mem.zo" 件試="$OUT/btron_evt.zo" 設試="$OUT/btron_dev.zo" 系試="$OUT/btron_sys.zo" 例試="$OUT/btron_exc.zo" 描試="$OUT/btron_dp.zo" 信手試="$OUT/btron_msg_hdr.zo" 副試="$OUT/btron_task.zo" 実試="$OUT/btron_omgr.zo" 実作="$OUT/obj.zo" 仮置="$OUT/obj.zo" 実削="$OUT/obj.zo" 実目="$OUT/obj.zo" 実名="$OUT/obj.zo" objapp="$OUT/obj_app.zo" 標="$OUT/tag_cmd.zo" 索="$OUT/tag_cmd.zo" 競試="$OUT/stress.zo" 管試="$OUT/pipe_test.zo" 換試="$OUT/exec_test.zo" 分試="$OUT/fork_test.zo" 讀="$OUT/cat_cmd.zo" 計="$OUT/wc_cmd.zo" 字句="$OUT/lex_cmd.zo" 構文="$OUT/ast_cmd.zo" 型検="$OUT/tc_cmd.zo" 機譯="$OUT/cc_cmd.zo" 源増="$OUT/src_gen.zo" 源受="$OUT/src_in.zo" 識試="$OUT/btron_gtid.zo" 時元試="$OUT/time_test.zo")
 if [ "$TOOLCHAIN" = kanbun ]; then
     # 機械漢文のツールチェーン: 像表と漢像を核の rodata へ埋め込み、核の ELF を作る (gen-images.sh・clang・ld.lld の代わり)
     rm -f "$OUT/kernel.elf"
@@ -1078,10 +1086,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         fi
         DP_N="$(grep -ac '^描試 ' "$KLOG" 2>/dev/null)"
         DP_BAD="$(grep -a '^描試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${DP_N:-0}" -eq 247 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
+        if [ "${DP_N:-0}" -eq 258 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (汎用メモリ描画環境・描画環境のデータ・座標変換・点と長方形の描画・描画モードの ${DP_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/247、失敗=${DP_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/258、失敗=${DP_BAD:-?})"
             grep -a '^描試 ' "$KLOG" 2>/dev/null | sed 's/^/      /' | head -60
         fi
         MH_N="$(grep -ac '^信手試 ' "$KLOG" 2>/dev/null)"
@@ -1118,10 +1126,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 1.6 B1: ファイル管理の接続とパス解決 ----------------------------------
         FL_N="$(grep -ac '^録試 ' "$KLOG" 2>/dev/null)"
         FL_BAD="$(grep -a '^録試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${FL_N:-0}" -eq 132 ] && [ "${FL_BAD:-1}" -eq 0 ]; then
+        if [ "${FL_N:-0}" -eq 139 ] && [ "${FL_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 ファイル管理 B1・B2 (接続・get_lnk・chg_wrk・作成・削除・開閉・状態の ${FL_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 ファイル管理 B1 (項目=${FL_N:-0}/132、失敗=${FL_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 ファイル管理 B1 (項目=${FL_N:-0}/139、失敗=${FL_BAD:-?})"
             grep -a '^録試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- #42 G6b: メッセージバッファとランデブポート (1.3) ------------------------
@@ -1753,6 +1761,54 @@ PYEOF
             fail "kernel qemu: 窓の重なりの再表示 (画素=${OVL_PX:-none})"
             grep -a '^描試' "$OUT/gpu_ovl.log" 2>/dev/null | sed 's/^/      /' | head -6
         fi
+        # --- 2.6 ポインタの表示: 描試 P が青の画面に標準の矢印のポインタを (200, 100) に置いて gfls_dev で出す。screendump で縁が黒・中が白・外が青、
+        #     出した後の描画環境のビットマップにはポインタが残らない (針戻 1)。
+        gpu_boot "$OUT/gpu_ptr.log" 1 "$OUT/gpu_ptr.ppm" "描試 針提示" P
+        PTR_PX="$(python3 -I - "$OUT/gpu_ptr.ppm" <<'PYEOF' 2>/dev/null
+import sys
+try:
+    d = open(sys.argv[1], "rb").read()
+    head = d.split(b"\n", 3)
+    w, h = map(int, head[1].split())
+    px = head[3]
+    def p(x, y):
+        o = (y * w + x) * 3
+        return tuple(px[o:o + 3])
+    ok = (head[0] == b"P6" and (w, h) == (320, 240) and len(px) >= w * h * 3
+          and p(200, 100) == (0, 0, 0) and p(203, 105) == (255, 255, 255) and p(215, 100) == (0, 0, 255) and p(100, 50) == (0, 0, 255))
+    print("ok" if ok else "bad %s %s %s %s" % (p(200, 100), p(203, 105), p(215, 100), p(100, 50)))
+except Exception as e:
+    print("error", e)
+PYEOF
+)"
+        if [ "$PTR_PX" = "ok" ] && grep -aq '^描試 針戻 0x0000000000000001' "$OUT/gpu_ptr.log" && grep -aq '^描試 針提示 0x0000000000000000' "$OUT/gpu_ptr.log"; then
+            pass "kernel qemu: ポインタの表示 (2.6): gini_ptr・gmov_ptr のポインタが gfls_dev で画面に重なり (screendump の縁が黒・中が白・外が青)、描画環境のビットマップには残らない"
+        else
+            fail "kernel qemu: ポインタの表示 (画素=${PTR_PX:-none})"
+            grep -a '^描試' "$OUT/gpu_ptr.log" 2>/dev/null | sed 's/^/      /' | head -6
+        fi
+        gpu_boot "$OUT/gpu_ptrh.log" 1 "$OUT/gpu_ptrh.ppm" "描試 針提示" Q
+        PTRH_PX="$(python3 -I - "$OUT/gpu_ptrh.ppm" <<'PYEOF' 2>/dev/null
+import sys
+try:
+    d = open(sys.argv[1], "rb").read()
+    head = d.split(b"\n", 3)
+    w, h = map(int, head[1].split())
+    px = head[3]
+    def p(x, y):
+        o = (y * w + x) * 3
+        return tuple(px[o:o + 3])
+    ok = head[0] == b"P6" and (w, h) == (320, 240) and p(200, 100) == (0, 0, 255) and p(203, 105) == (0, 0, 255)
+    print("ok" if ok else "bad %s %s" % (p(200, 100), p(203, 105)))
+except Exception as e:
+    print("error", e)
+PYEOF
+)"
+        if [ "$PTRH_PX" = "ok" ] && grep -aq '^描試 針提示 0x0000000000000000' "$OUT/gpu_ptrh.log"; then
+            pass "kernel qemu: ポインタの消去 (2.6): gdsp_ptr(0) で消去要求数が 1 のポインタは gfls_dev で画面に出ない"
+        else
+            fail "kernel qemu: ポインタの消去 (画素=${PTRH_PX:-none})"
+        fi
         # --- F7 入力 (virtio-input): virtio-keyboard-device・virtio-tablet-device を付けた起動で、キー a の押下と離し・PD の絶対位置 (QMP)・
         #     ボタンの押下と離しを外から注入し、件試 I が get_evt / get_pdp で型・情・位置を出す。装置が無い起動は他の試験が見ている。
         input_boot() {  # $1 = ログ
@@ -1790,6 +1846,22 @@ PYEOF
                 sleep 0.3
             done
             for _ in $(seq 1 40); do grep -aq "入力 座" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            # las_evt: ポインタの移動だけ、次にシフトキーだけを注入する
+            for _ in $(seq 1 40); do grep -aq "入力 移待" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            python3 -I - "$itmp/qmp.sock" <<'PYEOF' >/dev/null 2>&1
+import socket, sys, json
+s = socket.socket(socket.AF_UNIX); s.connect(sys.argv[1]); s.settimeout(2)
+def rd():
+    try: return s.recv(4096)
+    except Exception: return b""
+rd()
+s.sendall(b'{"execute":"qmp_capabilities"}\n'); rd()
+ev = [{"type": "abs", "data": {"axis": "x", "value": 8192}}, {"type": "abs", "data": {"axis": "y", "value": 16384}}]
+s.sendall(json.dumps({"execute": "input-send-event", "arguments": {"events": ev}}).encode() + b"\n"); rd()
+PYEOF
+            for _ in $(seq 1 40); do grep -aq "入力 鍵待" "$ilog" 2>/dev/null && break; sleep 0.25; done
+            printf 'sendkey shift\n' | nc -U "$itmp/mon.sock" -w 1 >/dev/null 2>&1
+            for _ in $(seq 1 40); do grep -aq "入力 鍵 " "$ilog" 2>/dev/null && break; sleep 0.25; done
             kill "$iq" 2>/dev/null
             wait "$iq" 2>/dev/null
             kill "$ifp" 2>/dev/null
@@ -1797,11 +1869,11 @@ PYEOF
             rm -rf "$itmp"
         }
         input_boot "$OUT/input_on.log"
-        if [ "$(grep -a '^件試 入力 ' "$OUT/input_on.log" | sed 's/^件試 入力 //' | tr '\n' '|')" = "待機 0x0000000000000000|型 0x0000000000000003|情 0x000000000061001e|型 0x0000000000000004|情 0x000000000061001e|型 0x0000000000000003|情 0x000000000041001e|型 0x0000000000000004|情 0x000000000041001e|型 0x0000000000000001|情 0x0000000000000000|型 0x0000000000000002|情 0x0000000000000000|座 0x00000000003c00a0|" ]; then
-            pass "kernel qemu: 入力装置 (virtio-input): キーボードの a の押下・離しが EV_KEYDWN/EV_KEYUP (キーコード 0x1e と文字 'a'、シフトで 'A'・シフトキー自体はイベントなし)、タブレットのボタンが EV_BUTDWN/EV_BUTUP、絶対位置 (16384, 8192) が画面座標 (160, 60) で get_pdp に出る"
+        if [ "$(grep -a '^件試 入力 ' "$OUT/input_on.log" | sed 's/^件試 入力 //' | tr '\n' '|')" = "待機 0x0000000000000000|型 0x0000000000000003|情 0x000000000061001e|型 0x0000000000000004|情 0x000000000061001e|型 0x0000000000000003|情 0x000000000041001e|型 0x0000000000000004|情 0x000000000041001e|型 0x0000000000000001|情 0x0000000000000000|型 0x0000000000000002|情 0x0000000000000000|座 0x00000000003c00a0|送 0x0000000000000001|信 0x000000000000000a|件 0x0000000000000003|移待 0x0000000000000000|移 0x0000000000000001|鍵待 0x0000000000000000|鍵 0x0000000000000001|" ]; then
+            pass "kernel qemu: 入力装置 (virtio-input): キーボードの a の押下・離しが EV_KEYDWN/EV_KEYUP (キーコード 0x1e と文字 'a'、シフトで 'A'・シフトキー自体はイベントなし)、タブレットのボタンが EV_BUTDWN/EV_BUTUP、絶対位置 (16384, 8192) が画面座標 (160, 60) で get_pdp に出る。req_evt のメッセージの送り手は 1、las_evt の EM_BUTDWN はポインタの移動だけで、EM_KEYDWN はシフトキーだけで 0 に戻る"
         else
             fail "kernel qemu: 入力装置 (virtio-input)"
-            grep -a '^件試 入力 ' "$OUT/input_on.log" 2>/dev/null | sed 's/^/      /' | head -12
+            grep -a '^件試 入力 ' "$OUT/input_on.log" 2>/dev/null | sed 's/^/      /' | head -20
         fi
         # --- 独立ブートローダー: 導 が virtio-blk の核イメージ (KBL1) を読んで、DTB を避難させ、核へ移譲する ----------
         loader_boot() {  # $1 = ログ、$2 = 追加の QEMU 引数 (機械 -machine など)、$3 = ディスクイメージ ("" なら装置なし)

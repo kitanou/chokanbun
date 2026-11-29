@@ -49,7 +49,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `cre_prc` | `WERR cre_prc(LINK* lnk, W pri, MESSAGE* msg)` | `msg.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMEM` `ER_NOSPC` `ER_PPRI` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
+| `cre_prc` | `WERR cre_prc(LINK* lnk, W pri, MESSAGE* msg)` | `msg.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMEM` `ER_NOSPC` `ER_PPRI` `ER_REC` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ext_prc` | `VOID ext_prc(W code)` | `msg.mkn` | ○ | あり | — | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ter_prc` | `ERR ter_prc(W pid, W code, W opt)` | `proc.mkn` | ○ | あり | `ER_SELF` `ER_NOPRC` `ER_LEVEL` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `chg_pri` | `WERR chg_pri(W id, W pri, W opt)` | `proc.mkn` | ○ | あり | `ER_NOPRC` `ER_ID` `ER_PPRI` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -139,24 +139,24 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `get_lnk` | `WERR get_lnk(TC *path, LINK *lnk, W mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_FNAME` `ER_IO` `ER_NOFS` `ER_NOEXS` `ER_NOSPC` `ER_PAR` | —（核が返す） |  |
-| `chg_wrk` | `ERR chg_wrk(LINK *lnk)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） |  |
-| `cre_fil` | `WERR cre_fil(LINK *lnk, TC *name, A_MODE *mode, UH atype, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
-| `cre_lnk` | `ERR cre_lnk(LINK *lnk, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
-| `gen_fil` | `WERR gen_fil(LINK *lnk, TC *name, F_STATE *stat, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
+| `get_lnk` | `WERR get_lnk(TC *path, LINK *lnk, W mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_FNAME` `ER_IO` `ER_NOFS` `ER_NOEXS` `ER_NOSPC` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `chg_wrk` | `ERR chg_wrk(LINK *lnk)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `cre_fil` | `WERR cre_fil(LINK *lnk, TC *name, A_MODE *mode, UH atype, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `cre_lnk` | `ERR cre_lnk(LINK *lnk, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gen_fil` | `WERR gen_fil(LINK *lnk, TC *name, F_STATE *stat, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `opn_fil` | `WERR opn_fil(LINK *lnk, W o_mode, TC *pwd)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_PWD` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cls_fil` | `ERR cls_fil(W fd)` | `file.mkn` | ○ | あり | `ER_FD` `ER_IO` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `del_fil` | `WERR del_fil(LINK *org, LINK *lnk, W force)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_LOCK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PERM` `ER_REC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `see_rec` | `ERR see_rec(W fd, W offset, W mode, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `fnd_rec` | `WERR fnd_rec(W fd, W mode, UW typemask, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_PAR` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `fnd_lnk` | `ERR fnd_lnk(W fd, W mode, LINK *lnk, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOSPC` `ER_NOEXS` `ER_NOFS` `ER_PAR` `ER_REC` | —（核が返す） |  |
+| `fnd_lnk` | `ERR fnd_lnk(W fd, W mode, LINK *lnk, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOSPC` `ER_NOEXS` `ER_NOFS` `ER_PAR` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rea_rec` | `WERR rea_rec(W fd, W offset, B *buf, W size, W *r_size, UH *subtype)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wri_rec` | `ERR wri_rec(W fd, W offset, B *buf, W size, W *r_size, UH *subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_NODSK` `ER_PAR` `ER_SZOVR` | —（核が返す） |  |
 | `ins_rec` | `ERR ins_rec(W fd, B *buf, W size, W type, UH subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_PAR` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
-| `apd_rec` | `ERR apd_rec(W fd, B *buf, W size, W type, UH subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_PAR` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
+| `apd_rec` | `ERR apd_rec(W fd, B *buf, W size, W type, UH subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_PAR` `ER_REC` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `del_rec` | `WERR del_rec(W fd)` | `file.mkn` | ○ | あり | `ER_BUSY` `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_NOSPC` | —（核が返す） |  |
 | `trc_rec` | `ERR trc_rec(W fd, W size)` | `file.mkn` | ○ | あり | `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_PAR` `ER_REC` | —（核が返す） |  |
-| `xch_fil` | `ERR xch_fil(W fd_1, W fd_2)` | `file.mkn` | ○ | あり | `ER_FD` `ER_IO` `ER_LOCK` `ER_NOSPC` `ER_PAR` `ER_XFS` | —（核が返す） |  |
+| `xch_fil` | `ERR xch_fil(W fd_1, W fd_2)` | `file.mkn` | ○ | あり | `ER_FD` `ER_IO` `ER_LOCK` `ER_NOSPC` `ER_PAR` `ER_XFS` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `loc_rec` | `ERR loc_rec(W fd, W mode)` | `file.mkn` | ○ | あり | `ER_ENDR` `ER_FD` `ER_IO` `ER_LIMIT` `ER_LOCK` `ER_MINTR` `ER_NOSPC` `ER_PAR` | —（核が返す） |  |
 | `chk_fil` | `WERR chk_fil(LINK *lnk, W mode, TC *pwd)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_PWD` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `chg_fmd` | `ERR chg_fmd(LINK *lnk, A_MODE *mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -164,13 +164,13 @@
 | `chg_fpw` | `ERR chg_fpw(W fd, TC *pwd)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_FD` `ER_ADR` `ER_NOSPC` `ER_IO` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `chg_fnm` | `ERR chg_fnm(LINK *lnk, TC *name)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_FNAME` `ER_PERM` `ER_RONLY` | —（核が返す） |  |
 | `chg_ftm` | `ERR chg_ftm(LINK *lnk, F_TIME *times)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `fil_sts` | `WERR fil_sts(LINK *lnk, TC *name, F_STATE *stat, F_LOCATE *locat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） |  |
+| `fil_sts` | `WERR fil_sts(LINK *lnk, TC *name, F_STATE *stat, F_LOCATE *locat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ofl_sts` | `WERR ofl_sts(W fd, TC *name, F_STATE *stat, F_LOCATE *locat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `lnk_sts` | `WERR lnk_sts(LINK *lnk, F_LINK *stat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `syn_lnk` | `WERR syn_lnk(LINK *lnk, W opt)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` `ER_RONLY` | —（核が返す） |  |
+| `syn_lnk` | `WERR syn_lnk(LINK *lnk, W opt)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `get_dfm` | `ERR get_dfm(DA_MODE *mode)` | `file.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `set_dfm` | `ERR set_dfm(DA_MODE *mode)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `att_fls` | `ERR att_fls(TC *dev, TC *name, LINK *lnk, UW mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_TRON` | —（核が返す） |  |
+| `att_fls` | `ERR att_fls(TC *dev, TC *name, LINK *lnk, UW mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_TRON` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `det_fls` | `ERR det_fls(TC *dev, W eject)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOMDA` `ER_NOSPC` `ER_RONLY` | —（核が返す） |  |
 | `syn_fls` | `ERR syn_fls(VOID)` | `file.mkn` | ○ | あり | `ER_IO` `ER_NOMDA` `ER_NOSPC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `fls_sts` | `WERR fls_sts(TC *dev, FS_STATE *buff)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_TRON` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -217,8 +217,8 @@
 | `chg_pda` | `WERR chg_pda(W atr)` | `evt.mkn` | ○ | あり | `ER_BUSY` `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `sig_buz` | `ERR sig_buz(W type)` | `evt.mkn` | ○ | あり | `ER_DEV` `ER_ERDEV` `ER_IO` `ER_NODEV` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ctl_buz` | `ERR ctl_buz(W kind, UW *val)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `req_evt` | `ERR req_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_LIMIT` | —（核が返す） |  |
-| `las_evt` | `WERR las_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） |  |
+| `req_evt` | `ERR req_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` `ER_LIMIT` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `las_evt` | `WERR las_evt(W t_mask)` | `evt.mkn` | ○ | あり | `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 1.9 時計管理（4 関数）
 
@@ -248,63 +248,63 @@
 | `gopn_dev` | `GID gopn_dev ( TC *dev, B *par )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_LIMIT` `EG_NOEXS` `EG_NOSPC` | `EG_DEV` |  |
 | `gopn_mem` | `GID gopn_mem ( TC *dev, BMP *bmap, B *par )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_LIMIT` `EG_NOEXS` `EG_NOSPC` `EG_PAR` | `EG_DEV` `EG_NOSPC` |  |
 | `gnew_env` | `GID gnew_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_LIMIT` `EG_NOSPC` | `EG_NOSPC` |  |
-| `gini_env` | `ERR gini_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` |  |  |
-| `gget_spc` | `ERR gget_spc ( TC *dev, DEVSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_NOEXS` |  |  |
-| `gget_dev` | `ERR gget_dev ( W gid, TC dev[11] )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gget_dsp` | `ERR gget_dsp ( W gid, DEVSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gget_csp` | `ERR gget_csp ( W gid, CSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_GID` |  |  |
+| `gini_env` | `ERR gini_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_spc` | `ERR gget_spc ( TC *dev, DEVSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_dev` | `ERR gget_dev ( W gid, TC dev[11] )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_dsp` | `ERR gget_dsp ( W gid, DEVSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_csp` | `ERR gget_csp ( W gid, CSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gset_bcs` | `ERR gset_bcs ( GID gid, CSPEC *cspec )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` |  |  |
 | `gget_bcs` | `ERR gget_bcs ( GID gid, CSPEC *cspec )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` |  |  |
-| `gset_col` | `W gset_col ( GID gid, UW p, COLOR *cv, UW cnt )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` `EG_PAR` | `EG_ADR` `EG_PAR` |  |
-| `gget_col` | `W gget_col ( GID gid, UW p, COLOR OUT *cv, UW cnt )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` `EG_PAR` |  |  |
+| `gset_col` | `W gset_col ( GID gid, UW p, COLOR *cv, UW cnt )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` `EG_PAR` | `EG_ADR` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_col` | `W gget_col ( GID gid, UW p, COLOR OUT *cv, UW cnt )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gcnv_col` | `W gcnv_col ( GID gid, COLOR cv, PIXVAL OUT *pixv )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_GID` |  |  |
-| `gset_msk` | `ERR gset_msk ( GID gid, PIXVAL pixv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_NOSPT` | `EG_NOSPT` |  |
-| `gget_msk` | `ERR gget_msk ( GID gid, PIXVAL OUT *pixv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_NOSPT` | `EG_NOSPT` |  |
+| `gset_msk` | `ERR gset_msk ( GID gid, PIXVAL pixv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_NOSPT` | `EG_NOSPT` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_msk` | `ERR gget_msk ( GID gid, PIXVAL OUT *pixv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_NOSPT` | `EG_NOSPT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gget_clp` | `ERR gget_clp ( GID gid, GRGN *clip, W csize, W *a_size )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
 | `gset_clp` | `ERR gset_clp ( GID gid, GRGN *clip )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_NOSPC` `EG_PAR` |  |
-| `gget_fra` | `ERR gget_fra ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` |  |
-| `gset_fra` | `ERR gset_fra ( GID gid, RECT r )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` | `EG_PAR` |  |
-| `gget_vis` | `ERR gget_vis ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` |  |
-| `gset_vis` | `ERR gset_vis ( GID gid, RECT r )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` | `EG_PAR` |  |
-| `gget_for` | `ERR gget_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gset_for` | `ERR gset_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  |  |
-| `gsiz_pat` | `ERR gsiz_pat ( GID gid, UW kind, UW hsize, UW vsize, W *size )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  |  |
+| `gget_fra` | `ERR gget_fra ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_fra` | `ERR gset_fra ( GID gid, RECT r )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` | `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_vis` | `ERR gget_vis ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_vis` | `ERR gset_vis ( GID gid, RECT r )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` | `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_for` | `ERR gget_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_for` | `ERR gset_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gsiz_pat` | `ERR gsiz_pat ( GID gid, UW kind, UW hsize, UW vsize, W *size )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gcre_pat` | `ERR gcre_pat ( GID gid, PAT *def, UB *loc, UB **pat, W *size、W cvt )` | `dpx.mkn` | × | あり | `EG_ADR` `EG_FORM` `EG_GID` `EG_NOSPC` `EG_NOSPT` `EG_PAR` | `EG_FORM` `EG_NOSPC` |  |
-| `gset_lmk` | `ERR gset_lmk ( GID gid, UW nbytes, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` |  |  |
-| `gget_lmk` | `W gget_lmk ( GID gid, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gget_bmp` | `ERR gget_bmp ( GID gid, BMP *bmap )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gget_bnd` | `ERR gget_bnd ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` |  |
-| `gmov_bnd` | `ERR gmov_bnd ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  |  |
-| `gmov_cor` | `ERR gmov_cor ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  |  |
-| `gcnv_abs` | `ERR gcnv_abs ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gcnv_rel` | `ERR gcnv_rel ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
+| `gset_lmk` | `ERR gset_lmk ( GID gid, UW nbytes, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_lmk` | `W gget_lmk ( GID gid, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_bmp` | `ERR gget_bmp ( GID gid, BMP *bmap )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_bnd` | `ERR gget_bnd ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmov_bnd` | `ERR gmov_bnd ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmov_cor` | `ERR gmov_cor ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gcnv_abs` | `ERR gcnv_abs ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gcnv_rel` | `ERR gcnv_rel ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gloc_env` | `ERR gloc_env ( GID gid W lock )` | `dpx.mkn` | × | あり | `EG_GID` `EG_LOCK` `EG_PAR` |  |  |
 
 ## 2.4 図形描画関数（42 関数）
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `gdra_lin` | `ERR gdra_lin ( GID gid, PNT p1, PNT p2, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gtst_pnt` | `Bool gtst_pnt ( GID gid, PNT p, PIXVAL *val )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gdra_pnt` | `ERR gdra_pnt ( GID gid, PNT p, PIXVAL val, DCM mode )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  |  |
-| `gfil_pnt` | `ERR gfil_pnt ( GID gid, PNT p, PAT *pat, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
+| `gdra_lin` | `ERR gdra_lin ( GID gid, PNT p1, PNT p2, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gtst_pnt` | `Bool gtst_pnt ( GID gid, PNT p, PIXVAL *val )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gdra_pnt` | `ERR gdra_pnt ( GID gid, PNT p, PIXVAL val, DCM mode )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gfil_pnt` | `ERR gfil_pnt ( GID gid, PNT p, PAT *pat, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_rec` | `ERR gfra_rec ( GID gid, RECT r, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
-| `gfil_rec` | `ERR gfil_rec ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
+| `gfil_rec` | `ERR gfil_rec ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_rrc` | `ERR gfra_rrc ( GID gid, RECT r, UW rh, UW rv, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
-| `gfil_rrc` | `ERR gfil_rrc ( GID gid, RECT r, UW rh, UW rv, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
+| `gfil_rrc` | `ERR gfil_rrc ( GID gid, RECT r, UW rh, UW rv, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_ovl` | `ERR gfra_ovl ( GID gid, RECT r, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
-| `gfil_ovl` | `ERR gfil_ovl ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
+| `gfil_ovl` | `ERR gfil_ovl ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gdra_arc` | `ERR gdra_arc ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
 | `gfra_sec` | `ERR gfra_sec ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gfil_sec` | `ERR gfil_sec ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
+| `gfil_sec` | `ERR gfil_sec ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_cho` | `ERR gfra_cho ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gfil_cho` | `ERR gfil_cho ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` |  |
+| `gfil_cho` | `ERR gfil_cho ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gdra_pln` | `ERR gdra_pln ( GID gid, POLY *p, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
 | `gfra_pol` | `ERR gfra_pol ( GID gid, POLY *p, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
 | `gfil_pol` | `ERR gfil_pol ( GID gid, POLY *p, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
 | `gfil_gen` | `ERR gfil_gen ( GID gid, GRGN *rgn, PAT *pat, DCM mode )` | `dpgen.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` |  |
 | `gfil_rgn` | `Bool gfil_rgn ( GID gid, PIXVAL val, PNT p, PAT *pat, DCM mode )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPC` `EG_PAR` | `EG_ADR` |  |
-| `gdra_spl` | `ERR gdra_spl ( GID gid, UW np, PNT *pt, LATTR attr, PAT *pat, DCM mode )` | `dpgen.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
+| `gdra_spl` | `ERR gdra_spl ( GID gid, UW np, PNT *pt, LATTR attr, PAT *pat, DCM mode )` | `dpgen.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfil_spl` | `ERR gfil_spl ( GID gid, UW np, PNT *pt, PAT *pat, DCM mode )` | `dpgen.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` `EG_FORM` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` `EG_FORM` |  |
 | `gcop_bmp` | `ERR gcop_bmp ( GID srcid, RECT *sr, GID dstid, RECT *dr, GRGN *mask, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_FORM` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_NOSPT` `EG_PAR` | `EG_LIMIT` `EG_NOSPC` |  |
 | `gsav_bmp` | `ERR gsav_bmp ( GID gid, RECT *gr, BMP *bmap, RECT *br, GRGN *mask, DCM mode )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_ENV` `EG_FORM` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_NOSPT` `EG_PAR` | `EG_ADR` `EG_ENV` `EG_FORM` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_NOSPT` `EG_PAR` |  |
@@ -316,15 +316,15 @@
 | `gcom_bmp` | `Bool gcom_bmp ( GID gid, RECT *rp, CBMP *cbmp, W *stat )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  |  |
 | `gunc_bmp` | `ERR gunc_bmp ( GID gid, RECT *dr, CBMP *cbmp, RECT *sr, DCM mode )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_FORM` `EG_GID` `EG_NOSPT` `EG_PAR` | `EG_FORM` |  |
 | `gpic_lin` | `Bool gpic_lin ( PNT pt, PNT p0, PNT p1, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_rec` | `Bool gpic_rec ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_rrc` | `Bool gpic_rrc ( PNT pt, RECT r, UW rh, UW rv, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_ovl` | `Bool gpic_ovl ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_arc` | `Bool gpic_arc ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_sec` | `Bool gpic_sec ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_cho` | `Bool gpic_cho ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_pln` | `Bool gpic_pln ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
-| `gpic_pol` | `Bool gpic_pol ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
-| `gpic_gen` | `Bool gpic_gen ( PNT pt, GRGN *rgn )` | `dpgen.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
+| `gpic_rec` | `Bool gpic_rec ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_rrc` | `Bool gpic_rrc ( PNT pt, RECT r, UW rh, UW rv, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_ovl` | `Bool gpic_ovl ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_arc` | `Bool gpic_arc ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_sec` | `Bool gpic_sec ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_cho` | `Bool gpic_cho ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_pln` | `Bool gpic_pln ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_pol` | `Bool gpic_pol ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_gen` | `Bool gpic_gen ( PNT pt, GRGN *rgn )` | `dpgen.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gpic_spl` | `Bool gpic_spl ( PNT p, UW np, PNT *pt, UW width )` | `dpgen.mkn` | ○ | あり | `EG_ADR` |  |  |
 
 ## 2.5 文字(列)描画関数（20 関数）
@@ -332,15 +332,15 @@
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
 | `gset_chp` | `ERR gset_chp ( GID gid, W x, W y, Bool abs )` | `dpchr.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  |  |
-| `gget_chp` | `ERR gget_chp ( GID gid, W *x, W *y )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
-| `gset_chc` | `ERR gset_chc ( GID gid, COLOR fgc, COLOR bgc )` | `dpchr.mkn` | ○ | あり | `EG_GID` |  |  |
-| `gget_chc` | `ERR gget_chc ( GID gid, COLOR *fgc, COLOR *bgc )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
+| `gget_chp` | `ERR gget_chp ( GID gid, W *x, W *y )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_chc` | `ERR gset_chc ( GID gid, COLOR fgc, COLOR bgc )` | `dpchr.mkn` | ○ | あり | `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_chc` | `ERR gget_chc ( GID gid, COLOR *fgc, COLOR *bgc )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gset_chd` | `ERR gset_chd ( GID gid, W dir, CGAP *gap )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_PAR` |  |
 | `gget_chd` | `W gget_chd ( GID gid, CGAP OUT *gap )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` |  |
 | `gset_fon` | `ERR gset_fon ( GID gid, FSSPEC *fnt )` | `font.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPC` `EG_PAR` | `EG_NOSPC` |  |
 | `gget_fon` | `ERR gget_fon ( GID gid, FSSPEC *fnt, FNTINFO *inf )` | `font.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
 | `gset_scr` | `ERR gset_scr ( GID gid, SCRIPT script)` | `dpchr.mkn` | ○ | あり | `EG_PAR` `EG_GID` |  |  |
-| `gget_scr` | `ERR gget_scr ( GID gid, SCRIPT *script)` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
+| `gget_scr` | `ERR gget_scr ( GID gid, SCRIPT *script)` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gget_chw` | `WERR gget_chw ( GID gid, TC ch )` | `dpchr.mkn` | ○ | あり | `EG_GID` |  |  |
 | `gget_chh` | `WERR gget_chh ( GID gid, TC ch )` | `dpchr.mkn` | ○ | あり | `EG_GID` |  |  |
 | `gget_stw` | `WERR gget_stw ( GID gid, TC *str, W len, CGAP *gap, W *pos )` | `dpchr.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_PAR` |  |
@@ -356,12 +356,12 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `gini_ptr` | `ERR gini_ptr ( )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gdsp_ptr` | `ERR gdsp_ptr ( W req )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gset_ptr` | `ERR gset_ptr ( PTRSTL style, PTRIMG *img, COLOR fgcol, COLOR bgcol )` | `ptr.mkn` | ○ | あり | `EG_ADR` `EG_PAR` |  |  |
-| `gmov_ptr` | `ERR gmov_ptr ( PNT pos )` | `ptr.mkn` | ○ | あり | `EG_PAR` |  |  |
-| `gmot_ptr` | `ERR gmot_ptr ( W sts )` | `ptr.mkn` | ○ | あり | — |  |  |
-| `gget_ptr` | `W gget_ptr ( PTRSTS *sts, PTRIMG *img )` | `ptr.mkn` | ○ | あり | `EG_ADR` |  |  |
+| `gini_ptr` | `ERR gini_ptr ( )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gdsp_ptr` | `ERR gdsp_ptr ( W req )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gset_ptr` | `ERR gset_ptr ( PTRSTL style, PTRIMG *img, COLOR fgcol, COLOR bgcol )` | `ptr.mkn` | ○ | あり | `EG_ADR` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmov_ptr` | `ERR gmov_ptr ( PNT pos )` | `ptr.mkn` | ○ | あり | `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gmot_ptr` | `ERR gmot_ptr ( W sts )` | `ptr.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gget_ptr` | `W gget_ptr ( PTRSTS *sts, PTRIMG *img )` | `ptr.mkn` | ○ | あり | `EG_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.1 ウィンドウマネージャ（51 関数）
 
@@ -664,6 +664,15 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
+
+
+
+
+
+
+
+
 
 
 

@@ -69,13 +69,13 @@
 
 | § | 項目 | 参照 | 関連する既存実装 | 状態 |
 |---|---|---|---|---|
-| 1.1 | プロセス／タスク管理（状態、優先度、スケジューリング、ユーザー情報、生成、定数、システムコール） | kernel/proc.html | `kernel/proc/`、`user/btron/proc.mkn`・`msg.mkn`（漢令 68〜72 ほか） | **適合確認済**（15 関数。`cre_prc` は形式-A・形式-B の argv が原文と違い未確認。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
+| 1.1 | プロセス／タスク管理（状態、優先度、スケジューリング、ユーザー情報、生成、定数、システムコール） | kernel/proc.html | `kernel/proc/`、`user/btron/proc.mkn`・`msg.mkn`（漢令 68〜72 ほか） | **適合確認済**（16 関数すべて。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.2 | メッセージ管理（メッセージ、ハンドラ、システムコール） | kernel/message.html | `kernel/proc/msg.mkn`、`kernel/proc/msgh.mkn`、`user/btron/msg.mkn`（漢令 80〜85、183・184） | **適合確認済**（8 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.3 | プロセス／タスク同期通信管理 | kernel/taskcomm.html | `kernel/proc/sync.mkn`、`kernel/proc/sync2.mkn`、`user/btron/sync.mkn`（漢令 96〜111・115〜117） | **適合確認済**（19 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.4 | グローバル名管理 | kernel/gname.html | `kernel/proc/gname.mkn`、`user/btron/gname.mkn` | **適合確認済**（3 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.5 | メモリ管理（概要、定数、システムコール、ライブラリ） | kernel/memory.html | 頁池・MMU、`user/btron/mem.mkn`（漢令 120〜122） | **適合確認済**（19 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
-| 1.6 | ファイル管理（構成、構造、アクセス制御、操作、詳細情報、システムコール） | kernel/file.html | `kernel/vfs/`、篇藏設計 | **適合確認済**（41 関数中 22。残りは未試験の誤りと、写像中の ER_BUSY が原文より広いこと。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
-| 1.7 | イベント管理（イベント、キーボード、ポインティングデバイス） | kernel/event.html | `kernel/proc/evt.mkn`、`user/btron/evt.mkn`（漢令 192〜211） | **適合確認済**（20 関数中 18。`req_evt`・`las_evt` は入力装置を通した試験が無く未確認。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
+| 1.6 | ファイル管理（構成、構造、アクセス制御、操作、詳細情報、システムコール） | kernel/file.html | `kernel/vfs/`、篇藏設計 | **適合確認済**（41 関数中 33。残りは未試験の誤りと、写像中の ER_BUSY が原文より広いこと。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
+| 1.7 | イベント管理（イベント、キーボード、ポインティングデバイス） | kernel/event.html | `kernel/proc/evt.mkn`、`user/btron/evt.mkn`（漢令 192〜211） | **適合確認済**（20 関数すべて。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.8 | デバイス管理 | kernel/device.html | `kernel/proc/dev.mkn`、`user/btron/dev.mkn`（漢令 212〜220） | **適合確認済**（9 関数中 8。`sus_dev` は電源管理が無く未確認。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.9 | 時計管理 | kernel/clk.html | `user/btron/clk.mkn`（漢令 176〜178、PL031 RTC） | **適合確認済**（4 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.10 | システム管理 | kernel/system.html | `kernel/proc/sys.mkn`、`kernel/proc/exc.mkn`、`user/btron/sys.mkn`、`user/btron/exc.mkn`（漢令 179〜182。`get_ver`/`get_cnf`/`def_exc`/`ret_exc`） | `ret_exc`・`get_ver`・`get_cnf` は**適合確認済**（[台帳](btron3-ledger.md)）、`def_exc` は実装済・検証済（`系試` 39 項目・`例試` 18 項目。例外は同期例外の upcall のみ、[詳細](btron3-os.md)） |
@@ -88,10 +88,10 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)（2.3: 37、2.4: 
 |---|---|---|---|
 | 2.1 | 概要 | dp/intro.html | 調査済（[btron3-dp.md](btron3-dp.md)） |
 | 2.2 | 基本概念（座標、ビットマップ、ブラシ、描画環境） | dp/basic_concept.html | 調査済・部分実装（汎用メモリ描画環境のみ。[btron3-dp.md](btron3-dp.md)） |
-| 2.3 | 基本関数（描画環境、カラーマップ、座標変換） | dp/basic_func.html | 部分適合（`gopn_mem`・`gopn_dev`（`SCREEN` のみ）・`gcls_env`・`gnew_env`・`gini_env`・環境のデータ・座標変換。カラーマップ・クリッピング領域は未実装） |
-| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（`gdra_pnt`・`gtst_pnt`・`gfil_pnt`・`gfil_rec`・`gfra_rec`・`gcop_bmp`。約 36 関数は未実装） |
-| 2.5 | 文字（列）描画関数 | dp/character_func.html | 一部（18/20 関数。8×8 ASCII のみ。[btron3-dp.md](btron3-dp.md)） |
-| 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | 部分適合: `ptr.mkn` で 6/6 関数（状態の保持だけ。画面には描かない。試験 `描試二十六`。[詳細](btron3-ptr.md)） |
+| 2.3 | 基本関数（描画環境、カラーマップ、座標変換） | dp/basic_func.html | 部分適合（37 関数中 24 が**適合確認済**。クリッピング領域・ロックの強制・装置を指定したメモリ描画環境と CSPECが未対応。[台帳](btron3-ledger.md)） |
+| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（42 関数中 19 が**適合確認済**。図形の枠の線種・ビットマップの拡大縮小とマスクと圧縮・gscr_rec のリストが未対応。[台帳](btron3-ledger.md)） |
+| 2.5 | 文字（列）描画関数 | dp/character_func.html | 一部（20 関数中 4 が**適合確認済**。残りは文字間隔（CGAP）・縦書き・設定したフォントの大きさ・全角の字形・言語指定コードの切り替え・ベースラインが未対応。[台帳](btron3-ledger.md)、[btron3-dp.md](btron3-dp.md)） |
+| 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | **適合確認済**（6 関数すべて。`ptr.mkn` と `dp.mkn` の `gfls_dev` での重ね描き。試験 `描試二十六` と screendump。[台帳](btron3-ledger.md)、[詳細](btron3-ptr.md)） |
 
 ### 第3章 外殻（シェル。HMI・統合情報環境）
 
@@ -127,10 +127,10 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)。関数別の実
 
 | **合計** | **495** | **495** | **482** |
 
-共有データ編は 68 節（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）: 実装済・未検証 4、部分適合 45、未実装 19（Phase 1 の記録は [btron3-phase1.md](btron3-phase1.md)）。**適合確認済みは第2編 第1章の 119 関数だけ**（[台帳](btron3-ledger.md)。関数ごとの機械判定は「名前の有無」であり、仕様どおりかは台帳で確かめる）。
+共有データ編は 68 節（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）: 実装済・未検証 4、部分適合 45、未実装 19（Phase 1 の記録は [btron3-phase1.md](btron3-phase1.md)）。**適合確認済みは第2編 第1章の 133 関数と第2章の 53 関数（2.3 の 24、2.4 の 19、2.5 の 4、2.6 の 6）だけ**（[台帳](btron3-ledger.md)。関数ごとの機械判定は「名前の有無」であり、仕様どおりかは台帳で確かめる）。
 
 - 節単位の状態は最も低い API に引きずられるため、実質の進捗は第1章の API 単位表（[btron3-os.md](btron3-os.md)）で見る。
-- **適合確認済は 119 関数**（1.1 の 15 関数、1.6 の 22 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 18 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・842 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
+- **適合確認済は 186 関数**（2.3 の 24 関数、2.4 の 19 関数、2.5 の 4 関数、2.6 の 6 関数、1.1 の 16 関数、1.6 の 33 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 20 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・849 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
 - 1.6 は篇藏 F0〜F3 と録層 B5（作成・削除・開閉・状態・レコード操作・ロック・属性・アクセス制御・パスワード・SYS の像ファイルと `cre_prc` の LINK 版。`gen_fil`・`fnd_lnk` ほか M3 のリンク系、接続系の `syn_fls`/`chg_fls`/`chg_fsm` を含む）まで実装済み。B6（写像・永続化）が次。
 
 ## 次の作業（Phase 0 の残り）

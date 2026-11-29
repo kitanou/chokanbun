@@ -37,7 +37,7 @@
 
 | API | 要点 | 既存実装との対応 | 状態 |
 |---|---|---|---|
-| `cre_prc` | 子行程の生成（ファイル・優先度・メッセージ） | `user/btron/msg.mkn` の `cre_prc`（`BTRON行程作成`）→ 漢令 70（`kernel/file/btron.mkn`）。`LINK` は SYS FS の像ファイル（`att_fls` で接続し `get_lnk` で引く）、`pri` は 0〜255 の検査だけ（スケジューラへは反映しない）、`msg` は型 0 なら本体の NUL 区切りが `argv[1]` 以降。`ER_PPRI`/`ER_SZOVR`/`ER_ADR`/`ER_REC`/`ER_NOEXS`/`ER_NOFS`/`ER_ACCES`/`ER_BUSY`。試験 `録試` | 実装済・検証済（台帳で基準 1・2 が ×: 原文の形式-A が無く、形式-B の argv が TC の空白区切りでなくバイトの NUL 区切り。[台帳](btron3-ledger.md)） |
+| `cre_prc` | 子行程の生成（ファイル・優先度・メッセージ） | `user/btron/msg.mkn` の `cre_prc`（`BTRON行程作成`）→ 漢令 70（`kernel/file/btron.mkn`）。`LINK` は SYS FS の像ファイル（`att_fls` で接続し `get_lnk` で引く）、`pri` は 0〜255 の検査だけ（スケジューラへは反映しない）、`msg` は型 0 なら本体の NUL 区切りが `argv[1]` 以降。`ER_PPRI`/`ER_SZOVR`/`ER_ADR`/`ER_REC`/`ER_NOEXS`/`ER_NOFS`/`ER_ACCES`/`ER_BUSY`。試験 `録試` | **適合確認済**（形式-A は `user/btron/main_a.mkn` を取り込んで `MAIN(MESSAGE*)` を定める。核は生成時のメッセージを子の 0x407FFEC0 に置く。形式-B は `user/btron/main_b.mkn` が型 0 の本体を TC の空白で分けて `main(ac, TC**argv)` を呼ぶ。行程表が満杯なら `ER_NOSPC`。従来の `user_main` の入口はこの実装の追加として残す。[台帳](btron3-ledger.md)） |
 | `ext_prc` | 通常終了＋終了コード通知 | `ext_prc` → 漢令 終行程。BTRON3 流の子は親へ `MS_EXIT {pid, code}` が届き、枠が即解放される（試験 `信試`） | 適合確認済（[台帳](btron3-ledger.md)） |
 | `ter_prc` | 他行程の強制終了（`TERM_NRM`/`TERM_ALL`） | `user/btron/proc.mkn` → 漢令 強終 68（`kernel/proc/term.mkn`）。`ER_SELF`/`ER_NOPRC`/`ER_LEVEL`/`ER_PAR`、MS_TERM は対象の分だけ、TERM_ALL は子孫を深い順に終える | 適合確認済（[台帳](btron3-ledger.md)） |
 | `chg_pri` | 優先度変更（`P_ABS`/`P_REL`/`P_TASK`） | 漢令 71（`kernel/proc/term.mkn`）。優先度は行程ごとに優先表（0x403E0880）へ持ち、群 A は厳密な優先順、群 B・C は配分比（B: `192 - 優先度`、C: `256 - 優先度` の重みを仮想時刻で回す）で群内の実行頻度を決める。群の外へ出る変更は `ER_PPRI`、`opt` の不正は `ER_PAR`、無い行程は `ER_NOPRC`。`P_TASK` なしは主と全副タスク、`P_TASK` ありは同じ主の 1 枠（`id=0` は自タスク）を変え、範囲は主の現在の群で検査する。成功は変更後の優先度。`cre_prc` の `pri` も子に効く。試験 `副試` | 適合確認済（[台帳](btron3-ledger.md)） |
@@ -207,7 +207,7 @@
 **主な差分**: BTRON3 の「レコード列＋リンク＋ファイル ID」モデルと、現在の「名前→バイト列（最大 256 B、8 件）」は構造が異なる。Issue の Phase 4 に従い、**篇藏（`design-pianfs.md`）を内部ストレージ、BTRON3 互換モデルを外部層**とする分離が必要。RAMFS の上限（8 件・256 B）は互換試験の障害になるため、拡張が前提。
 **要確認**: レコード番号の基準、パス区切り文字の具体、`ER_*` 割当。
 
-**台帳で直したこと（2026-11-29）**: `att_fls` の lnk = NULL を受け付け、同じ FS 名の FS が接続済みなら `ER_EXS`。`fls_sts` の `fs_nblk`・`fs_nfree` を論理ブロックの数に、`fil_sts` の `f_size` をレコードの大きさの合計に。書込不可のファイルは `chg_fmd`・`chg_ftm`・`chg_fpw` が `ER_RONLY`（`chg_fat` は `F_RSTRONLY` を除く）。`chg_fsm` で書込禁止にした FS では開いている記述子の記録の書込みも `ER_RONLY`。`wri_rec` の offset はレコードの大きさ未満、subtype は渡せば常に変える。`chg_fls` の `ER_EXS` は接続中の他の FS とだけ比べる。
+**台帳で直したこと（2026-11-29）**: `att_fls` の lnk = NULL を受け付け、同じ FS 名の FS が接続済みなら `ER_EXS`。`fls_sts` の `fs_nblk`・`fs_nfree` を論理ブロックの数に、`fil_sts` の `f_size` をレコードの大きさの合計に。書込不可のファイルは `chg_fmd`・`chg_ftm`・`chg_fpw` が `ER_RONLY`（`chg_fat` は `F_RSTRONLY` を除く）。`chg_fsm` で書込禁止にした FS では開いている記述子の記録の書込みも `ER_RONLY`。`wri_rec` の offset はレコードの大きさ未満、subtype は渡せば常に変える。`chg_fls` の `ER_EXS` は接続中の他の FS とだけ比べる。`att_fls` は区切り・出現番号・自分の記号を含む接続名を `ER_FNAME` にする。
 
 **残る食い違い**: 写像中の `ER_BUSY` が原文より広い（ファイルの本体を連続した 1 領域に置くので、写像したレコードより前のレコードの大きさを変える操作も止める）。`loc_rec` の待ちは `ER_MINTR` で中断されない。台帳の「×」の関数には、未試験の誤りが残る。
 
@@ -235,6 +235,8 @@
 **要確認**: 実機の入力（virtio-input 等）を繋いだときの、ドライバと `put_evt` の境界。`EV_DEVICE` の発生源。
 
 **台帳で直したこと（2026-11-29）**: `EV_AUTKEY` はシステムイベントマスクの AUTKEY が 1 のときだけ生じ、立ち上げ時はメタキー以外が自動リピートの対象。`get_kid` の kind を原文の形（T=0x40 IBM 101 系英語 → 0x0100）に。入力装置の文字は文字コード変換表で作り、既定の表を US 配列の 2 表に（`set_ktb` の kctmax は 1〜64）。`clr_evt(EM_ALL, EM_ALL)` は先頭のイベントを消す。`set_pdp` の座標レンジ外は `ER_PAR`。`chg_pda` の感度のビット 0 を受け付ける。入力装置から生じたイベントの送り手は 1、ポインタ移動とメタキーの変化を `las_evt` に数える（この 2 つは入力装置を通した試験が無く、`req_evt`・`las_evt` は未確認）。
+
+**入力装置の吸い上げ（2026-11-29）**: これまで入力装置のイベントは get_evt・get_pdp・get_kmp のときだけ吸い上げていたので、それらを呼ばない行程には req_evt のメッセージが届かず、las_evt の経過も進まなかった。タイマー割込（装置の探索の後）と las_evt・clr_evt でも吸い上げるようにした。
 
 ## 1.8 デバイス管理（kernel/device.html）
 
