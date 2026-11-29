@@ -156,7 +156,7 @@
 | `gmov_ptr` | 2.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 5da9442（`make test` rc=0） | 描試: 非追従なら移動して 0・追従中は動かさず 1・画面外と負は EG_PAR・移動したポインタが画面のその位置に出る（screendump） | 原文 2.6.3 gmov_ptr |
 | `gmot_ptr` | 2.6 | ○ | ○ | — | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 5da9442（`make test` rc=0） | 描試: 追従中の位置は PD の位置（set_pdp）・非追従にするとその位置に止まり、PD を動かしても動かない・追従に戻す | 原文 2.6.3 gmot_ptr（エラーは発生しない） |
 | `gget_ptr` | 2.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 5da9442（`make test` rc=0） | 描試: PTRSTS の各欄（pos・style・fgcol・bgcol・motion・hidden・size）・PTRIMG（標準形と任意の画像）・sts と img の NULL は格納しない・関数値はサイズ・番地不正は EG_ADR | 原文 2.6.2 PointerStatus・PointerImage と 2.6.3 gget_ptr |
-| `gset_chp` | 2.5 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | a38ac32（`make test` rc=0） | 描試: 絶対・相対の指定・番地不正・EG_GID | **基準 3 が ×**: 相対の指定で範囲を超えるときの EG_PAR の試験が無い |
+| `gset_chp` | 2.5 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 絶対・相対の指定・番地不正・EG_GID・相対のあふれ（W）は EG_PAR で位置は変わらない（描試六十一） | 原文 2.5 gset_chp |
 | `gget_chp` | 2.5 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | a38ac32（`make test` rc=0） | 描試: 位置の取り出し・番地不正は EG_ADR・EG_GID | 原文 2.5 gget_chp |
 | `gset_chc` | 2.5 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | a38ac32（`make test` rc=0） | 描試: 前景色・背景色の設定と gget_chc での読み戻し・透明の背景・EG_GID | 原文 2.5 gset_chc |
 | `gget_chc` | 2.5 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | a38ac32（`make test` rc=0） | 描試: 色の取り出し・番地不正は EG_ADR・EG_GID | 原文 2.5 gget_chc |
@@ -176,12 +176,12 @@
 | `gdra_str` | 2.5 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | a38ac32（`make test` rc=0） | 描試: 文字列を描き位置が進む・番地不正は EG_ADR・len が長くても終端で止まる | **基準 1 が ×**: 言語指定コードによる文字セットの切り替えと SCRIPT の戻り値が無い。全角は枠だけ描く |
 | `gdra_stp` | 2.5 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | a38ac32（`make test` rc=0） | 描試: 位置を指定して描く・len 1・不正なモード・番地・EG_GID では位置を変えない | **基準 1 が ×**: 言語指定コードによる文字セットの切り替えと SCRIPT の戻り値が無い。全角は枠だけ描く |
 | `gcop_chr` | 2.5 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | a38ac32（`make test` rc=0） | 描試: 16×2 の像を 8×2 に縮めて前景色・背景色で描き位置が進む・大きさ 0 は EG_PAR・番地不正は EG_ADR・EG_GID・不正なモードは EG_PAR | **基準 1 が ×**: FNTINFO のベースラインに合わせず、文字位置を左上として描く。asize の上限 256 は実装の選択 |
-| `gini_dsp` | 2.3 | ○ | × | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | — | **基準 2 が ×**: 試験が無い（この実装では何もしない）。EG_NOSPC は起きない |
-| `gfin_dsp` | 2.3 | ○ | × | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | — | **基準 2 が ×**: 試験が無い（この実装では何もしない） |
-| `gcls_env` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 削除後の EG_GID | **基準 3 が ×**: 作った行程以外からの削除の EG_GID の試験が無い |
-| `gopn_dev` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: SCREEN の環境・既定値・登録されていない装置は EG_NOEXS・par は EG_NOSPT・番地不正は EG_ADR | **基準 3 が ×**: EG_LIMIT・EG_NOSPC の試験が無い。装置は SCREEN だけ |
+| `gini_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 0 を返す（描試六十一） | 原文 2.3 gini_dsp（アプリは使わない。この実装では何もしない）。EG_NOSPC は起きない |
+| `gfin_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 0 を返す（描試六十一） | 原文 2.3 gfin_dsp（エラーは発生しない） |
+| `gcls_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 削除後の EG_GID・別の行程からは EG_GID（描試六十一） | 原文 2.3 gcls_env |
+| `gopn_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: SCREEN の環境・既定値・登録されていない装置は EG_NOEXS・par は EG_NOSPT・番地不正は EG_ADR・描画環境が満ちると EG_LIMIT（描試六十一） | 原文 2.3 gopn_dev。装置は SCREEN だけ（実装の選択）。画面の塊は核が持つので EG_NOSPC は起きない |
 | `gopn_mem` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 一般の環境・EG_PAR・EG_ADR・EG_LIMIT・プレーン数とピクセルビット数の EG_NOSPT | **基準 1 が ×**: 装置を指定したメモリ描画環境と CSPEC（par）が未対応（EG_NOEXS・EG_NOSPT）。プレーンは 1 つだけ |
-| `gnew_env` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: ビットマップの共有・線マスクの複製・前の持ち主の値が残らない・EG_GID | **基準 3 が ×**: EG_LIMIT の試験が無い |
+| `gnew_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: ビットマップの共有・線マスクの複製・前の持ち主の値が残らない・EG_GID・描画環境が満ちると EG_LIMIT（描試六十一） | 原文 2.3 gnew_env。メモリを取らないので EG_NOSPC は起きない |
 | `gini_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 作った直後の状態に戻りビットマップは残る・EG_GID | 原文 2.3 gini_env |
 | `gget_spc` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: SCREEN の仕様・EG_NOEXS・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_spc |
 | `gget_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 装置 0 と名前・一般 2・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_dev（メモリ描画環境 1 は作れないので返らない） |
@@ -191,7 +191,7 @@
 | `gget_bcs` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 取り出し・未定義は EG_ENV・EG_GID | **基準 1 が ×**: カラーマップを写さない |
 | `gset_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: カラーマップの無い環境は EG_ENV・EG_GID | 原文 2.3 gset_col（この実装の環境はすべて直接色でカラーマップが無い） |
 | `gget_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: ピクセル値から色・個数・EG_PAR・EG_ADR・EG_GID・メモリは EG_ENV | 原文 2.3 gget_col |
-| `gcnv_col` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 直接色の変換と近似度 0・一般は EG_ENV・EG_GID | **基準 3 が ×**: 装置の環境の EG_ADR の試験が無い。色の 24〜27 ビットは捨てる |
+| `gcnv_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 直接色の変換と近似度 0・一般は EG_ENV・EG_GID・装置の環境の番地不正は EG_ADR（描試六十一） | 原文 2.3 gcnv_col。直接色の環境なので色の 24〜27 ビットは使わない |
 | `gset_msk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 設定と読み戻し・EG_GID | 原文 2.3 gset_msk |
 | `gget_msk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 取り出し・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_msk |
 | `gget_clp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 66f07d8（`make test` rc=0） | 描試: 未定義は 0・a_size・足りる領域へ写して hp を直す・足りなければ 0・EG_GID・EG_ADR | 原文 2.3 gget_clp |
@@ -234,8 +234,8 @@
 | `gfil_gen` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 塗り・EG_LIMIT・EG_ADR・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_NOSPC が無い |
 | `gfil_rgn` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 内・境界・外・クリップ外は 1・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_NOSPC の試験が無い（領域 98304 画素・積み 3072 の上限は実装の選択） |
 | `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
-| `gfil_spl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_PAR・EG_LIMIT の試験が無い |
-| `gpic_spl` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | **基準 3 が ×**: EG_LIMIT のとき 0 を返す |
+| `gfil_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・点 0 は EG_PAR・61 は EG_LIMIT（描試六十一） | 原文 2.4 gfil_spl。点の数の上限 60 は実装の選択 |
+| `gpic_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | 原文 2.4 gpic_spl（誤りは EG_ADR だけで、点の数の上限を超えたときは 0） |
 | `gcop_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八） | **基準 1 が ×**: G_CVCOLOR（色変換）が未対応。EG_LIMIT・EG_NOSPC が無い |
 | `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり | **基準 1 が ×**: G_CVCOLOR を使わない |
 | `grst_bmp` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三）・round の角は外（描試六十） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
 
-**適合確認済: 201 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 210 関数**（台帳にある 248 関数のうち）。
 
