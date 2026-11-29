@@ -1095,10 +1095,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- 1.1 副タスク (cre_tsk・ext_tsk・ter_tsk・slp/wup/can_wup・chg_pri・配分比) ------
         SB_N="$(grep -ac '^副試 ' "$KLOG" 2>/dev/null)"
         SB_BAD="$(grep -a '^副試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${SB_N:-0}" -eq 22 ] && [ "${SB_BAD:-1}" -eq 0 ]; then
+        if [ "${SB_N:-0}" -eq 23 ] && [ "${SB_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 副タスク (cre_tsk・ext_tsk・ter_tsk・slp_tsk/wup_tsk/can_wup・chg_pri・get_inf の ${SB_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 副タスク (項目=${SB_N:-0}/22、失敗=${SB_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 副タスク (項目=${SB_N:-0}/23、失敗=${SB_BAD:-?})"
             grep -a '^副試 ' "$KLOG" 2>/dev/null | sed 's/^/      /' | head -40
         fi
         # --- 篇藏 F1〜F3 (#6): 篇ID・屬、章とパス、名替、權・志・器・術・法 ---------------
@@ -1154,10 +1154,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 G4: 利用者情報 (get_usr / chg_usr) と set_tim / set_tod の権限 --------
         US_N="$(grep -ac '^利試 ' "$KLOG" 2>/dev/null)"
         US_BAD="$(grep -a '^利試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${US_N:-0}" -eq 28 ] && [ "${US_BAD:-1}" -eq 0 ]; then
+        if [ "${US_N:-0}" -eq 30 ] && [ "${US_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (${US_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (項目=${US_N:-0}/28、失敗=${US_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 利用者情報・時刻設定の権限 (項目=${US_N:-0}/30、失敗=${US_BAD:-?})"
             grep -a '^利試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # 暦差の検証: 時試が出す現在の日付が、ホストの UTC の日付 (前後 1 日まで許す) に一致する
