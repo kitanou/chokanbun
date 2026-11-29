@@ -207,7 +207,7 @@
 **主な差分**: BTRON3 の「レコード列＋リンク＋ファイル ID」モデルと、現在の「名前→バイト列（最大 256 B、8 件）」は構造が異なる。Issue の Phase 4 に従い、**篇藏（`design-pianfs.md`）を内部ストレージ、BTRON3 互換モデルを外部層**とする分離が必要。RAMFS の上限（8 件・256 B）は互換試験の障害になるため、拡張が前提。
 **要確認**: レコード番号の基準、パス区切り文字の具体、`ER_*` 割当。
 
-**台帳で直したこと（2026-11-29）**: `att_fls` の lnk = NULL を受け付け、同じ FS 名の FS が接続済みなら `ER_EXS`。`fls_sts` の `fs_nblk`・`fs_nfree` を論理ブロックの数に、`fil_sts` の `f_size` をレコードの大きさの合計に。書込不可のファイルは `chg_fmd`・`chg_ftm`・`chg_fpw` が `ER_RONLY`（`chg_fat` は `F_RSTRONLY` を除く）。`chg_fsm` で書込禁止にした FS では開いている記述子の記録の書込みも `ER_RONLY`。`wri_rec` の offset はレコードの大きさ未満、subtype は渡せば常に変える。`chg_fls` の `ER_EXS` は接続中の他の FS とだけ比べる。
+**台帳で直したこと（2026-11-29）**: `att_fls` の lnk = NULL を受け付け、同じ FS 名の FS が接続済みなら `ER_EXS`。`fls_sts` の `fs_nblk`・`fs_nfree` を論理ブロックの数に、`fil_sts` の `f_size` をレコードの大きさの合計に。書込不可のファイルは `chg_fmd`・`chg_ftm`・`chg_fpw` が `ER_RONLY`（`chg_fat` は `F_RSTRONLY` を除く）。`chg_fsm` で書込禁止にした FS では開いている記述子の記録の書込みも `ER_RONLY`。`wri_rec` の offset はレコードの大きさ未満、subtype は渡せば常に変える。`chg_fls` の `ER_EXS` は接続中の他の FS とだけ比べる。`att_fls` は区切り・出現番号・自分の記号を含む接続名を `ER_FNAME` にする。
 
 **残る食い違い**: 写像中の `ER_BUSY` が原文より広い（ファイルの本体を連続した 1 領域に置くので、写像したレコードより前のレコードの大きさを変える操作も止める）。`loc_rec` の待ちは `ER_MINTR` で中断されない。台帳の「×」の関数には、未試験の誤りが残る。
 
