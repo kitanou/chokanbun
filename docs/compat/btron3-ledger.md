@@ -245,7 +245,7 @@
 | `gsiz_cbm` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: NOCOMPAC・EG_NOSPT・EG_PAR・EG_GID・EG_ADR（描試五十九） | 原文 2.4 gsiz_cbm。MH・MR は原文の「現在のインプリメントではサポートしていない」（EG_NOSPT） |
 | `gcom_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: EG_NOSPT・EG_PAR・NOCOMPAC の圧縮・領域不足の関数値 1 と stat・baseaddr NULL・EG_GID・EG_ADR・MH の EG_NOSPT（描試五十九） | 原文 2.4 gcom_bmp。NOCOMPAC の格納は通常のビットマップと同じ並び（先頭の W は読んでから上書き。実装の選択）。MH・MR は EG_NOSPT |
 | `gunc_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: EG_PAR・NOCOMPAC の復元と拡大・EG_GID・EG_ADR・EG_FORM・MH の EG_NOSPT（描試五十九） | 原文 2.4 gunc_bmp。MH・MR は EG_NOSPT |
-| `gpic_lin` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 線上・線外・幅・端 | **基準 3 が ×**: 偶数の幅で描画と判定がずれないかを確かめていない |
+| `gpic_lin` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | db058d0（`make test` rc=0） | 描試: 線上・線外・幅・端・幅 2〜4 の水平・斜め・垂直の線で描いた画素とすべて一致（描試六十三） | 原文 2.4 gpic_lin（エラーは無い）。描画と同じ画素で判定する |
 | `gpic_rec` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 3bd56d7（`make test` rc=0） | 描試: 内・外・枠・回転した図形の判定（描試五十一） | 原文 2.4 gpic_rec |
 | `gpic_rrc` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 3bd56d7（`make test` rc=0） | 描試: 内・外・枠・回転した図形の判定（描試五十一） | 原文 2.4 gpic_rrc |
 | `gpic_ovl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 3bd56d7（`make test` rc=0） | 描試: 内・外・枠・回転した図形の判定（描試五十一） | 原文 2.4 gpic_ovl |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三）・round の角は外（描試六十） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
 
-**適合確認済: 211 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 212 関数**（台帳にある 248 関数のうち）。
 
