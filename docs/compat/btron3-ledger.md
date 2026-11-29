@@ -114,14 +114,14 @@
 | `lst_fls` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 接続の一覧・F_GETDEV・F_GETNAM・接続されていなければ ER_NOFS・cnt 0 と -3 は ER_PAR | 原文 1.6 lst_fls |
 | `fls_sts` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 読取専用は 1・FS 名・ファイル数・fs_nblk/fs_nfree は論理ブロックの数（RAM は頁池、読取専用は像の頁数と未使用 0）・ER_TRON・ER_NOEXS | **基準 3 が ×**: ER_ACCES（接続権）・ER_BUSY の試験が無い。fs_bsize（4096）と fs_lang は実装の選択 |
 | `syn_fls` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試・永試: syn_fls は 0 で、RAM FS が篇藏とともに永続化の装置に書かれ、次の起動で戻る | 原文 1.6 syn_fls。媒体の入出力・取り外し（ER_IO・ER_NOMDA・ER_NODEV ほか）は RAM と ROM の像では起きない（判定の対象外） |
-| `chg_fls` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 名前の変更が fls_sts に出る・接続中の他の FS と同じ名前は ER_EXS・ER_FNAME・ER_PAR・ER_NOEXS | **基準 3 が ×**: ER_RONLY・ER_ACCES の試験が無い |
-| `chg_fsm` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 変更前のモードを返す・方式の誤りは ER_PAR・FS の無い装置は ER_NOFS・FS_RONLY にすると作成も開いている記述子の書込みも ER_RONLY | **基準 3 が ×**: ER_ACCES・ER_ADR の試験が無い |
+| `chg_fls` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 名前の変更が fls_sts に出る・接続中の他の FS と同じ名前は ER_EXS・ER_FNAME・ER_PAR・ER_NOEXS・読取専用の接続は ER_RONLY・接続権の無いレベルは ER_ACCES | 原文 1.6 chg_fls |
+| `chg_fsm` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 変更前のモードを返す・方式の誤りは ER_PAR・FS の無い装置は ER_NOFS・FS_RONLY にすると作成も開いている記述子の書込みも ER_RONLY・接続権の無いレベルは ER_ACCES | **基準 3 が ×**: ER_ADR の試験が無い |
 | `get_lnk` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 通常は 0・リンクファイルは 1・F_DIRECT の先は 2・別 FS へのリンクをたどる・作業ファイルの継承・無い名前と同名の何番目・ルート・相対パス・21 文字の名前は ER_FNAME・作業ファイルが無いと ER_NOEXS | **基準 3 が ×**: 途中のファイルの E 権が無いときの ER_ACCES の試験が無い |
 | `chg_wrk` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 無い ID は ER_NOEXS・NULL で作業ファイルが無くなる | **基準 3 が ×**: ER_ACCES・ER_NOFS の試験が無い |
-| `cre_fil` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 作成と F_UPDATE の記述子・同じ名前・ER_FNAME・ER_NOEXS・ER_NOFS・ER_PAR・ER_EXS・ER_ADR・子の参照数・ER_LIMIT・ER_RONLY・グループ番号の ER_PAR・F_FLOAT・F_FIX・F_FILEID | **基準 3 が ×**: 親の W 権の ER_ACCES、F_FIX の親が排他で開かれているときの ER_BUSY、親が満ちたときの ER_SZOVR の試験が無い |
+| `cre_fil` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 作成と F_UPDATE の記述子・同じ名前・ER_FNAME・ER_NOEXS・ER_NOFS・ER_PAR・ER_EXS・ER_ADR・子の参照数・ER_LIMIT・ER_RONLY・グループ番号の ER_PAR・F_FLOAT・F_FIX・F_FILEID・親の W 権が無ければ ER_ACCES | **基準 3 が ×**: F_FIX の親が排他で開かれているときの ER_BUSY、親が満ちたときの ER_SZOVR の試験が無い |
 | `gen_fil` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: F_STATE からリンクファイルと通常ファイルを作る・レベル 0 でなければ ER_ACCES | **基準 3 が ×**: cre_fil と共通の誤り（ER_EXS・ER_FNAME ほか）を gen_fil で確かめていない |
 | `cre_lnk` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 別 FS への F_FIX のリンクファイル・参照数 1・lnk_sts で F_LINK・同じ FS を指すと ER_PAR | **基準 3 が ×**: ER_FNAME（ref の名前が空）と F_FILEID の試験が無い |
-| `del_fil` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 親から消す・リンクを含むと force 0 は ER_REC・force 1 の戻り値・開いていれば ER_BUSY・作業ファイルは ER_BUSY・ルートの参照数・ロック中のリンクは ER_LOCK・ER_LIMIT・参照数 2 は残る・最後のリンクで消える・リンクファイルを消しても先は残る | **基準 3 が ×**: ER_PERM・ER_ACCES・ER_RONLY を del_fil で確かめていない |
+| `del_fil` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 親から消す・リンクを含むと force 0 は ER_REC・force 1 の戻り値・開いていれば ER_BUSY・作業ファイルは ER_BUSY・ルートの参照数・ロック中のリンクは ER_LOCK・ER_LIMIT・参照数 2 は残る・最後のリンクで消える・リンクファイルを消しても先は残る・削除不可は ER_PERM・親の W 権が無ければ ER_ACCES | **基準 3 が ×**: 書込禁止の FS での ER_RONLY の試験が無い |
 | `opn_fil` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: READ・ER_NOEXS・ER_PAR・ER_ADR・ER_NOFS・F_EXCL は ER_BUSY・F_WEXCL・ER_RONLY・16 個で ER_LIMIT・利用者レベルによるアクセス権・パスワード（ER_PWD）・行程の終了で閉じる | 原文 1.6 opn_fil |
 | `cls_fil` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 閉じた記述子は ER_FD・行程の終了で閉じる | 原文 1.6 cls_fil |
 | `fil_sts` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 参照数・F_FILE・レコード数・名前・F_STATE 96 B・F_LOCATE 100 B・f_size はレコードの大きさの合計・名前の変更が出る・番地不正は ER_ADR | **基準 3 が ×**: ER_NOEXS・ER_NOFS の試験が無い。f_nblk は本体の頁数（実装の選択） |
@@ -145,11 +145,11 @@
 | `chk_fil` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: F_EXIST の情報・レベルによる R・W・所有者・ER_ACCES・ER_PWD・F_PASWD は ER_PAR・パスワードの長さ・書込禁止の FS・番地不正は ER_ADR | 原文 1.6 chk_fil。レベル 0 の利用者はアクセス権の判定を通る（設計の選択） |
 | `chg_fmd` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 所有者が変えて fil_sts に出る・F_NOCHG・グループ番号の ER_PAR・ER_ADR・所有者でなければ ER_ACCES・レベル 0 の FS では常に固定の内容・書込不可のファイルは ER_RONLY | 原文 1.6 chg_fmd と管理レベル 0 の FS の固定の管理情報 |
 | `chg_fat` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 書込不可・削除不可・属性 1・2 の設定と解除・ER_RONLY・ER_PERM・不正な指定は ER_PAR・所有者でなければ ER_ACCES・書込不可のファイルでも F_RSTRONLY は通る | 原文 1.6 chg_fat。書込不可のファイルの F_RSTRONLY を通すのは解除できなくならないための読み |
-| `chg_fpw` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 設定・違えば ER_PWD・20 文字・21 文字は ER_PAR・NULL で消す・無い記述子・書込不可のファイルは ER_RONLY | **基準 3 が ×**: 所有者でないときの ER_ACCES の試験が無い。パスワードの長さ 20 は実装の選択 |
+| `chg_fpw` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: 設定・違えば ER_PWD・20 文字・21 文字は ER_PAR・NULL で消す・無い記述子・書込不可のファイルは ER_RONLY・所有者でなければ ER_ACCES | 原文 1.6 chg_fpw。パスワードの長さ 20 は実装の選択 |
 | `chg_fnm` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 名前の変更・古い名前は ER_NOEXS・fil_sts に出る・空と区切りは ER_FNAME・削除不可は ER_PERM | **基準 3 が ×**: ER_ACCES・ER_RONLY・リンクファイルの先の名前の変更の試験が無い |
 | `chg_ftm` | 1.6 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d61c382（`make test` rc=0） | 録試: 設定・0 の欄は変えない・NULL で現在・番地不正は ER_ADR・無いファイルは ER_NOEXS・書込不可のファイルは ER_RONLY | **基準 3 が ×**: 所有者でないときの ER_ACCES の試験が無い |
 | `get_dfm` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: set_dfm との往復・番地不正は ER_ADR | 原文 1.6 get_dfm。既定値は実装の選択 |
 | `set_dfm` | 1.6 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d61c382（`make test` rc=0） | 録試: get_dfm との往復・範囲外は ER_PAR・番地不正は ER_ADR | 原文 1.6 set_dfm |
 
-**適合確認済: 113 関数**（台帳にある 143 関数のうち）。
+**適合確認済: 115 関数**（台帳にある 143 関数のうち）。
 
