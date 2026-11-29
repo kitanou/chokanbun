@@ -204,7 +204,7 @@
 | `gset_for` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 設定・NULL で消す・点の描画に効く・9 個は EG_PAR・EG_GID・不正な要素は EG_PAR | 原文 2.3 gset_for。要素の上限 8 は実装の選択 |
 | `gsiz_pat` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 有効な要求は EG_NOSPT・EG_PAR・EG_ADR・EG_GID | **基準 1 が ×**: 内部パターンの大きさを返さない（未対応） |
 | `gcre_pat` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: EG_NOSPT・EG_PAR・EG_ADR | **基準 1 が ×**: 内部パターンを作れない（未対応） |
-| `gset_lmk` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 設定・EG_PAR・EG_ADR・EG_GID | **基準 1 が ×**: 線マスクは記録するだけで線の描画（LN_MASK）に使われない |
+| `gset_lmk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 設定・EG_PAR・EG_ADR・EG_GID・LN_MASK の線の描画に効く（描試五十） | 原文 2.3 gset_lmk と 2.2.4 の線マスクパターン |
 | `gget_lmk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 既定 1 バイト 0xFF・設定したバイト数・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_lmk |
 | `gget_bmp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: ビットマップの記述・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_bmp |
 | `gget_bnd` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 取り出し・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_bnd |
@@ -213,28 +213,28 @@
 | `gcnv_abs` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 相対から絶対・描試四十八: EG_GID・EG_ADR | **基準 3 が ×**: あふれの EG_PAR の試験が無い |
 | `gcnv_rel` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 絶対から相対・描試四十八: EG_GID・EG_ADR | **基準 3 が ×**: あふれの EG_PAR の試験が無い |
 | `gloc_env` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: ロック・EG_LOCK・解除・メモリは無視・EG_GID | **基準 1 が ×**: ロックを記録するだけで、他の行程の描画を止めない。ロックした行程以外の解除の EG_PAR の試験も無い |
-| `gdra_lin` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 水平・斜め・幅 3・EG_GID・線種 EG_NOSPT・EG_PAR | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT） |
+| `gdra_lin` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d422ec7（`make test` rc=0） | 描試: 水平・斜め・幅 3・EG_GID・線種 EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い |
 | `gtst_pnt` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 範囲外は 1 で値を変えない | **基準 3 が ×**: EG_GID・EG_ADR の試験が無い |
 | `gdra_pnt` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 各モード・不正なモードは EG_PAR・EG_GID | 原文 2.4 gdra_pnt |
-| `gfil_pnt` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: BLACK100・WHITE0・クリッピング・EG_NOSPT・EG_PAR | **基準 1 が ×**: パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT） |
-| `gfra_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 幅 1・2・0・EG_NOSPT・EG_PAR | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT） |
-| `gfil_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 半開区間・クリッピング・EG_PAR・EG_ADR・EG_GID | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT） |
-| `gfra_rrc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfil_rrc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。誤りの試験も足りない |
-| `gfra_ovl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfil_ovl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。誤りの試験も足りない |
-| `gdra_arc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfra_sec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfil_sec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。誤りの試験も足りない |
-| `gfra_cho` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
-| `gfil_cho` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 図形の画素・一部の誤り | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。誤りの試験も足りない |
-| `gdra_pln` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 描画・大きさ 1 は EG_PAR | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。round を使わない。EG_LIMIT・EG_NOSPC の試験が無い |
-| `gfra_pol` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 枠 | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。round を使わない。誤りの試験が無い |
-| `gfil_pol` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 塗り・偶奇・EG_PAR・EG_LIMIT・EG_ADR | **基準 1 が ×**: パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。走査線ごとの交点は 512 個までで超えた分を黙って捨てる。EG_NOSPC が無い |
-| `gfil_gen` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 塗り・EG_LIMIT・EG_ADR・EG_GID・EG_PAR | **基準 1 が ×**: パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。EG_NOSPC が無い |
-| `gfil_rgn` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 内・境界・外・クリップ外は 1・EG_GID・EG_PAR | **基準 1 が ×**: パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。EG_NOSPC の試験が無い（領域 98304 画素・積み 3072 の上限は実装の選択） |
-| `gdra_spl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID | **基準 1 が ×**: 線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。点の数の上限 60 は実装の選択 |
-| `gfil_spl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 内部の塗り・EG_ADR | **基準 1 が ×**: パターンは FILL0/FILL100 だけ（中間調・mpat・ipat は EG_NOSPT）。EG_PAR・EG_LIMIT の試験が無い |
+| `gfil_pnt` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: BLACK100・WHITE0・クリッピング・EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い |
+| `gfra_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 幅 1・2・0・EG_NOSPT・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い |
+| `gfil_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 半開区間・クリッピング・EG_PAR・EG_ADR・EG_GID・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い |
+| `gfra_rrc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfil_rrc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。誤りの試験も足りない |
+| `gfra_ovl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfil_ovl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。誤りの試験も足りない |
+| `gdra_arc` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfra_sec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfil_sec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。誤りの試験も足りない |
+| `gfra_cho` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。線種は実線だけ（LN_DASH〜LN_LDASH・LN_MASK は EG_NOSPT）。誤りの試験も足りない |
+| `gfil_cho` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 図形の画素・一部の誤り・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: 回転（角度）が未対応で EG_NOSPT。パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。誤りの試験も足りない |
+| `gdra_pln` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d422ec7（`make test` rc=0） | 描試: 描画・大きさ 1 は EG_PAR・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | **基準 1 が ×**: round を使わない。EG_LIMIT・EG_NOSPC の試験が無い |
+| `gfra_pol` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d422ec7（`make test` rc=0） | 描試: 枠・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | **基準 1 が ×**: round を使わない。誤りの試験が無い |
+| `gfil_pol` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 塗り・偶奇・EG_PAR・EG_LIMIT・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。走査線ごとの交点は 512 個までで超えた分を黙って捨てる。EG_NOSPC が無い |
+| `gfil_gen` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 塗り・EG_LIMIT・EG_ADR・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。EG_NOSPC が無い |
+| `gfil_rgn` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 内・境界・外・クリップ外は 1・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。EG_NOSPC の試験が無い（領域 98304 画素・積み 3072 の上限は実装の選択） |
+| `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
+| `gfil_spl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 60a0d57（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九） | **基準 1 が ×**: パターンの mpat の形式変換（ピクセルビット数の違うビットマップ）と ipat（gcre_pat が未対応）が無い。EG_PAR・EG_LIMIT の試験が無い |
 | `gpic_spl` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | **基準 3 が ×**: EG_LIMIT のとき 0 を返す |
 | `gcop_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM | **基準 1 が ×**: 拡大縮小・マスク・G_CVCOLOR が未対応。EG_LIMIT・EG_NOSPC が無い |
 | `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR | **基準 1 が ×**: マスクと拡大縮小が未対応。G_CVCOLOR を使わない |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 内・外・辺 | **基準 3 が ×**: 番地不正で EG_ADR を返さず 0 |
 | `gpic_gen` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 内部・空・外 | **基準 3 が ×**: EG_ADR の試験が無い |
 
-**適合確認済: 164 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 166 関数**（台帳にある 248 関数のうち）。
 
