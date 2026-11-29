@@ -141,15 +141,15 @@
 |---|---|---|---|---|---|---|---|
 | `get_lnk` | `WERR get_lnk(TC *path, LINK *lnk, W mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_FNAME` `ER_IO` `ER_NOFS` `ER_NOEXS` `ER_NOSPC` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `chg_wrk` | `ERR chg_wrk(LINK *lnk)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `cre_fil` | `WERR cre_fil(LINK *lnk, TC *name, A_MODE *mode, UH atype, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
-| `cre_lnk` | `ERR cre_lnk(LINK *lnk, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
-| `gen_fil` | `WERR gen_fil(LINK *lnk, TC *name, F_STATE *stat, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） |  |
+| `cre_fil` | `WERR cre_fil(LINK *lnk, TC *name, A_MODE *mode, UH atype, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `cre_lnk` | `ERR cre_lnk(LINK *lnk, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gen_fil` | `WERR gen_fil(LINK *lnk, TC *name, F_STATE *stat, F_LINK *ref, W opt)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_RONLY` `ER_SZOVR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `opn_fil` | `WERR opn_fil(LINK *lnk, W o_mode, TC *pwd)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_LIMIT` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PAR` `ER_PWD` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cls_fil` | `ERR cls_fil(W fd)` | `file.mkn` | ○ | あり | `ER_FD` `ER_IO` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `del_fil` | `WERR del_fil(LINK *org, LINK *lnk, W force)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_IO` `ER_LOCK` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` `ER_PERM` `ER_REC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `see_rec` | `ERR see_rec(W fd, W offset, W mode, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `fnd_rec` | `WERR fnd_rec(W fd, W mode, UW typemask, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_PAR` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `fnd_lnk` | `ERR fnd_lnk(W fd, W mode, LINK *lnk, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOSPC` `ER_NOEXS` `ER_NOFS` `ER_PAR` `ER_REC` | —（核が返す） |  |
+| `fnd_lnk` | `ERR fnd_lnk(W fd, W mode, LINK *lnk, UH subtype, W *recnum)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOSPC` `ER_NOEXS` `ER_NOFS` `ER_PAR` `ER_REC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rea_rec` | `WERR rea_rec(W fd, W offset, B *buf, W size, W *r_size, UH *subtype)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wri_rec` | `ERR wri_rec(W fd, W offset, B *buf, W size, W *r_size, UH *subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_ENDR` `ER_FD` `ER_IO` `ER_LOCK` `ER_NODSK` `ER_PAR` `ER_SZOVR` | —（核が返す） |  |
 | `ins_rec` | `ERR ins_rec(W fd, B *buf, W size, W type, UH subtype, UW units)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_LIMIT` `ER_NODSK` `ER_NOEXS` `ER_PAR` `ER_REC` `ER_SZOVR` | —（核が返す） |  |
@@ -167,7 +167,7 @@
 | `fil_sts` | `WERR fil_sts(LINK *lnk, TC *name, F_STATE *stat, F_LOCATE *locat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ofl_sts` | `WERR ofl_sts(W fd, TC *name, F_STATE *stat, F_LOCATE *locat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_FD` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `lnk_sts` | `WERR lnk_sts(LINK *lnk, F_LINK *stat)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `syn_lnk` | `WERR syn_lnk(LINK *lnk, W opt)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` `ER_RONLY` | —（核が返す） |  |
+| `syn_lnk` | `WERR syn_lnk(LINK *lnk, W opt)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_IO` `ER_NOEXS` `ER_NOFS` `ER_NOLNK` `ER_NOSPC` `ER_RONLY` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `get_dfm` | `ERR get_dfm(DA_MODE *mode)` | `file.mkn` | ○ | あり | `ER_ADR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `set_dfm` | `ERR set_dfm(DA_MODE *mode)` | `file.mkn` | ○ | あり | `ER_ADR` `ER_PAR` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `att_fls` | `ERR att_fls(TC *dev, TC *name, LINK *lnk, UW mode)` | `file.mkn` | ○ | あり | `ER_ACCES` `ER_ADR` `ER_BUSY` `ER_EXS` `ER_FNAME` `ER_IO` `ER_LIMIT` `ER_NODEV` `ER_NOEXS` `ER_NOMDA` `ER_NOSPC` `ER_TRON` | —（核が返す） | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
