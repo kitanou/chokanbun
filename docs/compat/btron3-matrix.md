@@ -268,7 +268,7 @@
 | `gset_vis` | `ERR gset_vis ( GID gid, RECT r )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` | `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gget_for` | `ERR gget_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gset_for` | `ERR gset_for ( GID gid, RLIST *rlp )` | `dpx.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `gsiz_pat` | `ERR gsiz_pat ( GID gid, UW kind, UW hsize, UW vsize, W *size )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  |  |
+| `gsiz_pat` | `ERR gsiz_pat ( GID gid, UW kind, UW hsize, UW vsize, W *size )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gcre_pat` | `ERR gcre_pat ( GID gid, PAT *def, UB *loc, UB **pat, W *size、W cvt )` | `dpx.mkn` | × | あり | `EG_ADR` `EG_FORM` `EG_GID` `EG_NOSPC` `EG_NOSPT` `EG_PAR` | `EG_FORM` `EG_NOSPC` |  |
 | `gset_lmk` | `ERR gset_lmk ( GID gid, UW nbytes, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gget_lmk` | `W gget_lmk ( GID gid, UB *mask )` | `dpx.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -276,29 +276,29 @@
 | `gget_bnd` | `ERR gget_bnd ( GID gid, RECT *rp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gmov_bnd` | `ERR gmov_bnd ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gmov_cor` | `ERR gmov_cor ( GID gid, W dh, W dv )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `gcnv_abs` | `ERR gcnv_abs ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gcnv_rel` | `ERR gcnv_rel ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
+| `gcnv_abs` | `ERR gcnv_abs ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gcnv_rel` | `ERR gcnv_rel ( GID gid, PNT *pp )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gloc_env` | `ERR gloc_env ( GID gid W lock )` | `dpx.mkn` | × | あり | `EG_GID` `EG_LOCK` `EG_PAR` |  |  |
 
 ## 2.4 図形描画関数（42 関数）
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `gdra_lin` | `ERR gdra_lin ( GID gid, PNT p1, PNT p2, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gtst_pnt` | `Bool gtst_pnt ( GID gid, PNT p, PIXVAL *val )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  |  |
+| `gdra_lin` | `ERR gdra_lin ( GID gid, PNT p1, PNT p2, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gtst_pnt` | `Bool gtst_pnt ( GID gid, PNT p, PIXVAL *val )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gdra_pnt` | `ERR gdra_pnt ( GID gid, PNT p, PIXVAL val, DCM mode )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `gfil_pnt` | `ERR gfil_pnt ( GID gid, PNT p, PAT *pat, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
+| `gfil_pnt` | `ERR gfil_pnt ( GID gid, PNT p, PAT *pat, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_rec` | `ERR gfra_rec ( GID gid, RECT r, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
-| `gfil_rec` | `ERR gfil_rec ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` |  |
+| `gfil_rec` | `ERR gfil_rec ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_rrc` | `ERR gfra_rrc ( GID gid, RECT r, UW rh, UW rv, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
-| `gfil_rrc` | `ERR gfil_rrc ( GID gid, RECT r, UW rh, UW rv, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
+| `gfil_rrc` | `ERR gfil_rrc ( GID gid, RECT r, UW rh, UW rv, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_ovl` | `ERR gfra_ovl ( GID gid, RECT r, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
-| `gfil_ovl` | `ERR gfil_ovl ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` |  |
+| `gfil_ovl` | `ERR gfil_ovl ( GID gid, RECT r, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gdra_arc` | `ERR gdra_arc ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
 | `gfra_sec` | `ERR gfra_sec ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gfil_sec` | `ERR gfil_sec ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
+| `gfil_sec` | `ERR gfil_sec ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gfra_cho` | `ERR gfra_cho ( GID gid, RECT r, PNT sp, PNT ep, LATTR attr, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` | `EG_ADR` `EG_GID` `EG_PAR` |  |
-| `gfil_cho` | `ERR gfil_cho ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` |  |
+| `gfil_cho` | `ERR gfil_cho ( GID gid, RECT r, PNT sp, PNT ep, PAT *pat, DEG angle, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | `EG_ADR` `EG_GID` `EG_PAR` `EG_LIMIT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gdra_pln` | `ERR gdra_pln ( GID gid, POLY *p, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
 | `gfra_pol` | `ERR gfra_pol ( GID gid, POLY *p, LATTR attr, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
 | `gfil_pol` | `ERR gfil_pol ( GID gid, POLY *p, PAT *pat, DCM mode )` | `dpfig.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` | `EG_ADR` `EG_GID` `EG_LIMIT` `EG_NOSPC` `EG_PAR` |  |
@@ -316,15 +316,15 @@
 | `gcom_bmp` | `Bool gcom_bmp ( GID gid, RECT *rp, CBMP *cbmp, W *stat )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_GID` `EG_NOSPT` `EG_PAR` |  |  |
 | `gunc_bmp` | `ERR gunc_bmp ( GID gid, RECT *dr, CBMP *cbmp, RECT *sr, DCM mode )` | `dpbmp.mkn` | ○ | あり | `EG_ADR` `EG_FORM` `EG_GID` `EG_NOSPT` `EG_PAR` | `EG_FORM` |  |
 | `gpic_lin` | `Bool gpic_lin ( PNT pt, PNT p0, PNT p1, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_rec` | `Bool gpic_rec ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_rrc` | `Bool gpic_rrc ( PNT pt, RECT r, UW rh, UW rv, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_ovl` | `Bool gpic_ovl ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_arc` | `Bool gpic_arc ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_sec` | `Bool gpic_sec ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_cho` | `Bool gpic_cho ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  |  |
-| `gpic_pln` | `Bool gpic_pln ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
-| `gpic_pol` | `Bool gpic_pol ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
-| `gpic_gen` | `Bool gpic_gen ( PNT pt, GRGN *rgn )` | `dpgen.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` |  |
+| `gpic_rec` | `Bool gpic_rec ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_rrc` | `Bool gpic_rrc ( PNT pt, RECT r, UW rh, UW rv, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_ovl` | `Bool gpic_ovl ( PNT pt, RECT r, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_arc` | `Bool gpic_arc ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_sec` | `Bool gpic_sec ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_cho` | `Bool gpic_cho ( PNT pt, RECT r, PNT sp, PNT ep, DEG angle, UW width )` | `dpfig.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_pln` | `Bool gpic_pln ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_pol` | `Bool gpic_pol ( PNT pt, POLY *poly, UW width )` | `dpfig.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `gpic_gen` | `Bool gpic_gen ( PNT pt, GRGN *rgn )` | `dpgen.mkn` | ○ | あり | `EG_ADR` | `EG_ADR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gpic_spl` | `Bool gpic_spl ( PNT p, UW np, PNT *pt, UW width )` | `dpgen.mkn` | ○ | あり | `EG_ADR` |  |  |
 
 ## 2.5 文字(列)描画関数（20 関数）
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
