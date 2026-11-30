@@ -363,6 +363,34 @@
 | `cchg_pwd` | 3.3 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 026d589（`make test` rc=0） | 描試: 既存の試験（描試十四・十五・十七ほか）。P_SBARが原文と違う・未対応のため未確認 | 原文 3.3.4 cchg_pwd |
 | `cidl_par` | 3.3 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 026d589（`make test` rc=0） | 描試: 既存の試験（描試十四・十五・十七ほか）。点滅・ポインタの形が原文と違う・未対応のため未確認 | 原文 3.3.4 cidl_par |
 | `cexe_par` | 3.3 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 026d589（`make test` rc=0） | 描試: 既存の試験（描試十四・十五・十七ほか）。他のイベントで P_EVENT を返さないが原文と違う・未対応のため未確認 | 原文 3.3.4 cexe_par |
+| `so_start` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: 0 を返して使えるようになる（描試二十八） | 原文 3.10 so_start |
+| `so_finish` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。ER_BUSY が返らないのため未確認 | 原文 3.10 so_finish |
+| `so_socket` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SOCK_RAW・ICMPのため未確認 | 原文 3.10 so_socket |
+| `so_bind` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。遠隔のアドレス (LAN が無い)のため未確認 | 原文 3.10 so_bind |
+| `so_listen` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_listen |
+| `so_connect` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無く、待たない・時間切れが無いのため未確認 | 原文 3.10 so_connect |
+| `so_accept` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。O_NDELAY を見ずに EX_WOULDBLOCKのため未確認 | 原文 3.10 so_accept |
+| `so_close` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。範囲外の記述子が EX_PAR でなく EX_BADFのため未確認 | 原文 3.10 so_close |
+| `so_shutdown` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: 受信・送信の停止と how の範囲外は EX_PAR（描試二十八） | 原文 3.10 so_shutdown |
+| `so_read` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: ストリームから読む（描試二十八） | 原文 3.10 so_read |
+| `so_write` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: ストリームへ書く（描試二十八） | 原文 3.10 so_write |
+| `so_recv` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_recv |
+| `so_recvfrom` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_recvfrom |
+| `so_send` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_send |
+| `so_sendto` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無く遠隔は EX_HOSTUNREACHのため未確認 | 原文 3.10 so_sendto |
+| `so_sendmsg` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_sendmsg |
+| `so_recvmsg` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_recvmsg |
+| `so_select` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。待たない・時間切れが無い・efdsのため未確認 | 原文 3.10 so_select |
+| `so_fcntl` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。O_NDELAY が効かないのため未確認 | 原文 3.10 so_fcntl |
+| `so_ioctl` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SIOCATMARK が常に 0のため未確認 | 原文 3.10 so_ioctl |
+| `so_getsockopt` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SO_DEBUG などが EX_NOPROTOOPTのため未確認 | 原文 3.10 so_getsockopt |
+| `so_setsockopt` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。オプションの一部だけのため未確認 | 原文 3.10 so_setsockopt |
+| `so_getsockname` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_getsockname |
+| `so_getpeername` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: 接続の相手・未接続は EX_NOTCONN（描試二十八） | 原文 3.10 so_getpeername |
+| `so_gethostbyname` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。名前解決が無いのため未確認 | 原文 3.10 so_gethostbyname |
+| `so_gethostbyaddr` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。遠隔のアドレス・EX_PAR を足しているのため未確認 | 原文 3.10 so_gethostbyaddr |
+| `so_gethostname` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: ホスト名を読む・番地は EX_ADR（描試二十八） | 原文 3.10 so_gethostname |
+| `so_sethostname` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。ホスト名がプロセスごとのため未確認 | 原文 3.10 so_sethostname |
 
-**適合確認済: 271 関数**（台帳にある 356 関数のうち）。
+**適合確認済: 277 関数**（台帳にある 384 関数のうち）。
 

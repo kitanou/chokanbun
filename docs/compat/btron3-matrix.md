@@ -622,7 +622,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `so_start` | `ERR so_start (W arg)` | `tcpip.mkn` | ○ | あり | — |  |  |
+| `so_start` | `ERR so_start (W arg)` | `tcpip.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_finish` | `ERR so_finish (W arg)` | `tcpip.mkn` | ○ | あり | `ER_BUSY` `EX_NOSPT` | `ER_BUSY` |  |
 | `so_accept` | `WERR so_accept (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_NOBUFS` | `EX_NOBUFS` |  |
 | `so_bind` | `ERR so_bind (W s, SOCKADDR *nam, W namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_ADDRNOTAVAIL` `EX_ADDRINUSE` | `EX_FAULT` |  |
@@ -631,25 +631,25 @@
 | `so_fcntl` | `WERR so_fcntl (W s, W cmd, W arg)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  |  |
 | `so_gethostbyname` | `ERR so_gethostbyname (B *nam, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` `EX_TIMEDOUT` | `EX_TIMEDOUT` |  |
 | `so_gethostbyaddr` | `ERR so_gethostbyaddr (B *addr, W type, W len, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` |  |  |
-| `so_getpeername` | `ERR so_getpeername (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` |  |
+| `so_getpeername` | `ERR so_getpeername (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getsockname` | `ERR so_getsockname (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` |  |
 | `so_getsockopt` | `ERR so_getsockopt (W s, W level, W optnam, B *optval, W *optlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_NOPROTOOPT` | `EX_PAR` `EX_FAULT` |  |
 | `so_ioctl` | `WERR so_ioctl (W s, W request, W arg)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` |  |  |
 | `so_listen` | `ERR so_listen (W s, W backlog)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  |  |
-| `so_read` | `WERR so_read (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` |  |
+| `so_read` | `WERR so_read (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_recv` | `WERR so_recv (W s, B *buf, W len, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` |  |
 | `so_recvfrom` | `WERR so_recvfrom (W s, B *buf, W len, W flags, SOCKADDR *from, W *flen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` |  |
 | `so_recvmsg` | `WERR so_recvmsg (W s, MSGHDR *msg, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` |  |
 | `so_select` | `WERR so_select (W nfds, fd_set *rfds, fd_set *wfds, fd_set *efds, TIMEVAL *tmout)` | `tcpip.mkn` | ○ | あり | `EX_ADR` |  |  |
-| `so_write` | `WERR so_write (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` |  |
+| `so_write` | `WERR so_write (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_send` | `WERR so_send (W s, B *buf, W len, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` |  |
 | `so_sendto` | `WERR so_sendto (W s, B *buf, W len, W flags, SOCKADDR *to, W tolen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` `EX_DESTADDRREQ` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` `EX_DESTADDRREQ` |  |
 | `so_sendmsg` | `WERR so_sendmsg (W s, MSGHDR *msg, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` | `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` |  |
-| `so_shutdown` | `ERR so_shutdown (W s, W how)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PAR` `EX_BADF` | `EX_NOBUFS` |  |
+| `so_shutdown` | `ERR so_shutdown (W s, W how)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PAR` `EX_BADF` | `EX_NOBUFS` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_socket` | `WERR so_socket (W domain, W type, W protocol)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PROTONOSUPPORT` |  |  |
 | `so_sethostname` | `ERR so_sethostname (B *name, W nlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `so_setsockopt` | — | `tcpip.mkn` | — | あり | — |  |  |
-| `so_gethostname` | — | `tcpip.mkn` | — | あり | — |  |  |
+| `so_gethostname` | — | `tcpip.mkn` | — | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.11 印刷マネージャ（9 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
