@@ -525,14 +525,14 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `ichg_mod` | `WERR ichg_mod(W mode)` | `tip.mkn` | ○ | あり | `EX_PAR` |  |  |
-| `ichg_lrn` | `WERR ichg_lrn(UW kind, W stat)` | `tip.mkn` | ○ | あり | `EX_NOSPT` `EX_PAR` |  |  |
-| `iopn_tip` | `WERR iopn_tip(TIPREC *tip, W mode)` | `tip.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_NOSPC` `EX_NOSPT` `EX_PAR` | `EX_NOSPC` |  |
-| `icls_tip` | `ERR icls_tip(W tipid)` | `tip.mkn` | ○ | あり | — |  |  |
-| `iput_key` | `WERR iput_key(W tipid, EVENT *evt)` | `tip.mkn` | ○ | あり | `EX_CKEY` `EX_KEY` `EX_LIMIT` `EX_PAR` `EV_KEYDWN` `EV_AUTKEY` `EX_TID` | `EX_LIMIT` |  |
+| `ichg_mod` | `WERR ichg_mod(W mode)` | `tip.mkn` | ○ | あり | `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ichg_lrn` | `WERR ichg_lrn(UW kind, W stat)` | `tip.mkn` | ○ | あり | `EX_NOSPT` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `iopn_tip` | `WERR iopn_tip(TIPREC *tip, W mode)` | `tip.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_NOSPC` `EX_NOSPT` `EX_PAR` | `EX_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `icls_tip` | `ERR icls_tip(W tipid)` | `tip.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `iput_key` | `WERR iput_key(W tipid, EVENT *evt)` | `tip.mkn` | ○ | あり | `EX_CKEY` `EX_KEY` `EX_LIMIT` `EX_PAR` `EV_KEYDWN` `EV_AUTKEY` `EX_TID` | `EX_LIMIT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `iput_str` | `ERR iput_str(W tipid, TC *str)` | `tip.mkn` | ○ | あり | `EX_KEY` `EX_LIMIT` `EX_NOSPT` `EX_TID` | `EX_KEY` `EX_LIMIT` |  |
-| `ichg_blk` | `WERR ichg_blk(W intvl)` | `tip.mkn` | ○ | あり | — |  |  |
-| `idsp_car` | `ERR idsp_car(CARET *car, W mode)` | `tip.mkn` | ○ | あり | `EX_ADR` |  |  |
+| `ichg_blk` | `WERR ichg_blk(W intvl)` | `tip.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `idsp_car` | `ERR idsp_car(CARET *car, W mode)` | `tip.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.8 実身／仮身マネージャ（60 関数）
 
@@ -664,6 +664,8 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
+
 
 
 
