@@ -89,7 +89,7 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)（2.3: 37、2.4: 
 | 2.1 | 概要 | dp/intro.html | 調査済（[btron3-dp.md](btron3-dp.md)） |
 | 2.2 | 基本概念（座標、ビットマップ、ブラシ、描画環境） | dp/basic_concept.html | 調査済・部分実装（汎用メモリ描画環境のみ。[btron3-dp.md](btron3-dp.md)） |
 | 2.3 | 基本関数（描画環境、カラーマップ、座標変換） | dp/basic_func.html | 部分適合（37 関数中 27 が**適合確認済**。装置を指定したメモリ描画環境と CSPECが未対応。[台帳](btron3-ledger.md)） |
-| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（42 関数中 25 が**適合確認済**。ビットマップの拡大縮小とマスクと圧縮・gscr_rec のリストが未対応。[台帳](btron3-ledger.md)） |
+| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（42 関数中 25 が**適合確認済**。ビットマップの拡大縮小とマスクと圧縮が未対応。[台帳](btron3-ledger.md)） |
 | 2.5 | 文字（列）描画関数 | dp/character_func.html | 一部（20 関数中 4 が**適合確認済**。残りは文字間隔（CGAP）・縦書き・設定したフォントの大きさ・全角の字形・言語指定コードの切り替え・ベースラインが未対応。[台帳](btron3-ledger.md)、[btron3-dp.md](btron3-dp.md)） |
 | 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | **適合確認済**（6 関数すべて。`ptr.mkn` と `dp.mkn` の `gfls_dev` での重ね描き。試験 `描試二十六` と screendump。[台帳](btron3-ledger.md)、[詳細](btron3-ptr.md)） |
 

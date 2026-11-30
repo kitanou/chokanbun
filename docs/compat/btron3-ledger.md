@@ -236,12 +236,12 @@
 | `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
 | `gfil_spl` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_PAR・EG_LIMIT の試験が無い |
 | `gpic_spl` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | **基準 3 が ×**: EG_LIMIT のとき 0 を返す |
-| `gcop_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM | **基準 1 が ×**: 拡大縮小・マスク・G_CVCOLOR が未対応。EG_LIMIT・EG_NOSPC が無い |
-| `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR | **基準 1 が ×**: マスクと拡大縮小が未対応。G_CVCOLOR を使わない |
-| `grst_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 復元・EG_ADR | **基準 1 が ×**: 拡大縮小が未対応。EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
-| `grst_mbm` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: マスク NULL の復元 | **基準 1 が ×**: ビットマップのマスクが未対応（EG_NOSPT） |
+| `gcop_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八） | **基準 1 が ×**: G_CVCOLOR（色変換）が未対応。EG_LIMIT・EG_NOSPC が無い |
+| `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり | **基準 1 が ×**: G_CVCOLOR を使わない |
+| `grst_bmp` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
+| `grst_mbm` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八） | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
 | `grot_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID | **基準 1 が ×**: 元と先が重なると EG_NOSPC（原文は重なりを許す）。マスクが未対応 |
-| `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID | **基準 1 が ×**: 長方形のリスト（rlp）を返さない（EG_NOSPT） |
+| `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d9c148c（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID・rlp に水平分解した矩形を順に入れ、要素が足りなければその分だけ・pat が NULL なら矩形だけ・rlp の番地不正は EG_ADR（描試五十七） | **基準 1 が ×**: 前置長方形リストで隠れていた部分が現れたときの塗り（原文）が無い。EG_NOSPC の試験も無い |
 | `gsiz_cbm` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: NOCOMPAC・EG_NOSPT・EG_PAR | **基準 1 が ×**: MH・MR などの圧縮方式が未対応 |
 | `gcom_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: EG_NOSPT・EG_PAR | **基準 1 が ×**: 圧縮できない（NOCOMPAC でも EG_NOSPT） |
 | `gunc_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: EG_PAR | **基準 1 が ×**: 展開できない（EG_NOSPT） |
