@@ -255,14 +255,14 @@
 | `gpic_pln` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 近い・遠い・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_pln |
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三）・round の角は外（描試六十） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
-| `ichg_mod` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 変更前のモードを返す・負で問い合わせ・範囲外（3）は EX_PAR で変えない（描試二十四） | 原文 3.7.3 ichg_mod（mode の値 0〜2・負の意味・EX_PAR） |
-| `ichg_lrn` | 3.7 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 辞書が無いので EX_NOSPT・kind = 0 は EX_PAR（描試二十四） | 原文 3.7.3 ichg_lrn（EX_NOSPT「その機能をサポートしていない」・EX_PAR）。学習辞書を持たない選択は btron3-tip.md §3 |
-| `iopn_tip` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 直接モードで開き TIPREC を 0 にしてバッファを指す・変換モードは EX_NOSPT・定義外のビット（2・0x102・0x200）は EX_PAR・TIP_DIRMD｜TIP_MANUAL は開く・窓外は EX_ADR・9 個目は EX_LIMIT・他のプロセスのポートは EX_TID・プロセスが終わると開いたままのポートが削除される（描試二十四、子 T） | 原文 3.7.1.3（ポートはオープンしたプロセスにだけ有効・終了で自動削除）・3.7.3 iopn_tip（mode の定義・TIP_DIRMD のとき TIP_AUTO/MANUAL は無視・TIPREC を 0 に・誤り） |
-| `icls_tip` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 閉じる・閉じた ID は EX_TID・他のプロセスのポートは閉じられない（描試二十四、子 T） | 原文 3.7.3 icls_tip・3.7.1.3 |
-| `iput_key` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: EV_KEYDWN・EV_AUTKEY の文字が確定文字列になり TIP_OUT・次の入力で前の確定分が消える・キー以外は EX_PAR・コード 0 は EX_KEY・機能キーは EX_CKEY・不正な ID は EX_TID・誤りでは TIPREC が変わらない（描試二十四） | 原文 3.7.1.3 TIPREC（n_out の文節は次の入力で削除）・3.7.3 iput_key（変化のビット・誤りの条件・誤りで TIPREC は不変） |
-| `iput_str` | 3.7 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 直接モードのポートは EX_NOSPT・不正な ID は EX_TID（描試二十四） | 原文 3.7.3 iput_str（直接モードでは EX_NOSPT） |
-| `ichg_blk` | 3.7 | ○ | ○ | — | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 変更前の周期を返す・負で問い合わせ・0 でブリンクしない（idsp_car(-1) が何もしない）・周期に達すると反転（描試二十四） | 原文 3.7.3 ichg_blk（intvl の 0・負の意味。エラーは発生しない） |
-| `idsp_car` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | VER（`make test` rc=0） | 描試: 表示で sts が 1・表示済みの再表示は何もしない・消去で sts が 0 に戻り画素が元に戻る・頂点が pos の山形・height = 0 は山形だけ・縦書き・ブリンク・窓外は EX_ADR・描けない gid は sts を変えない（描試二十四） | 原文 3.7.1.4（山形・頂点が pos・height = 0 はカレットのみ）・3.7.3 idsp_car（mode 0／正／負の動作と sts の更新）。山形の細部は実装依存（btron3-tip.md §3） |
+| `ichg_mod` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 変更前のモードを返す・負で問い合わせ・範囲外（3）は EX_PAR で変えない（描試二十四） | 原文 3.7.3 ichg_mod（mode の値 0〜2・負の意味・EX_PAR） |
+| `ichg_lrn` | 3.7 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 辞書が無いので EX_NOSPT・kind = 0 は EX_PAR（描試二十四） | 原文 3.7.3 ichg_lrn（EX_NOSPT「その機能をサポートしていない」・EX_PAR）。学習辞書を持たない選択は btron3-tip.md §3 |
+| `iopn_tip` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 直接モードで開き TIPREC を 0 にしてバッファを指す・変換モードは EX_NOSPT・定義外のビット（2・0x102・0x200）は EX_PAR・TIP_DIRMD｜TIP_MANUAL は開く・窓外は EX_ADR・9 個目は EX_LIMIT・他のプロセスのポートは EX_TID・プロセスが終わると開いたままのポートが削除される（描試二十四、子 T） | 原文 3.7.1.3（ポートはオープンしたプロセスにだけ有効・終了で自動削除）・3.7.3 iopn_tip（mode の定義・TIP_DIRMD のとき TIP_AUTO/MANUAL は無視・TIPREC を 0 に・誤り） |
+| `icls_tip` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 閉じる・閉じた ID は EX_TID・他のプロセスのポートは閉じられない（描試二十四、子 T） | 原文 3.7.3 icls_tip・3.7.1.3 |
+| `iput_key` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: EV_KEYDWN・EV_AUTKEY の文字が確定文字列になり TIP_OUT・次の入力で前の確定分が消える・キー以外は EX_PAR・コード 0 は EX_KEY・機能キーは EX_CKEY・不正な ID は EX_TID・誤りでは TIPREC が変わらない（描試二十四） | 原文 3.7.1.3 TIPREC（n_out の文節は次の入力で削除）・3.7.3 iput_key（変化のビット・誤りの条件・誤りで TIPREC は不変） |
+| `iput_str` | 3.7 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 直接モードのポートは EX_NOSPT・不正な ID は EX_TID（描試二十四） | 原文 3.7.3 iput_str（直接モードでは EX_NOSPT） |
+| `ichg_blk` | 3.7 | ○ | ○ | — | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 変更前の周期を返す・負で問い合わせ・0 でブリンクしない（idsp_car(-1) が何もしない）・周期に達すると反転（描試二十四） | 原文 3.7.3 ichg_blk（intvl の 0・負の意味。エラーは発生しない） |
+| `idsp_car` | 3.7 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b8d46ab（`make test` rc=0） | 描試: 表示で sts が 1・表示済みの再表示は何もしない・消去で sts が 0 に戻り画素が元に戻る・頂点が pos の山形・height = 0 は山形だけ・縦書き・ブリンク・窓外は EX_ADR・描けない gid は sts を変えない（描試二十四） | 原文 3.7.1.4（山形・頂点が pos・height = 0 はカレットのみ）・3.7.3 idsp_car（mode 0／正／負の動作と sts の更新）。山形の細部は実装依存（btron3-tip.md §3） |
 
 **適合確認済: 224 関数**（台帳にある 256 関数のうち）。
 
