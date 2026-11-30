@@ -513,13 +513,13 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `dopn_dat` | `W dopn_dat(LINK *lnk)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DATA` `EX_DFMT` `EX_SDATA` | `EX_DFMT` `EX_SDATA` |  |
-| `dcls_dat` | `ERR dcls_dat(W fid)` | `data.mkn` | ○ | あり | `EX_FD` |  |  |
-| `dget_dtp` | `ERR dget_dtp(W type, W dnum, void **datap)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` | `EX_DFMT` |  |
-| `dget_siz` | `W dget_siz(B *addr)` | `data.mkn` | ○ | あり | `EX_AKEY` |  |  |
-| `dget_num` | `W dget_num(B *addr, W *type)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_AKEY` |  |  |
-| `ddef_dat` | `ERR ddef_dat(W type, W dnum, void *ptr, W size)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` |  |
-| `ddef_ldt` | `ERR ddef_ldt(W type, W dnum, void *ptr, W size)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_PAR` | `EX_ADR` `EX_DFMT` `EX_PAR` |  |
+| `dopn_dat` | `W dopn_dat(LINK *lnk)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DATA` `EX_DFMT` `EX_SDATA` | `EX_DFMT` `EX_SDATA` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dcls_dat` | `ERR dcls_dat(W fid)` | `data.mkn` | ○ | あり | `EX_FD` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dget_dtp` | `ERR dget_dtp(W type, W dnum, void **datap)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` | `EX_DFMT` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dget_siz` | `W dget_siz(B *addr)` | `data.mkn` | ○ | あり | `EX_AKEY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `dget_num` | `W dget_num(B *addr, W *type)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_AKEY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ddef_dat` | `ERR ddef_dat(W type, W dnum, void *ptr, W size)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` | `EX_ADR` `EX_DFMT` `EX_DNUM` `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ddef_ldt` | `ERR ddef_ldt(W type, W dnum, void *ptr, W size)` | `data.mkn` | ○ | あり | `EX_ADR` `EX_DFMT` `EX_PAR` | `EX_ADR` `EX_DFMT` `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.7 テキスト入力プリミティブ（8 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
