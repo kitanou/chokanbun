@@ -1,7 +1,7 @@
 # BTRON3 OS 仕様編 3.6 データマネージャ
 
 > 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42) / 基準: os_spec/shell/data.html（図 108〜110 は GIF の図版で、`DBOX_HDR`・`DTYP_INX`・`DNUM_INX` と `PAT_DATA`・`BMAP_DATA` の欄の並びは図から読んだ）
-> 実装: `user/btron/data.mkn`。試験: `描試` の `描試二十二`（7 項目。子 `D` を含む）と `実試` の `DT箱試`（4 項目。ファイルのデータボックス）。
+> 実装: `user/btron/data.mkn`。試験: `描試` の `描試二十二`（8 項目。子 `D` を含む）と `実試` の `DT箱試`（4 項目。ファイルのデータボックス）。
 
 ## 1. 概要
 
@@ -31,10 +31,10 @@
 - **プロセスの終了**（原文: 自動的にクローズ）: 持ち主の pid を `prc_sts` で引いて誤りなら、その項目を外す（探すとき・空きを探すときに外れる）。
 - **システムデータボックス**: システムデータファイルは無いので、組込みの表として `PTR_DATA` の 0〜15（原文 3.6.2.2 の形: `W p_size`・`COLOR fgcol`・`COLOR bgcol`・`PNT hotpt`・`data[96]`・`mask[96]` の 208 B。24 × 24 の矢印で、2.6 の標準ポインタと同じ画像）を初めて使うときに作る。どの項目を置くかは実装依存。`EX_SDATA`（システムデータファイルが無い）は返らない。
 - **ファイルのデータボックス**: `DBOX_HDR`（`ntyp`・`ixsize`）・`DTYP_INX`（`npos`・`typ`・`attr`・`nd`）・`DNUM_INX`（`id`・`pos`・`size`。20 B）を解く。インデックス部が 16 B 未満・32 KiB 超・レコードからはみ出す、索引がインデックス部からはみ出す、`typ` ≦ 0、データ番号が負、本体がレコードからはみ出すときは `EX_DFMT`（開きかけた項目は外す）。プレロード（`attr` の L）は区別せず、開いたときに全て読む。
-- **PAT_DATA・BMAP_DATA**（原文の図 109・110）: オフセット（W）を実ポインタにした本実装の `PAT`・`C_BMP` の形（ポインタは 8 B）を本体の前に作り、その番地を項目の番地とする。`dget_siz` は登録したサイズ。
+- **PAT_DATA・BMAP_DATA・PICT_DATA**（原文の図 109・110。PICT_DATA は図形ビットマップイメージと同じ構造）: オフセット（W）を実ポインタにした本実装の `PAT`・`C_BMP` の形（ポインタは 8 B）を本体の前に作り、その番地を項目の番地とする。`dget_siz` は登録したサイズ。
   - PAT kind 0: `W kind`・`W hsize`・`W vsize`・`W fgcol`・`W bgcol`・`W off_mask` → spat（`H hsize`・`H vsize`・`fgcol`・`bgcol`・`mask*`）。
   - PAT kind 1: `W kind`・`H hsize`・`H vsize`・`W off_mask`・`W off_bmap`、その先の `W planes`・`H pixbits`・`H rowbytes`・`RECT bounds`・`W off_base[planes]` → mpat（`mask*`・`BMP*`）。`off_mask` = 0 は NULL。
-  - BMAP: `W compac`・`W planes`・`W pixbits`・`W rowbytes`・`RECT bounds`・`W off_base[planes]` → `C_BMP`。
+  - BMAP・PICT: `W compac`・`W planes`・`W pixbits`・`W rowbytes`・`RECT bounds`・`W off_base[planes]` → `C_BMP`。
   - kind が 0・1 以外、オフセットが本体からはみ出す、planes が 1〜28 でないものは `EX_DFMT`。形の検査は登録・読み込みのときにするので、`dget_dtp` は `EX_DFMT` を返さない。システムデータボックスに PAT・BMAP の項目が無いので、`ddef_dat` の `EX_DFMT` は起きない。
 - `ptr` と `datap` と `type` の番地は作業領域の窓内を検査（`EX_ADR`）。`type` ≦ 0・`dnum` < 0・`size` ≦ 0 は `EX_PAR`（`PTR_DATA` の 0 番が原文にあるので `dnum` = 0 は認める）。
 - 返った番地は共有メモリなので書き換えない（原文どおり）。

@@ -11,7 +11,7 @@
 註   データボックスのファイル: dopn_dat はファイルのレコード型 10 (データボックス) のレコードをすべて読み、DBOX_HDR・DTYP_INX・DNUM_INX (原文 3.6.1.4) を解く。
 註   インデックス部が 32 KiB を超える・レコードからはみ出す・本体がレコードからはみ出す・データ番号が負・タイプが 0 以下は EX_DFMT。型 10 のレコードが無ければ EX_DATA。
 註   ファイル管理の誤り (ER_*) はそのまま返す (原文 3.6.3)。attr のプレロードは区別しない (開いたときに全て読む)。
-註   PAT_DATA・BMAP_DATA (原文 3.6.2.2 の図 109・110) は、オフセット (W) を実ポインタにした本実装の PAT・C_BMP の形 (ポインタは 8 B) を本体の前に作り、
+註   PAT_DATA・BMAP_DATA・PICT_DATA (原文 3.6.2.2 の図 109・110。PICT_DATA は図形ビットマップイメージと同じ構造) は、オフセット (W) を実ポインタにした本実装の PAT・C_BMP の形 (ポインタは 8 B) を本体の前に作り、
 註   その番地を項目の番地とする (dget_siz は登録したサイズ)。PAT は kind 0 (hsize・vsize・fgcol・bgcol・off_mask) と kind 1 (H hsize・H vsize・off_mask・
 註   off_bmap と、その先の W planes・H pixbits・H rowbytes・RECT bounds・W off_base[planes]) だけ、BMAP は W compac・W planes・W pixbits・W rowbytes・
 註   RECT bounds・W off_base[planes]。kind が他・オフセットがはみ出す・planes が 1〜28 でないものは EX_DFMT。off_mask = 0 (kind 1) は NULL。
@@ -217,7 +217,7 @@
         終當
         歸 40 加 (「面」 乘 8)
     終若
-    若 (「型」 位與 0xFFFFFFFF) 等於 「BMAP_DATA」 則
+    若 ((「型」 位與 0xFFFFFFFF) 等於 「BMAP_DATA」) 或 ((「型」 位與 0xFFFFFFFF) 等於 「PICT_DATA」) 則
         若 「長」 小於 24 則
             歸 「EX_DFMT」
         終若
@@ -276,7 +276,7 @@
             終當
         終若
     終若
-    若 (「型」 位與 0xFFFFFFFF) 等於 「BMAP_DATA」 則
+    若 ((「型」 位與 0xFFFFFFFF) 等於 「BMAP_DATA」) 或 ((「型」 位與 0xFFFFFFFF) 等於 「PICT_DATA」) 則
         設「面」之無符六四 為 呼「DT四」以(「生」 加 4)
         行「W置」以(「塊」, 呼「DT四」以(「生」))
         行「W置」以(「塊」 加 4, 0)
