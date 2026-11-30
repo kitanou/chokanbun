@@ -240,7 +240,7 @@
 | `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり | **基準 1 が ×**: G_CVCOLOR を使わない |
 | `grst_bmp` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
 | `grst_mbm` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八） | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
-| `grot_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID | **基準 1 が ×**: 元と先が重なると EG_NOSPC（原文は重なりを許す）。マスクが未対応 |
+| `grot_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d03962a（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID・同じビットマップで重なってもよい・mask（GRGN）・rp の番地不正は EG_ADR・形式違いは EG_FORM（描試六十二） | 原文 2.4 grot_bmp。0・90・180・270 度以外は原文がインプリメントに任せる（EG_NOSPT） |
 | `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d9c148c（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID・rlp に水平分解した矩形を順に入れ、要素が足りなければその分だけ・pat が NULL なら矩形だけ・rlp の番地不正は EG_ADR（描試五十七） | **基準 1 が ×**: 前置長方形リストで隠れていた部分が現れたときの塗り（原文）が無い。EG_NOSPC の試験も無い |
 | `gsiz_cbm` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: NOCOMPAC・EG_NOSPT・EG_PAR・EG_GID・EG_ADR（描試五十九） | 原文 2.4 gsiz_cbm。MH・MR は原文の「現在のインプリメントではサポートしていない」（EG_NOSPT） |
 | `gcom_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: EG_NOSPT・EG_PAR・NOCOMPAC の圧縮・領域不足の関数値 1 と stat・baseaddr NULL・EG_GID・EG_ADR・MH の EG_NOSPT（描試五十九） | 原文 2.4 gcom_bmp。NOCOMPAC の格納は通常のビットマップと同じ並び（先頭の W は読んでから上書き。実装の選択）。MH・MR は EG_NOSPT |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三）・round の角は外（描試六十） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
 
-**適合確認済: 210 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 211 関数**（台帳にある 248 関数のうち）。
 
