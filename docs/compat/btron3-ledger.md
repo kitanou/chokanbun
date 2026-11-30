@@ -187,8 +187,8 @@
 | `gget_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 装置 0 と名前・一般 2・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_dev（メモリ描画環境 1 は作れないので返らない） |
 | `gget_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 装置 0・一般は EG_DEV・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_dsp |
 | `gget_csp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: SCREEN の CSPEC・一般は EG_DEV・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_csp |
-| `gset_bcs` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 設定・NULL で未定義・メモリは EG_ENV・EG_ADR・EG_GID | **基準 1 が ×**: 変換用の CSPEC は記録するだけで gcop_bmp の G_CVCOLOR に使われない。カラーマップを見ない |
-| `gget_bcs` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 取り出し・未定義は EG_ENV・EG_GID | **基準 1 が ×**: カラーマップを写さない |
+| `gset_bcs` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 設定・NULL で未定義・メモリは EG_ENV・EG_ADR・EG_GID・設定した情報が gsav_bmp・grst_bmp の G_CVCOLOR に効く（白黒・カラーマップ）（描試六十四） | 原文 2.3 gset_bcs |
+| `gget_bcs` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 取り出し・未定義は EG_ENV・EG_GID・呼び手の colmap へカラーマップの要素を写す（描試六十四） | 原文 2.3 gget_bcs |
 | `gset_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: カラーマップの無い環境は EG_ENV・EG_GID | 原文 2.3 gset_col（この実装の環境はすべて直接色でカラーマップが無い） |
 | `gget_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: ピクセル値から色・個数・EG_PAR・EG_ADR・EG_GID・メモリは EG_ENV | 原文 2.3 gget_col |
 | `gcnv_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 直接色の変換と近似度 0・一般は EG_ENV・EG_GID・装置の環境の番地不正は EG_ADR（描試六十一） | 原文 2.3 gcnv_col。直接色の環境なので色の 24〜27 ビットは使わない |
@@ -236,8 +236,8 @@
 | `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
 | `gfil_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・点 0 は EG_PAR・61 は EG_LIMIT（描試六十一） | 原文 2.4 gfil_spl。点の数の上限 60 は実装の選択 |
 | `gpic_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | 原文 2.4 gpic_spl（誤りは EG_ADR だけで、点の数の上限を超えたときは 0） |
-| `gcop_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八） | **基準 1 が ×**: G_CVCOLOR（色変換）が未対応。EG_LIMIT・EG_NOSPC が無い |
-| `gsav_bmp` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり | **基準 1 が ×**: G_CVCOLOR を使わない |
+| `gcop_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八）・G_CVCOLOR（描試六十四） | 原文 2.4 gcop_bmp と 2.2 の G_CVCOLOR。色変換は片方が装置で、その装置の色変換用カラー情報があるとき（解釈）。メモリを取らないので EG_LIMIT・EG_NOSPC は起きない |
+| `gsav_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり・G_CVCOLOR で装置の色を色変換用カラー情報の色へ（描試六十四） | 原文 2.4 gsav_bmp |
 | `grst_bmp` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
 | `grst_mbm` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八） | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
 | `grot_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d03962a（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID・同じビットマップで重なってもよい・mask（GRGN）・rp の番地不正は EG_ADR・形式違いは EG_FORM（描試六十二） | 原文 2.4 grot_bmp。0・90・180・270 度以外は原文がインプリメントに任せる（EG_NOSPT） |
@@ -256,5 +256,5 @@
 | `gpic_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 内・外・辺・番地不正は EG_ADR（描試五十三）・round の角は外（描試六十） | 原文 2.4 gpic_pol |
 | `gpic_gen` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | f1c0f5e（`make test` rc=0） | 描試: 内部・空・外・番地不正は EG_ADR（描試五十三） | 原文 2.4 gpic_gen |
 
-**適合確認済: 212 関数**（台帳にある 248 関数のうち）。
+**適合確認済: 216 関数**（台帳にある 248 関数のうち）。
 
