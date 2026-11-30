@@ -129,3 +129,14 @@
 - **`copn_par`**: データマネージャ（3.6、`data.mkn`）の `PARTS_DATA` の dnum 番から `ccre_par` と同じ手順で登録する（`pos` で左上を動かす。無ければ `EX_DNUM`、32 B 未満は `EX_DFMT`）。
 
 【未対応】`P_NUMBER`（SS の番号付け）、SB のキー操作・数値欄の直接入力、VL のドラッグ・縦横の向きの検証、ピクトグラムの絵、矢印キー・ドラッグ選択・カーソルの点滅、点滅、パネルの所属、行程終了での自動削除。
+
+## 原文との照合（2026-11-30、#42）
+
+原文（parts.html）を Python で復号して読み直し、次を原文に合わせた。
+
+- `cget_val`: スイッチ・セレクタは関数値も現在値（AS は 0／1、MS は 0）。`size ≦ 0` か `value = NULL` なら格納せずに関数値だけ（以前は語数を返し、NULL は `EX_ADR`）。
+- `cset_val`: 関数値は設定したワード数（AS は 1）。`size ≦ 0` なら何も設定せず 0（以前は 0 を返し、size 0 は `EX_PAR`）。
+- `cget_sts`: `wid` が NULL なら格納しない（以前は `EX_ADR`）。
+- `cact_par`（テキストのオルタネート・モーメンタリスイッチ）: リリースの関数値は原文の 010C 0000 0000 000S（`0x4000 | C << 12 | S`。AS の S は新しい現在値、MS は矩形内なら 1）。以前は `P_BUT` を足していた。不能状態のパーツはプレスで可能状態にする（以前は無視）。モーメンタリスイッチは EV_NULL を矩形内のプレスとみなす。
+
+台帳で確認済みは `cdel_par`・`cget_sts`・`cget_pos`。他は次の差が残るので未確認: 各 `ccre_*`（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、PARTDISP）、`copn_par`（成功の試験が無い）、`cdel_pwd`・`cchg_pwd`・`cdsp_pwd`・`cfnd_par`（`P_SBAR`）、`cdsp_par`（`P_RDISP` が隠れたパーツを出さない、`P_BLINK`）、`cchk_par`・`cfnd_par`（PNT を番地で受け `EX_ADR` を足している）、`cact_par`（`EV_SWITCH`、ボックス以外の型、`P_MENU`）、`cget_val`・`cset_val`（スイッチ以外の型の NULL・size の扱いは試験していない）、`cget_dat`・`cset_dat`（名前をポインタでなく写す）、`ccut_txt`（バッファ不足で切り詰めない、数値ボックス）、`cins_txt`（位置が座標でない、選択の置き換え）、`cset_pos`（元の領域を消す）、`cidl_par`（点滅・ポインタの形が無い）、`cexe_par`（他のイベントで `P_EVENT` を返さない）、`cchg_par`（cmd = 0 を `EX_PAR` にする）。登録したプロセスの終了での削除も無い。
