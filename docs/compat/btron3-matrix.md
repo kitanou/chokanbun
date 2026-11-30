@@ -425,18 +425,18 @@
 |---|---|---|---|---|---|---|---|
 | `mcre_men` | `MNID mcre_men(W nitem, MENUITEM *item, MENUDISP *attr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` |  |  |
 | `mopn_men` | `MNID mopn_men(W dnum)` | `menu.mkn` | ○ | あり | `EX_DNUM` `EX_NOSPC` `EX_PAR` | `EX_NOSPC` |  |
-| `mdel_men` | `ERR mdel_men(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |
+| `mdel_men` | `ERR mdel_men(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `msel_men` | `W msel_men(W mid, PNT pos)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |
-| `mfnd_key` | `W mfnd_key(W mid, TC ch)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |
-| `mget_itm` | `W mget_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` |  |  |
-| `mset_itm` | `ERR mset_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` `EX_DNUM` |  |  |
+| `mfnd_key` | `W mfnd_key(W mid, TC ch)` | `menu.mkn` | ○ | あり | `EX_MID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `mget_itm` | `W mget_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `mset_itm` | `ERR mset_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` `EX_DNUM` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `mchg_atr` | `W mchg_atr(W mid, W selnum, UW mode)` | `menu.mkn` | ○ | あり | `EX_MID` `EX_PAR` |  |  |
 | `mchg_dsp` | `W mchg_dsp(MENUDISP *attr, W posattr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` | `EX_DNUM` |  |
 | `mcre_gmn` | `MNID mcre_gmn(GMENU *gm)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` |  |  |
 | `mopn_gmn` | `MNID mopn_gmn(W dnum)` | `menu.mkn` | ○ | あり | `EX_DNUM` `EX_NOSPC` `EX_PAR` | `EX_DNUM` `EX_NOSPC` `EX_PAR` |  |
-| `mdel_gmn` | `ERR mdel_gmn(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |
+| `mdel_gmn` | `ERR mdel_gmn(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `msel_gmn` | `W msel_gmn(W mid, PNT pos)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |
-| `mchg_gat` | `W mchg_gat(W mid, W num, UW mode)` | `menu.mkn` | ○ | あり | `EX_MID` `EX_PAR` |  |  |
+| `mchg_gat` | `W mchg_gat(W mid, W num, UW mode)` | `menu.mkn` | ○ | あり | `EX_MID` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `mchg_dtm` | `W mchg_dtm(W time)` | `menu.mkn` | ○ | あり | — |  |  |
 
 ## 3.3 パーツマネージャ（33 関数）
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
