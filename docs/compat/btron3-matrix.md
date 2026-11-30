@@ -603,20 +603,20 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `fdef_fnt` | `WERR fdef_fnt(FLOC loc, W spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FONT` `EX_FTFMT` `EX_FTID` `EX_LIMIT` `EX_NOSPC` `EX_PAR` | `EX_FTID` `EX_NOSPC` |  |
-| `fdel_fnt` | `ERR fdel_fnt(FID fid)` | `font.mkn` | ○ | あり | `EX_FTID` |  |  |
-| `fdel_loc` | `WERR fdel_loc(FLOC loc, W spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
-| `fget_def` | `WERR fget_def(FID fid, FDEF *def)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` |  |  |
-| `fget_not` | `WERR fget_not(FID fid, B *buff, UW len)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_PAR` |  |  |
-| `flst_fon` | `WERR flst_fon(FID fid, W mode, FLIST *buff, UW len)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_PAR` |  |  |
-| `fopn_fon` | `WERR fopn_fon()` | `font.mkn` | ○ | あり | `EX_NOMEM` |  |  |
-| `fcls_fon` | `ERR fcls_fon(W fdesc)` | `font.mkn` | ○ | あり | `EX_FTD` |  |  |
-| `fset_fon` | `ERR fset_fon(W fdesc, FSSPEC *spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` `EX_PAR` |  |  |
-| `fget_fon` | `ERR fget_fon(W fdesc, FSSPEC *spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` |  |  |
-| `fset_ang` | `ERR fset_ang(W fdesc, W ang);` | `font.mkn` | ○ | あり | `EX_FTD` `EX_PAR` |  |  |
-| `fget_ang` | `WERR fget_ang(W fdesc);` | `font.mkn` | ○ | あり | `EX_FTD` |  |  |
-| `fget_fam` | `WERR fget_fam(W fdesc, W script, FNTINFO *inf);` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_FTD` |  |  |
-| `fget_img` | `WERR fget_img(W fdesc, FDATA *cimg, W size, W script, TC ch, UW mode)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` `EX_PAR` `EX_NOSPC` |  |  |
+| `fdef_fnt` | `WERR fdef_fnt(FLOC loc, W spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FONT` `EX_FTFMT` `EX_FTID` `EX_LIMIT` `EX_NOSPC` `EX_PAR` | `EX_FTID` `EX_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fdel_fnt` | `ERR fdel_fnt(FID fid)` | `font.mkn` | ○ | あり | `EX_FTID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fdel_loc` | `WERR fdel_loc(FLOC loc, W spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_def` | `WERR fget_def(FID fid, FDEF *def)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_not` | `WERR fget_not(FID fid, B *buff, UW len)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `flst_fon` | `WERR flst_fon(FID fid, W mode, FLIST *buff, UW len)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fopn_fon` | `WERR fopn_fon()` | `font.mkn` | ○ | あり | `EX_NOMEM` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fcls_fon` | `ERR fcls_fon(W fdesc)` | `font.mkn` | ○ | あり | `EX_FTD` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fset_fon` | `ERR fset_fon(W fdesc, FSSPEC *spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_fon` | `ERR fget_fon(W fdesc, FSSPEC *spec)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fset_ang` | `ERR fset_ang(W fdesc, W ang);` | `font.mkn` | ○ | あり | `EX_FTD` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_ang` | `WERR fget_ang(W fdesc);` | `font.mkn` | ○ | あり | `EX_FTD` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_fam` | `WERR fget_fam(W fdesc, W script, FNTINFO *inf);` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTID` `EX_FTD` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `fget_img` | `WERR fget_img(W fdesc, FDATA *cimg, W size, W script, TC ch, UW mode)` | `font.mkn` | ○ | あり | `EX_ADR` `EX_FTD` `EX_PAR` `EX_NOSPC` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.10 TCP/IP マネージャ（28 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 

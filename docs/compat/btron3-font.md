@@ -1,39 +1,44 @@
 # BTRON3 OS 仕様編 3.9 フォントマネージャ
 
-> 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42) / 基準: os_spec/shell/font_mgr.html
-> 実装: `user/btron/font.mkn`。試験: `描試` の `描試二十五`（10 項目）。
+> 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42) / 基準: os_spec/shell/font_mgr.html（本文は Python で復号して読んだ。図 125〜141 は GIF の図版で、クラス・属性のビット、FDEF の大きさ、標準フォントデータ形式は図から読んだ）
+> 実装: `user/btron/font.mkn`。試験: `描試` の `描試二十五`（16 項目。子 `F` を含む）と `実試` の `FNT録試`（2 項目。ファイルのフォント）。
 
 ## 1. 概要
 
-メモリ上のフォントデータ（FDEF）を登録し、アプリが開く「フォントセット」（書体名・クラス・属性・大きさ・角度）に合うフォントから文字情報と字像を引く。原文の取得結果は ISO-2022-JP のため説明文を読み切れず、関数の原型・定数・構造体の欄名から実装した。
+フォントデータ（フォント定義データ FDEF と文字イメージ・文字幅・注釈のデータ）を登録し、アプリが開く「フォントセット」（ファミリー名・クラス・属性・大きさ・角度）から、文字セットと文字コードを指定して文字イメージを引く。登録はメモリ上（FT_MEM）とファイル（FT_FILE）。
 
 ## 2. 関数（14/14）
 
 | 関数 | 実装 | 誤り |
 |---|---|---|
-| `fdef_fnt(loc, spec)` | メモリ上の FDEF を登録して ID（0 始まり）を返す。同じ番地・同じ書体は同じ ID。最大 16 個 | `EX_PAR` `EX_FONT`（`FT_FILE`）`EX_ADR` `EX_FTFMT` `EX_LIMIT` |
-| `fdel_fnt(fid)` | 削除。`fid` < 0 でシステムフォント以外を全部削除。システムフォントは消えない | `EX_FTID` |
-| `fdel_loc(loc, spec)` | 番地で登録したものを削除し、削除件数を返す | `EX_PAR` `EX_ADR` |
-| `fget_def(fid, def)` | FDEF を写す（`offimage`・`offwidth`・`offnote` は 0） | `EX_FTID` `EX_ADR` |
-| `fget_not(fid, buff, len)` | 注を TC で写し、注の長さを返す（`buff` = NULL か `len` = 0 は長さだけ） | `EX_FTID` `EX_PAR` `EX_ADR` |
-| `flst_fon(fid, mode, buff, len)` | `FT_FONT` `FT_SCALL` `FT_SCFAMILY` `FT_LOC` `FT_ALL` `FT_FAMILY` の件数を返し、`len` 件まで FLIST を書く | `EX_FTID` `EX_PAR` `EX_ADR` |
-| `fopn_fon()` / `fcls_fon(fdesc)` | フォントセットを 8 個まで開く／閉じる。既定は書体名なし・`FTC_DEFAULT`・16×16・角度 0 | `EX_NOMEM` / `EX_FTD` |
-| `fset_fon` / `fget_fon` | FSSPEC を設定／取得。大きさが 0 以下は `EX_PAR` | `EX_FTD` `EX_ADR` `EX_PAR` |
-| `fset_ang` / `fget_ang` | 角度 0〜359 | `EX_FTD` `EX_PAR` |
-| `fget_fam(fdesc, script, inf)` | 文字セットに合うフォントの情報を、フォントセットの大きさに拡縮して返す（関数値はフォント ID）。無ければ `EX_FTID` だが `inf` は有効な値で埋める | `EX_FTD` `EX_ADR` `EX_FTID` |
-| `fget_img(fdesc, cimg, size, script, ch, mode)` | 字の幅・高さと、`FT_IMAGE` なら字像。常に 1 を返す。定義外の字・文字セットなしはエラーにせず未定義字像（family = 0xFFFF） | `EX_FTD` `EX_PAR` `EX_ADR` `EX_NOSPC` |
+| `fdef_fnt(loc, spec)` | FT_MEM は FDEF とデータ（`datasize`）を置き場へ写して登録。FT_FILE はファイルのレコード型 11 を全て登録し、最後の ID を返す。同じ所在は既存の ID | `EX_PAR` `EX_ADR` `EX_FONT`（型 11 が無い）`EX_FTFMT` `EX_LIMIT`（16 個）`EX_NOSPC`（置き場）、ファイル管理の `ER_*` |
+| `fdel_fnt(fid)` | 登録を消す。`fid` < 0 はシステムフォント以外を全て | `EX_FTID`（システムフォントも） |
+| `fdel_loc(loc, spec)` | 同じ所在（番地・ファイル）のフォントを消して数を返す。システムフォントは消さない | `EX_PAR` `EX_ADR` |
+| `fget_def(fid, def)` | FDEF（128 B）を写し、offimage・offwidth・offnote は 0。関数値は FT_MEM か FT_FILE | `EX_ADR` `EX_FTID` |
+| `fget_not(fid, buff, len)` | 注釈の文字数を返し、len 文字まで写す（足りなければ TNULL を書かない） | `EX_PAR`（len < 0）`EX_ADR` `EX_FTID` |
+| `flst_fon(fid, mode, buff, len)` | FT_ALL・FT_FAMILY・FT_FONT・FT_SCALL・FT_SCFAMILY・FT_LOC の一覧（FLIST 44 B） | `EX_PAR` `EX_ADR` `EX_FTID` |
+| `fopn_fon()` | フォントセットを作る（記述子は 1 から。既定: 空の名前・`FTC_DEFAULT`・16 × 16・角度 0） | `EX_NOMEM`（8 個） |
+| `fcls_fon(fdesc)` | フォントセットを消す（どのプロセスからでも） | `EX_FTD` |
+| `fset_fon`・`fget_fon` | FSSPEC（36 B）の設定・取り出し。大きさが 0 以下は `EX_PAR` | `EX_ADR` `EX_FTD` `EX_PAR` |
+| `fset_ang`・`fget_ang` | 回転角度。360 の剰余を持つ（0〜359）。負は `EX_PAR` | `EX_FTD` `EX_PAR` |
+| `fget_fam(fdesc, script, inf)` | 選んだファミリーのフォントの ID と、FSSPEC の大きさに拡縮した幅・高さ・ベース・レディング（FNTINFO）。文字セットに無ければ `EX_FTID` で inf は指定の大きさ | `EX_ADR` `EX_FTD` `EX_FTID` |
+| `fget_img(fdesc, cimg, size, script, ch, mode)` | FDATA（64 B）と FCDATA、FT_IMAGE で字像（cimg の後ろ、または FT_SYS でマネージャの領域）。関数値は 1 | `EX_PAR`（size が 64 未満・字像が入らない）`EX_ADR` `EX_FTD` |
 
-`er.mkn` に `EX_FONT`(0x1D)・`EX_FTFMT`(0x1E)・`EX_FTID`(0x1F)・`EX_FTD`(0x20)・`EX_NOMEM`(0x21) を足した。
+## 3. 選んだ設計（原文に無い所・原文から決めた所）
 
-## 3. 選んだ設計（原文に無い所）
-
-- `fdef_fnt` の spec は `(FT_MEM=0 ‖ FT_FILE=1) | FT_RES=0x100 | FT_SYSTEM=2` の組み合わせ（原文 font_mgr.html の値。以前は原文を読み切れず別の値を選んでいたのを 2026-11-05 に直した）。`fget_img` の mode は `FT_IMAGE`=1・`FT_SYS`=2。
-- FDEF は原文 3.9.1.3 の版で 136 B（欄の位置は `font.mkn` 冒頭）。字像は `imgform`=0（固定イメージサイズのドット）、幅は `widform`=0（H の表、`offwidth`=0 なら最大幅）だけ。他は `EX_FTFMT`。FLIST 48 B、FSSPEC 36 B、FDATA 40 B、FNTINFO 16 B と定めた。
-- 書体の選び方は、名称が同じなら 3 点・クラスが同じなら 2 点・文字セットだけ同じなら 1 点で、最高点（同点なら先に登録した方）。原文の 12 段階の探索は実装していない。
-- 字像は拡縮しない（`fget_fam` の寸法だけ `sheight`・`swidth` を基準に拡縮する）。`FT_SYS` なしでは字像を `cimg` の直後（`cimg` + 40）に写す（窓内に収まらなければ `EX_NOSPC`）。`FT_SYS` なら本体の字像を直接指す。
-- 表は共有画面の塊の後ろ 0x63FFD000（フォント 16 個、フォントセット 8 個）。フォント ID は全行程で共有、フォントセットはオープンした行程だけ有効。
+- **構造体の大きさ**: `SCRIPT`・`FCLASS`・`FATTR` の型は原文に無い。図 128・136 が FDEF を「128 バイト」とするので、これらを 2 B として FDEF を 128 B にした（16 ビットを超える `FTC_DEFAULT`・`FT_GRAYSCALE` は `UW` と明記された FSSPEC だけで使う。図 126・127 のクラス・属性も 16 ビット）。FDEF の 2 つの版（3.9.1.3 は `sheight`・`swidth`、3.9.2 は `rsv[3]`）は 3.9.1.3 に従う。FLIST は 44 B、FDATA は LP64 で 64 B（`image` が 8 B、`ch[1]` まで）、FNTINFO は原文に定義が無いので 16 B（fid・幅・高さ・ベース・レディング）。
+- **登録したデータ**: 原文は登録したフォントが全プロセスから使えるとし、固定フォントはシステム空間に置くとする。そこで FDEF とデータを共有画面の塊の 0x63E50000 からの 128 KiB の置き場へ写す（画面のビットマップ 320 × 240 × 4 B の後ろ）。フォント ID は登録の順に 0 から付け、削除しても使い回さない（原文: 登録した順に 0 からの連続番号）。同時に 16 個まで。
+- **ファイルのフォント**: レコード型 11 の先頭が FDEF。offimage が 0〜127 のときは文字イメージをレコード型 15〜31 のその副型（0 は最初）のレコードから読み、写しの FDEF の後ろに続ける。ファイルの同一性は LINK の先頭 42 B（FS 名とファイル ID）。
+- **形式**: 文字イメージは固定イメージサイズのドット形式（imgform 0。原文: 固定イメージサイズ形式のみが使用できる）だけで、他は `EX_FTFMT`。FIDATA（図 137）は 1 行に (rowbytes × 8 − margin) ÷ width 個の枠。文字幅等データは 3 形式（図 138〜140: 文字幅、文字幅／インデックス、イメージ幅付き）と間接インデックス（図 141。0xFFFF は未定義）。範囲外の文字は最大文字幅・オフセット 0・イメージ枠は文字幅（原文のとおり）。
+- **文字インデックス**: 定義域は topcode・lastcode の第 1・第 2 バイトで囲む矩形（原文）。矩形の中の順は原文に無いので、第 1 バイトの順、次に第 2 バイトの順とした（試験は第 1 バイトが同じ 1 行の定義域だけで確かめている）。
+- **フォントの選択**（原文 3.9.1.4 の 1〜7）: 指定の名前のファミリー（family 0）。無いか空なら、クラスに最も近いファミリー（1。`FTC_DEFAULT` ならデフォルトファミリー）。その中に文字が無ければベースファミリー（2。名前が無ければベースクラスの代替で 3）、次にデフォルトファミリー（4）。どれにも無ければ未定義文字（family −1、fid 0xFFFF、文字枠は指定の大きさ、空のイメージ）。クラスの近さは上位から続けて一致するビットの数（図 126 は MSB ほど類似度に効く）。ファミリーの中では、文字を定義していて、属性が一致するものを先に、次に基準文字高さが近いもの、同点なら後から登録したもの（原文: 後から登録したフォントの文字が優先）。デフォルトファミリーは、その文字セットで今登録されている最も小さい ID のフォントのファミリー（原文: 最初に登録したフォントデータのファミリー）。
+- **縦書き**（FDEF の属性の `FT_VDRAW`）: 文字幅は最大幅、文字高さが文字幅データの値、イメージオフセットは縦（図 130 の表のとおり）。
+- **変形係数**: 要求の属性と得たフォントの属性が違うとき、fkind（袋文字・影付きは正、他の違いは −1）・fslope（水平斜体は正、垂直斜体は負）・fweight（太くするなら正、細くするなら負）・fwidth（広げるなら正、狭めるなら負）を入れる。0 か否かと符号は原文のとおりで、大きさ（size ÷ 16・width ÷ 8 の倍数）は実装の選択（原文: フォントサイズに対応した適当な値）。
+- **asize**: 基準文字高さ・幅（どちらかが 0 なら size・width。原文のとおり）。ドット形式は拡縮しないので、描く側が size ÷ asize で拡縮する。aangle は 0。
+- **フォントセット**: どのプロセスにも属さない（原文: 生成したプロセスの終了でも残る）。8 個まで。記述子は 1 から（原文: 正の整数値）。
+- **共有画面の塊**: 表と置き場は共有画面の塊にあるので、各関数の初めにその行程に塊を張る（漢令 234）。
 
 ## 4. 未対応
 
-- ファイルのフォント（`FT_FILE`）、可変イメージサイズ・アウトライン・TrueType、グレースケール、ベクトル字像、`widform` 1・2、12 段階の書体探索、角度による字像の回転、登録フォントを使った文字描画（`gset_fon`/`gget_fon` は FSSPEC の保持と FNTINFO の返却まで）。
-- `fget_not` / `fget_def` / `fget_fam` の戻り値は原文の該当行が読めなかった（コピー誤りらしい記述を含む）ので、上記は推定。
+- 可変イメージサイズ形式・ベクトル形式・TrueType（`EX_FTFMT`）、グレースケール、拡縮・回転の実行（ドット形式は後処理を呼び出し側に任せる。原文: ビットマップ形式ではイメージに対する処理を行わない）。
+- 共通フォントと個別フォントの区別（利用者は 1 人）。FT_RES は区別しない（全て写す）。
