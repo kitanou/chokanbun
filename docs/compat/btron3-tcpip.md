@@ -25,3 +25,14 @@
 ## 未対応
 
 実ネットワーク、`SOCK_RAW`・ICMP、MSG_OOB、複数行程の間の接続、`SO_LINGER` などの残りのソケットオプション、`so_select` の待ち時間（常に即時）。
+
+## 原文との照合（2026-11-30、#42）
+
+原文（tcpip.html）を読み直し、読んで見つかった次の不具合を直した。
+
+- `so_connect`: 待ち受け（listen 済み）のソケットだけを探す。以前は同じポートを持つ最初のストリームソケットを探したので、受け付けたソケットが待ち受けより若い番号の槽にあると `EX_CONNREFUSED` になった。
+- 受信（`so_recv`・`so_recvfrom`・`so_read`・`so_recvmsg`）の `MSG_OOB` と未定義の旗は `EX_OPNOTSUPP`（送信と同じ）。以前は黙って無視した。
+- `so_bind`: 結び付けたアドレスを記録し、`so_getsockname` で返す（以前は常に 127.0.0.1）。
+- `so_recvmsg`: ストリームの `MSG_PEEK` を複数の iovec に受けると、先頭から続いたデータを分けて入れる（以前は iovec ごとに先頭を覗いて同じデータを繰り返した）。
+
+**根本の差**: 原文の TCP/IP マネージャは LAN 通信のためのもので、このシステムには網の装置（virtio-net など）も TCP/IP の実装も無い。ソケットは同じプロセスの中のループバック（127.x）だけで、遠隔のアドレスは `EX_HOSTUNREACH`。そのため台帳で確認済みにしたのは、遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname` だけ。他は、LAN が無いこと、`so_finish` の `ER_BUSY`、`so_close` の範囲外の記述子（`EX_PAR` でなく `EX_BADF`）、`so_select`・`so_connect` が待たない・時間切れが無いこと、`O_NDELAY` が効かないこと、`SO_DEBUG`・`SO_BROADCAST` などのオプション、`SOCK_RAW`・ICMP、ホスト名がプロセスごとであることなどで未確認。
