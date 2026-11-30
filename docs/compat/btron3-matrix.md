@@ -498,16 +498,16 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `topn_tra` | `ERR topn_tra(void)` | `tray.mkn` | ○ | あり | `EX_NOSPC` | `EX_NOSPC` |  |
-| `tcls_tra` | `ERR tcls_tra(void)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  |  |
-| `tpsh_dat` | `W tpsh_dat(TRAYREC *data, W nrec, TC *name)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_TRAY` | `EX_NOSPC` |  |
-| `tpop_dat` | `W tpop_dat(TRAYREC *data, W size, W *a_size, W rec, TC *name)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_TRAY` |  |  |
-| `tdel_dat` | `W tdel_dat(void)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  |  |
-| `tsel_dat` | `W tsel_dat(W pos)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  |  |
-| `tmov_dat` | `W tmov_dat(W pos)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  |  |
-| `tget_sts` | `W tget_sts(UW *size, UW *rsize)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_TRAY` |  |  |
-| `tset_dat` | `W tset_dat(TRAYREC *data, W nrec)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` | `EX_NOSPC` |  |
-| `tget_dat` | `W tget_dat(TRAYREC *data, W size, W *a_size, W rec)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
+| `topn_tra` | `ERR topn_tra(void)` | `tray.mkn` | ○ | あり | `EX_NOSPC` | `EX_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tcls_tra` | `ERR tcls_tra(void)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tpsh_dat` | `W tpsh_dat(TRAYREC *data, W nrec, TC *name)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_TRAY` | `EX_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tpop_dat` | `W tpop_dat(TRAYREC *data, W size, W *a_size, W rec, TC *name)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tdel_dat` | `W tdel_dat(void)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tsel_dat` | `W tsel_dat(W pos)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tmov_dat` | `W tmov_dat(W pos)` | `tray.mkn` | ○ | あり | `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tget_sts` | `W tget_sts(UW *size, UW *rsize)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_TRAY` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tset_dat` | `W tset_dat(TRAYREC *data, W nrec)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` | `EX_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `tget_dat` | `W tget_dat(TRAYREC *data, W size, W *a_size, W rec)` | `tray.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.6 データマネージャ（7 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  |  |
+
 
 
 
