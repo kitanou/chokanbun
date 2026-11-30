@@ -275,3 +275,17 @@ tmov_dat	3.5	○	○	○	○	○	○	○	○	358eae5（`make test` rc=0）	描�
 tget_sts	3.5	○	○	○	○	○	○	○	○	358eae5（`make test` rc=0）	描試: データ数・総バイト数・残り・NULL 可・窓外は EX_ADR・開く前は EX_TRAY（描試二十三）	原文 3.5.3 tget_sts。総バイト数に TRAYREC を含めるのは実装依存
 tset_dat	3.5	○	○	○	○	○	○	○	○	358eae5（`make test` rc=0）	描試: 一時トレーを置き換え（前の中身は捨てる）・nrec = 0 で空・nrec 負は EX_PAR・窓外は EX_ADR・槽に収まらないと EX_NOSPC で中身を変えない・トレーを閉じていても使える（描試二十三）	原文 3.5.1.2（一時トレー）・3.5.3 tset_dat
 tget_dat	3.5	○	○	○	○	○	○	○	○	358eae5（`make test` rc=0）	描試: 3 通りの取り出し・取り出しても残る・空は 0・無い rec と size = 0 は EX_PAR・窓外は EX_ADR（描試二十三）	原文 3.5.3 tget_dat
+fdef_fnt	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: 登録の順に ID・同じ所在は同じ ID・spec 不正は EX_PAR・番地は EX_ADR・imgform 不正は EX_FTFMT・17 個目は EX_LIMIT・置き場に入らないと EX_NOSPC・FT_RES・FT_SYSTEM（描試二十五）／実試: FT_FILE で型 11 を登録・同じファイルは同じ ID・文字イメージを型 15 の副型のレコードに置いたフォント・型 11 の無いファイルは EX_FONT（FNT録試）	原文 3.9.1.4（登録・所在・ID は 0 からの連続番号）・3.9.3 fdef_fnt・3.9.4（レコード型 11・15〜31 とサブタイプ）。EX_FTID は登録では起きない
+fdel_fnt	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: 消すと EX_FTID・システムフォントは EX_FTID で残る・-1 はシステムフォント以外を消す・ID は使い回さない（描試二十五）	原文 3.9.3 fdel_fnt（システムフォントは削除できない・fid < 0）
+fdel_loc	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: 同じ番地のフォントを消して数・二度目は 0・spec 不正は EX_PAR・番地は EX_ADR・システムフォントは消さない（描試二十五）／実試: 同じファイルのフォントを消す（FNT録試）	原文 3.9.3 fdel_loc
+fget_def	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: FDEF 128 B を写し offimage 等は 0・FT_MEM・無い ID は EX_FTID・番地は EX_ADR（描試二十五）／実試: ファイルのフォントは FT_FILE（FNT録試）	原文 3.9.3 fget_def（関数値は FT_FILE｜FT_MEM・オフセットは意味を持たない）・図 128（128 バイト）
+fget_not	3.9	○	○	○	○	—	○	○	○	VER（`make test` rc=0）	描試: 文字数・len 文字だけ写して TNULL を書かない・注釈の無いフォントは 0・無い ID は EX_FTID・負は EX_PAR・番地は EX_ADR（描試二十五）	原文 3.9.3 fget_not
+flst_fon	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: FT_ALL・FT_FONT・FT_SCALL・FT_SCFAMILY・FT_FAMILY・FT_LOC の数・FLIST の ID・名前・基準の高さ・len より多いときは数・無い ID は EX_FTID・mode 不正は EX_PAR・番地は EX_ADR（描試二十五）／実試: ファイルの FT_LOC（FNT録試）	原文 3.9.3 flst_fon。FLIST の大きさは型の解釈（btron3-font.md §3）
+fopn_fon	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: 正の記述子・既定値・9 個目は EX_NOMEM・子プロセスが開いて終わったセットが残る（描試二十五、子 F）	原文 3.9.1.4（フォントセットはプロセスに属さない・既定値）・3.9.3 fopn_fon
+fcls_fon	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: 閉じると EX_FTD・0 は EX_FTD・他のプロセスが開いたセットを閉じられる（描試二十五、子 F）	原文 3.9.3 fcls_fon・3.9.1.4
+fset_fon	3.9	○	○	○	○	—	○	○	○	VER（`make test` rc=0）	描試: 設定した FSSPEC が返る・大きさ 0 は EX_PAR・番地は EX_ADR（描試二十五）	原文 3.9.3 fset_fon
+fget_fon	3.9	○	○	○	○	—	○	○	○	VER（`make test` rc=0）	描試: 既定値と設定を返す・番地は EX_ADR（描試二十五）	原文 3.9.3 fget_fon
+fset_ang	3.9	○	○	○	○	—	○	○	○	VER（`make test` rc=0）	描試: 370 は 10・負は EX_PAR（描試二十五）	原文 3.9.1.4（360 の剰余）・3.9.3 fset_ang
+fget_ang	3.9	○	○	○	○	—	○	○	○	VER（`make test` rc=0）	描試: 既定 0・剰余の値・無い記述子は EX_FTD（描試二十五）	原文 3.9.3 fget_ang（0〜359）
+fget_fam	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: ファミリーのフォントの ID と、基準の大きさを FSSPEC の大きさに拡縮した値・無い文字セットは EX_FTID でも大きさを入れる・番地は EX_ADR（描試二十五）／子 F から使える	原文 3.9.3 fget_fam（スケーリング・EX_FTID でも inf は有効）・3.9.1.3（sheight・swidth が 0 なら size・width）
+fget_img	3.9	○	○	○	○	○	○	○	○	VER（`make test` rc=0）	描試: FDATA・FCDATA の各欄・margin 付きの 2 行目の枠から字像を写す・FT_SYS はマネージャの領域を指す・文字オフセットの符号・範囲外は最大幅・size 不足は EX_PAR・番地は EX_ADR・無い記述子は EX_FTD・後から登録したフォント・代替(1)・ベース(2)・デフォルト(4)・未定義(-1)・縦書き・間接インデックス・変形係数の符号（描試二十五）／実試: ファイルのフォント（FNT録試）	原文 3.9.1.4（選択の 1〜7・文字イメージ形式）・3.9.3 fget_img・3.9.4 と図 137〜141（FIDATA・文字幅データ・インデックス）。選択の細部（クラスの近さ・同点）は実装依存（btron3-font.md §3）。EX_NOSPC は起きない
