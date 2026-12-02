@@ -402,8 +402,8 @@
 | `wera_wnd` | `ERR wera_wnd(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wchg_dsp` | `ERR wchg_dsp(WDDISP *atr, PAT *bgpat)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
 | `wget_bar` | `ERR wget_bar(W wid, W *rbar, W *bbar, W *lbar)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
-| `wget_dat` | `ERR wget_dat(W wid, W *dat)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` | `EX_WID` |  |
-| `wset_dat` | `ERR wset_dat(W wid, W dat)` | `wnd.mkn` | ○ | あり | `EX_WID` | `EX_WID` |  |
+| `wget_dat` | `ERR wget_dat(W wid, W *dat)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wset_dat` | `ERR wset_dat(W wid, W dat)` | `wnd.mkn` | ○ | あり | `EX_WID` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wget_wrk` | `ERR wget_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
 | `wset_wrk` | `ERR wset_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
 | `wget_org` | `ERR wget_org(W wid, W *parent, RECT *org)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
@@ -413,7 +413,7 @@
 | `wexe_dmn` | `W wexe_dmn(W item)` | `wndx.mkn` | ○ | あり | `EX_PAR` `EX_WPRC` |  |  |
 | `wdef_fep` | `ERR wdef_fep(W onoff)` | `wnd.mkn` | ○ | あり | `EX_LIMIT` `EX_WPRC` |  |  |
 | `wchk_dck` | `W wchk_dck(UW first)` | `wnd.mkn` | ○ | あり | `EX_WPRC` |  |  |
-| `wchg_dck` | `W wchg_dck(W time)` | `wnd.mkn` | ○ | あり | — |  |  |
+| `wchg_dck` | `W wchg_dck(W time)` | `wnd.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wchg_ful` | `ERR wchg_ful(void)` | `wnd.mkn` | ○ | あり | `EX_LIMIT` | `EX_LIMIT` | 実装依存: 全面モードの見た目 (枠・タイトルバー・影を描かない) (A) |
 | `wcnv_rec` | `ERR wcnv_rec(UW attr, RECT *r, UW opt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
 | `wget_inf` | `ERR wget_inf(W item, VP buf, W size)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_NOSPT` `EX_NOSPC` | `EX_NOSPC` |  |
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
