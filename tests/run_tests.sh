@@ -1062,7 +1062,7 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- 3.8 実身／仮身マネージャ (docs/design-object-model.md) V1a: 登録簿 -----------------
         OM_N="$(grep -ac '^実試 ' "$KLOG" 2>/dev/null)"
         OM_BAD="$(grep -a '^実試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${OM_N:-0}" -eq 112 ] && [ "${OM_BAD:-1}" -eq 0 ]; then
+        if [ "${OM_N:-0}" -eq 115 ] && [ "${OM_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 実身／仮身マネージャの登録簿・実身の操作・続柄・起動 (oreg_vob ほか V1a・V1b・V2・V3・V4a・V4b-1・V4b-2 の ${OM_N} 項目)"
         else
             fail "kernel qemu: BTRON3 互換層 実身／仮身マネージャの登録簿と実身の操作 (項目=${OM_N:-0}/104、失敗=${OM_BAD:-?})"
@@ -1086,10 +1086,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         fi
         DP_N="$(grep -ac '^描試 ' "$KLOG" 2>/dev/null)"
         DP_BAD="$(grep -a '^描試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${DP_N:-0}" -eq 290 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
+        if [ "${DP_N:-0}" -eq 295 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (汎用メモリ描画環境・描画環境のデータ・座標変換・点と長方形の描画・描画モードの ${DP_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/290、失敗=${DP_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/295、失敗=${DP_BAD:-?})"
             grep -a '^描試 ' "$KLOG" 2>/dev/null | sed 's/^/      /' | head -60
         fi
         MH_N="$(grep -ac '^信手試 ' "$KLOG" 2>/dev/null)"
