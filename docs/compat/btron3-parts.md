@@ -140,3 +140,10 @@
 - `cact_par`（テキストのオルタネート・モーメンタリスイッチ）: リリースの関数値は原文の 010C 0000 0000 000S（`0x4000 | C << 12 | S`。AS の S は新しい現在値、MS は矩形内なら 1）。以前は `P_BUT` を足していた。不能状態のパーツはプレスで可能状態にする（以前は無視）。モーメンタリスイッチは EV_NULL を矩形内のプレスとみなす。
 
 台帳で確認済みは `cdel_par`・`cget_sts`・`cget_pos`。他は次の差が残るので未確認: 各 `ccre_*`（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、PARTDISP）、`copn_par`（成功の試験が無い）、`cdel_pwd`・`cchg_pwd`・`cdsp_pwd`・`cfnd_par`（`P_SBAR`）、`cdsp_par`（`P_RDISP` が隠れたパーツを出さない、`P_BLINK`）、`cchk_par`・`cfnd_par`（PNT を番地で受け `EX_ADR` を足している）、`cact_par`（`EV_SWITCH`、ボックス以外の型、`P_MENU`）、`cget_val`・`cset_val`（スイッチ以外の型の NULL・size の扱いは試験していない）、`cget_dat`・`cset_dat`（名前をポインタでなく写す）、`ccut_txt`（バッファ不足で切り詰めない、数値ボックス）、`cins_txt`（位置が座標でない、選択の置き換え）、`cset_pos`（元の領域を消す）、`cidl_par`（点滅・ポインタの形が無い）、`cexe_par`（他のイベントで `P_EVENT` を返さない）、`cchg_par`（cmd = 0 を `EX_PAR` にする）。登録したプロセスの終了での削除も無い。
+
+## 照合の続き（2026-12-03、#42）
+
+- `cchg_par`・`cchg_pwd`: 原文のエラーは矛盾する組み合わせ（`P_EMPHAS` と `P_NORMAL` など）だけなので、`cmd` = 0 は何も変えずに 0 を返す（以前は `EX_PAR`）。
+- `cchk_par`・`cfnd_par`: `pos` を原文のとおり PNT の値（下位 16 ビットが x、上位 16 ビットが y）で受ける（以前は番地で受け、読めなければ `EX_ADR`）。
+- `cset_pos`: 表示中なら新しい領域に描き、元の領域の表示には何もしない（原文。以前は元の領域を消した）。
+- `cchg_par`・`cchk_par`・`cset_pos` を確認済みにした（3.3 は 6 関数）。`cfnd_par`・`cchg_pwd` は `P_SBAR` のボリュームが無いので未確認のまま。
