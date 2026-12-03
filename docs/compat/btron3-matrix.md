@@ -659,11 +659,12 @@
 | `rprn_fil` | `WERR rprn_fil(TC *prname, LINK *lnk, PR_PAR *prpar, UW mode)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  |  |
 | `rout_fil` | `ERR rout_fil(TC *prname, LINK *lnk, PR_PAR *prpar, LINK *fout)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` | `EX_NOEXS` |  |
 | `rpvw_fil` | `ERR rpvw_fil(TC *prname, LINK *lnk, PR_PAR *prpar)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` | `EX_ADR` `EX_NOEXS` |  |
-| `rcan_ent` | `WERR rcan_ent(TC *prname, W prid)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` `EX_PAR` |  |  |
+| `rcan_ent` | `WERR rcan_ent(TC *prname, W prid)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_ent` | `WERR rget_ent(TC *prname, W prid, PR_STAT *stat, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 

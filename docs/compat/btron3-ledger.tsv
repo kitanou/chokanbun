@@ -293,7 +293,7 @@ rset_cnf	3.11	○	○	○	○	○	○	○	○	99df379（`make test` rc=0）	描�
 rget_cnf	3.11	○	○	○	○	—	○	○	○	99df379（`make test` rc=0）	描試: 構成 384 B を写して最大登録数 8・無いプリンタは EX_NOEXS・NULL は数だけで cnf に書かない（描試二十七）	原文 3.11.6 rget_cnf・3.11.5 PR_CONF（L_DEVNM = 8 は原文 1.6）
 rlst_prn	3.11	○	○	○	○	—	○	○	○	99df379（`make test` rc=0）	描試: 登録数・cnt 件まで PR_INFO 96 B・NULL は数だけ（描試二十七）	原文 3.11.6 rlst_prn・PR_INFO
 rget_ent	3.11	○	○	○	○	○	○	○	○	99df379（`make test` rc=0）	描試: 全プリンタの総数・プリンタの件数と PR_STAT・prid 指定は 1・無い prid は EX_PAR・登録プロセス ID（描試二十七）	原文 3.11.6 rget_ent・PR_STAT
-rcan_ent	3.11	○	○	○	○	×	○	○	○	99df379（`make test` rc=0）	描試: 1 件・全件の取り消し・無い prid は EX_PAR・PR_MSG の取り消しで PR_MESG（code = PR_CANCEL）が届く（描試二十七）。PR_DEL のファイル削除は未試験	原文 3.11.6 rcan_ent・3.11.5 PR_MESG
+rcan_ent	3.11	○	○	○	○	—	○	○	○	027c927（`make test` rc=0）	描試: 1 件・全件の取り消し・無い prid は EX_PAR・PR_MSG の取り消しで PR_MESG（code = PR_CANCEL）が届く（描試二十七）。PR_DEL の取り消しで参照数 0 のファイルが消え、PR_DEL の無い登録では残る	原文 3.11.6 rcan_ent・3.11.5 PR_MESG
 rprn_fil	3.11	○	×	○	○	×	○	○	○	99df379（`make test` rc=0）	描試: 印刷登録 ID を返し PR_WAIT で積む・無いプリンタは EX_NOEXS（描試二十七）。印刷処理（レイアウタ・ドライバ）が無く、印刷も終了通知も起きない	原文 3.11.3・3.11.6 rprn_fil
 rset_par	3.11	○	×	○	○	—	○	○	○	99df379（`make test` rc=0）	描試: PR_SET・先頭のプリンタ名・番地は EX_ADR（描試二十七）。利用者との対話・他の戻り値・出力ファイルの生成が無い	原文 3.11.6 rset_par
 rout_fil	3.11	○	×	○	○	—	○	○	○	99df379（`make test` rc=0）	描試: 番地は EX_ADR・無いプリンタは EX_NOEXS（描試二十七）。割付けと出力が無く EX_NOSPT	原文 3.11.6 rout_fil
