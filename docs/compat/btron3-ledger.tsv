@@ -439,7 +439,7 @@ wget_inf	3.1	○	×	○	○	—	○	○	○	f28553f（`make test` rc=0）	描試
 wset_inf	3.1	○	×	○	○	—	○	○	○	f28553f（`make test` rc=0）	描試: 既存の試験（描試五〜十ほか）。項目の一部が EX_NOSPTのため未確認	原文 3.1 wset_inf
 oreg_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ウィンドウへの表示が描画環境に依る・vid = 0x8000 の扱いのため未確認	原文 3.8 oreg_vob
 b_odup_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。複製した仮身の表示のため未確認	原文 3.8 b_odup_vob
-odel_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。clr の塗り潰しがウィンドウの背景色でなく常に白のため未確認	原文 3.8 odel_vob
+odel_vob	3.8	○	○	○	○	—	○	○	○	af74de7（`make test` rc=0）	実試: 既存の試験（vid < 0 の一括削除と数・EX_VID）。clr ≠ 0 はウィンドウの仮身をウィンドウの背景色で、wid < 0 の仮身を白で塗り潰す	原文 3.8 odel_vob
 ocls_wnd	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ウィンドウを閉じたときの仮身の扱いの細部のため未確認	原文 3.8 ocls_wnd
 odsp_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。表示の見た目が実装依存のため未確認	原文 3.8 odsp_vob
 odsp_vor	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。表示の見た目が実装依存のため未確認	原文 3.8 odsp_vor
@@ -496,4 +496,4 @@ aset_sel	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 adsp_sel	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。選択枠の見た目のため未確認	原文 3.8 adsp_sel
 adsp_slt	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。選択枠の見た目のため未確認	原文 3.8 adsp_slt
 apnl_men	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認	原文 3.8 apnl_men
-achg_bgc	3.8	○	×	○	○	—	○	○	○	2f3a7be（`make test` rc=0）	実試: 既存の試験（実試 108 項目）。「仮身背景色と同じ」(mask 0) の選択肢が無いのため未確認	原文 3.8 achg_bgc
+achg_bgc	3.8	○	○	○	○	—	○	○	○	af74de7（`make test` rc=0）	実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い	原文 3.8 achg_bgc
