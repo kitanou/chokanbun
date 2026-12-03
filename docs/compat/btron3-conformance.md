@@ -89,27 +89,27 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)（2.3: 37、2.4: 
 | 2.1 | 概要 | dp/intro.html | 調査済（[btron3-dp.md](btron3-dp.md)） |
 | 2.2 | 基本概念（座標、ビットマップ、ブラシ、描画環境） | dp/basic_concept.html | 調査済・部分実装（汎用メモリ描画環境のみ。[btron3-dp.md](btron3-dp.md)） |
 | 2.3 | 基本関数（描画環境、カラーマップ、座標変換） | dp/basic_func.html | 部分適合（37 関数中 35 が**適合確認済**。装置を指定したメモリ描画環境と CSPECが未対応。[台帳](btron3-ledger.md)） |
-| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（42 関数中 37 が**適合確認済**。ビットマップの拡大縮小とマスクと圧縮が未対応。[台帳](btron3-ledger.md)） |
+| 2.4 | 図形描画関数（線、矩形、多角形、円、弧、曲線、塗り、ビットマップ、クリップ） | dp/figure_func.html | 部分適合（42 関数中 39 が**適合確認済**。ビットマップの拡大縮小とマスクと圧縮が未対応。[台帳](btron3-ledger.md)） |
 | 2.5 | 文字（列）描画関数 | dp/character_func.html | 一部（20 関数中 5 が**適合確認済**。残りは文字間隔（CGAP）・縦書き・設定したフォントの大きさ・全角の字形・言語指定コードの切り替え・ベースラインが未対応。[台帳](btron3-ledger.md)、[btron3-dp.md](btron3-dp.md)） |
 | 2.6 | ポインタ制御関数、標準ポインタ形状 | dp/pointer_func.html | **適合確認済**（6 関数すべて。`ptr.mkn` と `dp.mkn` の `gfls_dev` での重ね描き。試験 `描試二十六` と screendump。[台帳](btron3-ledger.md)、[詳細](btron3-ptr.md)） |
 
 ### 第3章 外殻（シェル。HMI・統合情報環境）
 
-API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)。関数別の実装・試験の対応は [btron3-matrix.md](btron3-matrix.md)（第3章は 11 節・約 300 関数）。
+API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)。関数別の実装・試験の対応は [btron3-matrix.md](btron3-matrix.md)（第3章は 11 節・約 307 関数）。
 
 | § | 項目 | 参照 | 状態 |
 |---|---|---|---|
-| 3.1 | ウィンドウマネージャ | shell/window.html | 3 関数が**適合確認済**（`wget_dat`・`wset_dat`・`wchg_dck`。[台帳](btron3-ledger.md)。残り 48 関数は [btron3-window.md](btron3-window.md) 末尾の理由で未確認）。一部（49/51 関数。内部ウィンドウ `wopn_iwd`・パネルウィンドウ `wopn_pwd` は ID 17〜32 の別表（存在の記録だけ）。表示管理メニュー `wget_dmn`・`wexe_dmn` は `wndx.mkn`（項目名は独自設計）。枠の描画・前後・入力受付・移動・位置検索・属性・再表示・イベント・変形とドラッグ・ハンドル・描画の切り抜き。`描試` 87 項目。再表示要求イベント（`EV_REQUEST`）を含む。パネル・内部ウィンドウ・スクロールバー・全面モードは未対応。[btron3-window.md](btron3-window.md)） |
-| 3.2 | メニューマネージャ（標準／汎用メニュー） | shell/menu.html | 6 関数が**適合確認済**（`mdel_men`・`mget_itm`・`mset_itm`・`mfnd_key`・`mdel_gmn`・`mchg_gat`。[台帳](btron3-ledger.md)。残り 9 関数は [btron3-menu.md](btron3-menu.md) 末尾の理由で未確認）。15/15 関数（標準メニュー 10・汎用メニュー 5。`mopn_men`・`mopn_gmn` はデータマネージャが無く常に `EX_DNUM`。`描試` 16 項目。[btron3-menu.md](btron3-menu.md)） |
-| 3.3 | パーツマネージャ（11 種のパーツ） | shell/parts.html | 3 関数が**適合確認済**（`cdel_par`・`cget_sts`・`cget_pos`。[台帳](btron3-ledger.md)。残り 30 関数は [btron3-parts.md](btron3-parts.md) 末尾の理由で未確認）。33/33 関数（11 種すべて。`copn_par` はデータマネージャが無いので常に `EX_DNUM`、ピクトグラムの絵は未描画。`user/btron/parts.mkn`、`描試` 31 項目。[btron3-parts.md](btron3-parts.md)） |
-| 3.4 | パネルマネージャ | shell/panel.html | 4 関数が**適合確認済**（`pget_itm`・`psel_box`・`pget_gid`・`pact_msg`。[台帳](btron3-ledger.md)）: 12/12 関数。入力受付の横取り・枠の属性・`PANEL_DATA`・プロセス終了での削除の試験などが残り、8 関数は未確認（[btron3-panel.md](btron3-panel.md) §8） |
+| 3.1 | ウィンドウマネージャ | shell/window.html | 12 関数が**適合確認済**（`wget_dat`・`wset_dat`・`wchg_dck`・`wget_org`・`wset_org`・`wget_wrk`・`wset_wrk`・`wchk_dsp`・`wget_drg`・`wend_drg`・`wget_act`・`wrsp_evt`。[台帳](btron3-ledger.md)。残り 39 関数は [btron3-window.md](btron3-window.md) 末尾の理由で未確認）。一部（49/51 関数。内部ウィンドウ `wopn_iwd`・パネルウィンドウ `wopn_pwd` は ID 17〜32 の別表（存在の記録だけ）。表示管理メニュー `wget_dmn`・`wexe_dmn` は `wndx.mkn`（項目名は独自設計）。枠の描画・前後・入力受付・移動・位置検索・属性・再表示・イベント・変形とドラッグ・ハンドル・描画の切り抜き。`描試` 87 項目。再表示要求イベント（`EV_REQUEST`）を含む。パネル・内部ウィンドウ・スクロールバー・全面モードは未対応。[btron3-window.md](btron3-window.md)） |
+| 3.2 | メニューマネージャ（標準／汎用メニュー） | shell/menu.html | 7 関数が**適合確認済**（`mdel_men`・`mget_itm`・`mset_itm`・`mfnd_key`・`mdel_gmn`・`mchg_gat`・`msel_gmn`。[台帳](btron3-ledger.md)。残り 8 関数は [btron3-menu.md](btron3-menu.md) 末尾の理由で未確認）。15/15 関数（標準メニュー 10・汎用メニュー 5。`mopn_men`・`mopn_gmn` はデータマネージャが無く常に `EX_DNUM`。`描試` 16 項目。[btron3-menu.md](btron3-menu.md)） |
+| 3.3 | パーツマネージャ（11 種のパーツ） | shell/parts.html | 6 関数が**適合確認済**（`cdel_par`・`cget_sts`・`cget_pos`・`cchg_par`・`cchk_par`・`cset_pos`。[台帳](btron3-ledger.md)。残り 27 関数は [btron3-parts.md](btron3-parts.md) 末尾の理由で未確認）。33/33 関数（11 種すべて。`copn_par` はデータマネージャが無いので常に `EX_DNUM`、ピクトグラムの絵は未描画。`user/btron/parts.mkn`、`描試` 31 項目。[btron3-parts.md](btron3-parts.md)） |
+| 3.4 | パネルマネージャ | shell/panel.html | 6 関数が**適合確認済**（`pget_itm`・`psel_box`・`pget_gid`・`pact_msg`・`pdel_pnl`・`pdsp_msg`。[台帳](btron3-ledger.md)）: 12/12 関数。入力受付の横取り・枠の属性・`PANEL_DATA` などが残り、6 関数は未確認（[btron3-panel.md](btron3-panel.md) §8） |
 | 3.5 | トレーマネージャ | shell/tray.html | 10 関数が**適合確認済**（[台帳](btron3-ledger.md)）: `tray.mkn` で 10/10 関数。トレーは全行程で 1 つ（利用者が 1 人）、TAD の中身は検査しない（原文: マネージャは中身を関知しない）。試験 `描試二十三`。[詳細](btron3-tray.md) |
 | 3.6 | データマネージャ（データボックス、標準データ形式） | shell/data.html | 7 関数が**適合確認済**（[台帳](btron3-ledger.md)）: `data.mkn` で 7/7 関数。ファイルのデータボックス・探す順・行程ごとのローカル項目・終了時のクローズ・PAT_DATA と BMAP_DATA の変換。システムデータボックスは組込みの `PTR_DATA` 0〜15。試験 `描試二十二`・`実試` の `DT箱試`。[詳細](btron3-data.md) |
 | 3.7 | テキスト入力プリミティブ | shell/tip.html | 7 関数が**適合確認済**（[台帳](btron3-ledger.md)。`iput_str` は変換モードが無く正常系が未確認）: `tip.mkn` で 8/8 関数。直接モードだけで、かな漢字変換・ローマ字かな変換は無く、変換モードは原文が認める `EX_NOSPT`。ポートはプロセス単位で終了時に削除、カレットは山形。試験 `描試二十四`。[詳細](btron3-tip.md) |
-| 3.8 | 実身／仮身マネージャ（実身／仮身の移動・複写、起動、メニュー管理） | shell/omgr.html | 5 関数が**適合確認済**（`oget_vob`・`ochg_env`・`oget_env`・`oset_sea`・`oget_sea`。[台帳](btron3-ledger.md)。残り 55 関数は [btron3-omgr.md](btron3-omgr.md) の理由で未確認）。部分適合（登録簿 V1a・実身の操作 V1b・続柄 V2・接続と虚身 V3・アプリ管理 V4a・起動と実行プロトコル V4b-1・実行機能付箋 V4b-2・漢殻の命令 V5。表示・操作 UI は未実装） |
+| 3.8 | 実身／仮身マネージャ（実身／仮身の移動・複写、起動、メニュー管理） | shell/omgr.html | 10 関数が**適合確認済**（`oget_vob`・`ochg_env`・`oget_env`・`oset_sea`・`oget_sea`・`omov_vob`・`ochg_sts`・`ochg_chs`・`odel_vob`・`achg_bgc`。[台帳](btron3-ledger.md)。残り 50 関数は [btron3-omgr.md](btron3-omgr.md) の理由で未確認）。部分適合（登録簿 V1a・実身の操作 V1b・続柄 V2・接続と虚身 V3・アプリ管理 V4a・起動と実行プロトコル V4b-1・実行機能付箋 V4b-2・漢殻の命令 V5。表示・操作 UI は未実装） |
 | 3.9 | フォントマネージャ（標準フォントデータ形式） | shell/font_mgr.html | 14 関数が**適合確認済**（[台帳](btron3-ledger.md)）: `font.mkn` で 14/14 関数。メモリとファイルのフォント、固定イメージサイズのドット形式と 3 種の文字幅等データ、原文の順のフォント選択。アウトライン・可変イメージは `EX_FTFMT`。試験 `描試二十五`・`実試` の `FNT録試`。[詳細](btron3-font.md) |
-| 3.10 | TCP/IP マネージャ | shell/tcpip.html | 6 関数が**適合確認済**（遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname`。[台帳](btron3-ledger.md)）。網の装置が無くループバックだけなので、残り 22 関数は未確認（[btron3-tcpip.md](btron3-tcpip.md) 末尾）。部分適合: `tcpip.mkn` で 28/28 関数（行程内ループバックだけ。待たない。試験 `描試二十八`。[詳細](btron3-tcpip.md)） |
-| 3.11 | 印刷マネージャ（スプール、プリンタ管理） | shell/printmgr.html | 4 関数が**適合確認済**（`rset_cnf`・`rget_cnf`・`rlst_prn`・`rget_ent`。[台帳](btron3-ledger.md)）: `prn.mkn` で 9/9 関数。登録表とスプールの管理だけで、印刷・プレビュー・割付け・利用者との対話は無い（残り 5 関数は未確認）。試験 `描試二十七`。[詳細](btron3-prn.md) |
+| 3.10 | TCP/IP マネージャ | shell/tcpip.html | 7 関数が**適合確認済**（遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname`・`so_close`。[台帳](btron3-ledger.md)）。網の装置が無くループバックだけなので、残り 22 関数は未確認（[btron3-tcpip.md](btron3-tcpip.md) 末尾）。部分適合: `tcpip.mkn` で 28/28 関数（行程内ループバックだけ。待たない。試験 `描試二十八`。[詳細](btron3-tcpip.md)） |
+| 3.11 | 印刷マネージャ（スプール、プリンタ管理） | shell/printmgr.html | 5 関数が**適合確認済**（`rset_cnf`・`rget_cnf`・`rlst_prn`・`rget_ent`・`rcan_ent`。[台帳](btron3-ledger.md)）: `prn.mkn` で 9/9 関数。登録表とスプールの管理だけで、印刷・プレビュー・割付け・利用者との対話は無い（残り 4 関数は未確認）。試験 `描試二十七`。[詳細](btron3-prn.md) |
 
 **注**: 第3.8 節の「アプリケーション」は原文の日本語タイトルが取得時に判読できなかった。実身／仮身／虚身・付箋の規定位置は原文確認のうえ確定する（取得した英語訳は機械的な当て字である）。
 
@@ -130,7 +130,7 @@ API 一覧: [btron3-api-inventory.md](btron3-api-inventory.md)。関数別の実
 共有データ編は 68 節（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）: 実装済・未検証 4、部分適合 45、未実装 19（Phase 1 の記録は [btron3-phase1.md](btron3-phase1.md)）。**適合確認済みは第2編 第1章の 133 関数と第2章の 83 関数（2.3 の 35、2.4 の 37、2.5 の 5、2.6 の 6）だけ**（[台帳](btron3-ledger.md)。関数ごとの機械判定は「名前の有無」であり、仕様どおりかは台帳で確かめる）。
 
 - 節単位の状態は最も低い API に引きずられるため、実質の進捗は第1章の API 単位表（[btron3-os.md](btron3-os.md)）で見る。
-- **適合確認済は 285 関数**（3.8 の 5 関数、3.1 の 3 関数、3.10 の 6 関数、3.3 の 3 関数、3.2 の 6 関数、3.4 の 4 関数、3.11 の 4 関数、3.9 の 14 関数、3.5 の 10 関数、3.6 の 7 関数、3.7 の 7 関数、2.3 の 35 関数、2.4 の 37 関数、2.5 の 5 関数、2.6 の 6 関数、1.1 の 16 関数、1.6 の 33 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 20 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・849 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
+- **適合確認済は 309 関数**（3.8 の 10 関数、3.1 の 12 関数、3.10 の 7 関数、3.3 の 6 関数、3.2 の 7 関数、3.4 の 6 関数、3.11 の 5 関数、3.9 の 14 関数、3.5 の 10 関数、3.6 の 7 関数、3.7 の 7 関数、2.3 の 35 関数、2.4 の 39 関数、2.5 の 5 関数、2.6 の 6 関数、1.1 の 16 関数、1.6 の 33 関数、1.2 の 8 関数、1.3 の 19 関数、1.5 の 19 関数、1.7 の 20 関数、1.8 の 8 関数、1.4 の 3 関数、1.9 の 4 関数、1.10 の `ret_exc`・`get_ver`・`get_cnf`。[台帳](btron3-ledger.md)）。合否基準と既存試験の対応は [btron3-test-plan.md](btron3-test-plan.md)（互換層の QEMU 試験 17 種・849 項目（1.1 副タスクの `副試` 21 項目、1.5 メモリの `貯試` 57 項目、1.7 イベントの `件試` 82 項目、1.8 デバイスの `設試` 107 項目、1.10 システムの `系試` 39 項目と `例試` 18 項目、1.2 メッセージハンドラの `信手試` 28 項目、1.3 同期の `ER_MINTR` 回帰の `同試` 37 項目と `緩試` 48 項目を含む）を規範項目に紐付け済み）。
 - 1.6 は篇藏 F0〜F3 と録層 B5（作成・削除・開閉・状態・レコード操作・ロック・属性・アクセス制御・パスワード・SYS の像ファイルと `cre_prc` の LINK 版。`gen_fil`・`fnd_lnk` ほか M3 のリンク系、接続系の `syn_fls`/`chg_fls`/`chg_fsm` を含む）まで実装済み。B6（写像・永続化）が次。
 
 ## 次の作業（Phase 0 の残り）
