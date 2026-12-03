@@ -494,10 +494,16 @@
     設「移識」之無符六四 為 呼「omov_vob」以(9999, 0, 矩址, 「V_NODISP」)
     設「移窓」之無符六四 為 呼「omov_vob」以(識, 5, 矩址, 「V_NODISP」)
     設「移番地」之無符六四 為 呼「omov_vob」以(識, 0, 1, 「V_NODISP」)
-    若 (移動 等於 0) 且 (新右 等於 130) 且 (元枠 等於 0xFF) 且 (新枠 等於 0x33) 且 (暫定 等於 0) 且 (暫定表示 等於 「EX_VID」) 且 (暫定状 等於 「EX_VID」) 且 (暫定窓誤 等於 「EX_WID」) 且 (暫定残 等於 「EX_VID」) 且 (復旧 等於 0) 且 (復旧表示 等於 1) 且 (移誤 等於 「EX_PAR」) 且 (移識 等於 「EX_VID」) 且 (移窓 等於 「EX_WID」) 且 (移番地 等於 「EX_ADR」) 則
+    設「移前矩」之無符六四 為 呼「登読倍」以(呼「登探全」以(識) 加 96)
+    設「移無」之無符六四 為 呼「omov_vob」以(識, 0, 0, 「V_NODISP」)
+    設「移無同」之無符六四 為 呼「等」以(呼「登読倍」以(呼「登探全」以(識) 加 96), 移前矩)
+    設「環誤」之無符六四 為 呼「omov_vob」以(識, 0xFFFFFC17, 矩址, 「V_DISP」)
+    設「環無」之無符六四 為 呼「omov_vob」以(識, 0xFFFFFC17, 0, 「V_NODISP」)
+    設「環戻」之無符六四 為 呼「omov_vob」以(識, 窓負, 0, 「V_NODISP」)
+    若 (移動 等於 0) 且 (新右 等於 130) 且 (元枠 等於 0xFF) 且 (新枠 等於 0x33) 且 (暫定 等於 0) 且 (暫定表示 等於 「EX_VID」) 且 (暫定状 等於 「EX_VID」) 且 (暫定窓誤 等於 「EX_WID」) 且 (暫定残 等於 「EX_VID」) 且 (復旧 等於 0) 且 (復旧表示 等於 1) 且 (移誤 等於 「EX_PAR」) 且 (移識 等於 「EX_VID」) 且 (移窓 等於 「EX_WID」) 且 (移番地 等於 「EX_ADR」) 且 (移無 等於 0) 且 (移無同 等於 1) 且 (環誤 等於 「EG_GID」) 且 (環無 等於 0) 且 (環戻 等於 0) 則
         置「甲」為 1
     終若
-    置「失」為 失 加 呼「判定」以(取址(『omov_vob: 左上を移動先にして大きさを保ち、V_ERAORGで元を消し、wid=0xFFFF8000で暫定削除(odsp_vob・ochg_stsもEX_VID、移動先が無ければEX_WIDで暫定削除のまま)、移動で復旧する。エラーはEX_PAR・EX_VID・EX_WID・EX_ADR』), 長度(『omov_vob: 左上を移動先にして大きさを保ち、V_ERAORGで元を消し、wid=0xFFFF8000で暫定削除(odsp_vob・ochg_stsもEX_VID、移動先が無ければEX_WIDで暫定削除のまま)、移動で復旧する。エラーはEX_PAR・EX_VID・EX_WID・EX_ADR』), 甲)
+    置「失」為 失 加 呼「判定」以(取址(『omov_vob: 左上を移動先にして大きさを保ち、V_ERAORGで元を消し、wid=0xFFFF8000で暫定削除(odsp_vob・ochg_stsもEX_VID、移動先が無ければEX_WIDで暫定削除のまま)、移動で復旧する。newr=NULLは位置を変えず、wid<0で無い描画環境はV_NODISPなら移せて表示するならEG_GID。エラーはEX_PAR・EX_VID・EX_WID・EX_ADR』), 長度(『omov_vob: 左上を移動先にして大きさを保ち、V_ERAORGで元を消し、wid=0xFFFF8000で暫定削除(odsp_vob・ochg_stsもEX_VID、移動先が無ければEX_WIDで暫定削除のまま)、移動で復旧する。newr=NULLは位置を変えず、wid<0で無い描画環境はV_NODISPなら移せて表示するならEG_GID。エラーはEX_PAR・EX_VID・EX_WID・EX_ADR』), 甲)
     置「甲」為 0
     設「色戻」之無符六四 為 呼「ochg_col」以(識, 0xFFFFFFFF, 0xFFFFFFFF, 0x0000AB, 0xFFFFFFFF, 「V_DISP」)
     設「色題」之無符六四 為 呼「OVX画素」以(環, 60, 20)
