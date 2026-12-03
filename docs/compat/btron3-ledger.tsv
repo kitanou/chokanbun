@@ -446,7 +446,7 @@ odsp_vor	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 odra_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ドラッグ中の表示のため未確認	原文 3.8 odra_vob
 odra_vor	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ドラッグ中の表示のため未確認	原文 3.8 odra_vor
 ofnd_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。開いた仮身の内部の部位のため未確認	原文 3.8 ofnd_vob
-omov_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。vid < 0 の暫定削除の試験が無いのため未確認	原文 3.8 omov_vob
+omov_vob	3.8	○	○	○	○	—	○	○	○	5501da9（`make test` rc=0）	実試: 左上の移動と大きさの保持・V_ERAORG・newr = NULL・暫定削除（他の関数は EX_VID、処理中なら oget_fsn は使える）と復旧・移動先の誤りでは暫定削除のまま・vid < 0 は newr・disp を見ずに全部を暫定削除・移動・処理中の仮身を移すと開いたウィンドウの親と生成元が変わり oend_prc で移動先に戻る・wid < 0 の EG_GID（V_NODISP は確かめない）・EX_PAR・EX_VID・EX_WID・EX_ADR	原文 3.8 omov_vob
 orsz_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。開いた仮身の再表示のため未確認	原文 3.8 orsz_vob
 ochg_chs	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。既定の文字サイズを 0 で返すのため未確認	原文 3.8 ochg_chs
 ochg_col	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。色の表示のため未確認	原文 3.8 ochg_col
