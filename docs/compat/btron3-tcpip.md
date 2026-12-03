@@ -35,4 +35,9 @@
 - `so_bind`: 結び付けたアドレスを記録し、`so_getsockname` で返す（以前は常に 127.0.0.1）。
 - `so_recvmsg`: ストリームの `MSG_PEEK` を複数の iovec に受けると、先頭から続いたデータを分けて入れる（以前は iovec ごとに先頭を覗いて同じデータを繰り返した）。
 
-**根本の差**: 原文の TCP/IP マネージャは LAN 通信のためのもので、このシステムには網の装置（virtio-net など）も TCP/IP の実装も無い。ソケットは同じプロセスの中のループバック（127.x）だけで、遠隔のアドレスは `EX_HOSTUNREACH`。そのため台帳で確認済みにしたのは、遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname` だけ。他は、LAN が無いこと、`so_finish` の `ER_BUSY`、`so_close` の範囲外の記述子（`EX_PAR` でなく `EX_BADF`）、`so_select`・`so_connect` が待たない・時間切れが無いこと、`O_NDELAY` が効かないこと、`SO_DEBUG`・`SO_BROADCAST` などのオプション、`SOCK_RAW`・ICMP、ホスト名がプロセスごとであることなどで未確認。
+**根本の差**: 原文の TCP/IP マネージャは LAN 通信のためのもので、このシステムには網の装置（virtio-net など）も TCP/IP の実装も無い。ソケットは同じプロセスの中のループバック（127.x）だけで、遠隔のアドレスは `EX_HOSTUNREACH`。そのため台帳で確認済みにしたのは、遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname`・`so_close` だけ。他は、LAN が無いこと、`so_finish` の `ER_BUSY`、`so_select`・`so_connect` が待たない・時間切れが無いこと、`O_NDELAY` が効かないこと、`SO_DEBUG`・`SO_BROADCAST` などのオプション、`SOCK_RAW`・ICMP、ホスト名がプロセスごとであることなどで未確認。
+
+## 記述子の誤りの照合（2026-12-03、#42）
+
+- 原文はどの関数も、記述子の値が不正なら `EX_PAR`、ソケットが無効なら `EX_BADF` とする。以前は両方とも `EX_BADF` だったので、負や範囲外（16 以上）の値は `EX_PAR`、範囲内で開いていない記述子は `EX_BADF` に分けた（記述子を受ける 13 の関数すべて）。
+- これで `so_close` を確認済みにした（3.10 は 7 関数）。
