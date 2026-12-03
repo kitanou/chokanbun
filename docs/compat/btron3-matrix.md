@@ -379,10 +379,10 @@
 | `wscr_wnd` | `W wscr_wnd(W wid, RECT *r, W dh, W dv, W mode)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wsta_dsp` | `W wsta_dsp(W wid, RECT *r, RLIST *rlst)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wend_dsp` | `W wend_dsp(W wid)` | `wnd.mkn` | ○ | あり | `EX_WID` `EX_WND` `EX_ADR` | `EX_WID` `EX_WND` `EX_ADR` |  |
-| `wchk_dsp` | `W wchk_dsp(W wid)` | `wnd.mkn` | ○ | あり | `EX_WID` `EX_WND` | `EX_WND` |  |
+| `wchk_dsp` | `W wchk_dsp(W wid)` | `wnd.mkn` | ○ | あり | `EX_WID` `EX_WND` | `EX_WND` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wsta_drg` | `GID wsta_drg(W wid, W lock)` | `wnd.mkn` | ○ | あり | `EX_DRAG` `EX_NOSPC` `EX_WID` `EX_WND` `EX_ADR` | `EX_WID` |  |
-| `wend_drg` | `ERR wend_drg(void)` | `wnd.mkn` | ○ | あり | `EX_DRAG` |  |  |
-| `wget_drg` | `W wget_drg(PNT *pos, WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_DRAG` |  |  |
+| `wend_drg` | `ERR wend_drg(void)` | `wnd.mkn` | ○ | あり | `EX_DRAG` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wget_drg` | `W wget_drg(PNT *pos, WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_DRAG` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wget_evt` | `W wget_evt(WEVENT *evt, W mode)` | `wnd.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `wugt_evt` | `ERR wugt_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` |  |  |
 | `wpas_evt` | `ERR wpas_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
@@ -392,7 +392,7 @@
 | `wwai_rsp` | `W wwai_rsp(WEVENT *evt, W cmd, UW tmout)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  |  |
 | `wreq_dsp` | `ERR wreq_dsp(W wid)` | `wnd.mkn` | ○ | あり | — |  |  |
 | `wfnd_wnd` | `W wfnd_wnd(PNT *gpos, PNT *lpos, W *wid)` | `wnd.mkn` | ○ | あり | `EX_ADR` |  |  |
-| `wget_act` | `WID wget_act(W *pid)` | `wnd.mkn` | ○ | あり | `EX_ADR` |  |  |
+| `wget_act` | `WID wget_act(W *pid)` | `wnd.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wget_tit` | `W wget_tit(W wid, W *pict, TC *title)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wset_tit` | `ERR wset_tit(W wid, W pict, TC *title, W mode)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wget_sts` | `W wget_sts(W wid, WDSTAT *stat, WDDISP *atr)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
@@ -404,10 +404,10 @@
 | `wget_bar` | `ERR wget_bar(W wid, W *rbar, W *bbar, W *lbar)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
 | `wget_dat` | `ERR wget_dat(W wid, W *dat)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wset_dat` | `ERR wset_dat(W wid, W dat)` | `wnd.mkn` | ○ | あり | `EX_WID` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `wget_wrk` | `ERR wget_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
-| `wset_wrk` | `ERR wset_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
-| `wget_org` | `ERR wget_org(W wid, W *parent, RECT *org)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` |  |
-| `wset_org` | `ERR wset_org(W wid, W parent, RECT *org)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` |  |  |
+| `wget_wrk` | `ERR wget_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wset_wrk` | `ERR wset_wrk(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wget_org` | `ERR wget_org(W wid, W *parent, RECT *org)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `wset_org` | `ERR wset_org(W wid, W parent, RECT *org)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wlst_wnd` | `W wlst_wnd(W wid, W size, W *wids)` | `wnd.mkn` | ○ | あり | `EX_ADR` |  |  |
 | `wget_dmn` | `ERR wget_dmn(TC **dmenu)` | `wndx.mkn` | ○ | あり | `EX_ADR` |  | 実装依存: 表示管理メニューの項目名 (A) |
 | `wexe_dmn` | `W wexe_dmn(W item)` | `wndx.mkn` | ○ | あり | `EX_PAR` `EX_WPRC` |  |  |
@@ -547,7 +547,7 @@
 | `odra_vob` | `ERR odra_vob(VLINK *vlnk, VP vseg, W wid, UW disp)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` | —（日本語名の関数。要確認） | 実装依存: 枠・タイトル部・表示エリアの描き方 (A) |
 | `odra_vor` | `ERR odra_vor(VLINK *vlnk, VP vseg, W wid, UW disp, PNT scal)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` | —（日本語名の関数。要確認） | 実装依存: 枠・タイトル部・表示エリアの描き方 (A) |
 | `ofnd_vob` | `W ofnd_vob(W wid, PNT pos, W *vid)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_VID` | —（日本語名の関数。要確認） |  |
-| `omov_vob` | `ERR omov_vob(W vid, W wid, RECT *newr, UW disp)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_WID` | —（日本語名の関数。要確認） |  |
+| `omov_vob` | `ERR omov_vob(W vid, W wid, RECT *newr, UW disp)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_WID` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `orsz_vob` | `ERR orsz_vob(W vid, RECT *newr, UW mode)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） |  |
 | `ochg_chs` | `W ochg_chs(W vid, W chsz, RECT *newr, UW mode)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` | —（日本語名の関数。要確認） |  |
 | `ochg_col` | `ERR ochg_col(W vid, COLOR frcol, COLOR chcol, COLOR tbcol, COLOR bgcol, UW disp)` | `omgrx.mkn` | — | あり | `EX_PAR` `EX_VID` | —（日本語名の関数。要確認） |  |
@@ -626,7 +626,7 @@
 | `so_finish` | `ERR so_finish (W arg)` | `tcpip.mkn` | ○ | あり | `ER_BUSY` `EX_NOSPT` | `ER_BUSY` |  |
 | `so_accept` | `WERR so_accept (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_NOBUFS` | `EX_NOBUFS` |  |
 | `so_bind` | `ERR so_bind (W s, SOCKADDR *nam, W namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_ADDRNOTAVAIL` `EX_ADDRINUSE` | `EX_FAULT` |  |
-| `so_close` | `ERR so_close (W s)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` | `EX_PAR` |  |
+| `so_close` | `ERR so_close (W s)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_connect` | `ERR so_connect (W s, SOCKADDR *nam, W namlen)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_ADR` `EX_BADF` `EX_FAULT` `EX_HOSTUNREACH` `EX_INPROGRESS` `EX_TIMEDOUT` `EX_CONNABORTED` | `EX_PAR` `EX_FAULT` `EX_INPROGRESS` `EX_TIMEDOUT` `EX_CONNABORTED` |  |
 | `so_fcntl` | `WERR so_fcntl (W s, W cmd, W arg)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  |  |
 | `so_gethostbyname` | `ERR so_gethostbyname (B *nam, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` `EX_TIMEDOUT` | `EX_TIMEDOUT` |  |
@@ -664,6 +664,10 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
+
+
+
 
 
 
