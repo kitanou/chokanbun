@@ -540,7 +540,7 @@
 |---|---|---|---|---|---|---|---|
 | `oreg_vob` | `VID oreg_vob(VLINK *vlnk, VP vseg, W wid, UW disp)` | `omgr.mkn` | — | なし | `EX_ADR` `EX_LIMIT` `EX_NOSPC` `EX_PAR` `EX_WID` | —（日本語名の関数。要確認） |  |
 | `b_odup_vob` | `VID b_odup_vob(W org)` | `omgr.mkn` | — | なし | `EX_LIMIT` `EX_NOSPC` `EX_VID` | —（日本語名の関数。要確認） |  |
-| `odel_vob` | `W odel_vob(W vid, W clr)` | `omgr.mkn` | — | なし | `EX_VID` | —（日本語名の関数。要確認） |  |
+| `odel_vob` | `W odel_vob(W vid, W clr)` | `omgr.mkn` | — | なし | `EX_VID` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ocls_wnd` | `ERR ocls_wnd(W wid)` | `omgri.mkn` | — | あり | — | —（日本語名の関数。要確認） |  |
 | `odsp_vob` | `W odsp_vob(W vid, RECT *r, UW disp)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_WID` | —（日本語名の関数。要確認） | 実装依存: 枠・タイトル部・表示エリアの描き方、状態の見た目 (処理中・虚身の地の色)、共有描画環境の大きさ (A)。V_DISPALL は M_DISPREQ で既定アプリに描かせる |
 | `odsp_vor` | `W odsp_vor(W vid, RECT *r, UW disp, PNT scal)` | `omgrx.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_WID` | —（日本語名の関数。要確認） | 実装依存: 枠・タイトル部・表示エリアの描き方 (A) |
@@ -597,7 +597,7 @@
 | `adsp_sel` | `ERR adsp_sel(GID gid, SEL_RGN *selp, W mode)` | `omgrs.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | 実装依存: 選択枠の線 (XOR、幅 W) (A) |
 | `adsp_slt` | `ERR adsp_slt(GID gid, SEL_LIST *selp, W mode, W dh, W dv)` | `omgrs.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | 実装依存: 選択枠の線 (XOR、幅 W) (A) |
 | `apnl_men` | `W apnl_men(W pnid, W pid, EVENT *epv)` | `wndx.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | PD の押下でメニュー (Tray: Copy・Paste・Move・Take・Delete) を出して msel_men で選ぶ。命令シフト + C・Z・V・X はキーメニュー。実装依存: メニューの項目名と並び (A) |
-| `achg_bgc` | `W achg_bgc(W *mask, COLOR *color, COLOR bgc)` | `omgrs.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | ウィンドウ背景色変更パネル (選択パネル) で 8 色から選ぶ。実装依存: パネルの形と色の選択肢 (A) |
+| `achg_bgc` | `W achg_bgc(W *mask, COLOR *color, COLOR bgc)` | `omgrs.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)）。ウィンドウ背景色変更パネル (選択パネル) で 8 色から選ぶ。実装依存: パネルの形と色の選択肢 (A) |
 
 ## 3.9 フォントマネージャ（14 関数）
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
