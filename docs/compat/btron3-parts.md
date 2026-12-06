@@ -101,7 +101,7 @@
 - 実装（第 2 弾で `cget_pos`・`cset_pos`・`cchg_par`・`cchg_pwd`・`cget_dat`・`cset_dat` を追加、計 18/33）: `ccre_asw`・`ccre_msw`・`cdel_par`・`cdel_pwd`・`cdsp_par`・`cdsp_pwd`・`cchk_par`・`cfnd_par`・`cact_par`・`cget_val`・`cset_val`・`cget_sts`（12/33）。型は `AS_PARTS`・`MS_PARTS` のみ。`EX_PID` を `er.mkn` に足した（0xFFFE000E）。
 - 表は共有画面の塊の +0x90000（窓表の続き）。パーツ ID は 1〜64 で行程をまたぐ。記録の欄は `wnd.mkn` の先頭に記す。窓を閉じる（`wcls_wnd`）と所属パーツも消える。
 - **【選択の記録】** 引数は PARTS 構造体の並びから `ccre_asw(wid, r, cv, name, atr)`・`ccre_msw(wid, r, name, atr)` とした（**2026-11-05 に原文を読み直して公開の `ccre_*` を原文の原型 `(wid, ty, r, …, PARTDISP *atr)` に直した。ここに書いた引数は内部の `部作*` のもの**）。名は記録に写す（15 字まで）。座標は作業領域の左上が原点。
-  `cact_par` は NOMSG・NOWAIT で一定回数まで離すのを待ち、関係ないイベントや回数切れでは P_EVENT（0x6020）を返して中断、`ev = EV_NULL` で呼び直すと続ける。離したのが矩形の中なら P_CHANGE 付き（0x5003）、外なら 0x4003。AS は中で離すと反転する。終了コードの細部は (推定)。
+  `cact_par` は NOWAIT（`wugt_evt` で戻したイベントも取り出せるように）で一定回数まで離すのを待ち、関係ないイベントや回数切れでは P_EVENT（0x6020）を返して中断、`ev = EV_NULL` で呼び直すと続ける。離したのが矩形の中なら P_CHANGE 付き（0x5003）、外なら 0x4003。AS は中で離すと反転する。終了コードの細部は (推定)。
   表示は白地・黒枠（P_EMPHAS は 2 ピクセル）・名を中央、ON と押下中は白黒反転、P_DISABLE・P_INACT は灰色の文字。消去は白で塗る（窓の背景は取れない）。
 - **【未対応】** 残りの 9 種、`ccre_par`・`copn_par`、`ccut_txt`・`cins_txt`・`cexe_par`・`cidl_par` ほか、点滅、パネルの所属、行程終了での自動削除。
 - **【選択の記録】（第 2 弾）** `cchg_par` の `cmd` は、対の前者（`P_NORMAL` 2・`P_FRAME` 4・`P_ENABLE` 8・`P_ACT` 0x10）で状態を既定に戻し、後者（`P_EMPHAS` 0x200・`P_NOFRAME` 0x400・`P_DISABLE` 0x800・`P_INACT` 0x1000）で立てる。0・不明なビット・同じ組の同時指定は `EX_PAR`。
