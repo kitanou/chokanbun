@@ -104,4 +104,4 @@
 - `pact_msg`: 関数値は処理したイベントのタイプ。NULL イベントと再表示要求（`EV_REQUEST` の `W_REDISP`）を受け付ける。
 - 表は共有画面の塊にあり、`窓基`（`DP画面取`）を通して張る。
 
-台帳で未確認に残したもの: `pcre_pnl`（入力受付状態の横取りと `EV_INACT`・`EV_SWITCH`、境界線・内枠・背景の属性、PNID がウィンドウ ID と等しいこと、`dnum` の項目、`ATR_TEXT` の属性の表示）、`popn_pnl`・`pact_err`（`PANEL_DATA` の形）、`pact_pnl`（`P_MENU` とグループスイッチは試験していない）、`pset_itm`（パーツ項目の変更は `EX_PAR`）、`pdsp_tim`（メタキー状態のビットの意味が推定）。
+台帳で未確認に残したもの: `pcre_pnl`（入力受付状態の横取りと `EV_INACT`・`EV_SWITCH`、境界線・内枠・背景の属性、PNID がウィンドウ ID と等しいこと、`dnum` の項目、`ATR_TEXT` の属性の表示）、`popn_pnl`・`pact_err`（`PANEL_DATA` の形）、`pset_itm`（パーツ項目の変更は `EX_PAR`）、`pdsp_tim`（メタキー状態のビットの意味が推定）。
