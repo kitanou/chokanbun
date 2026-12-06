@@ -19,7 +19,7 @@
 - ソケット表は行程ごと（0x407F4000、16 個）。行程をまたぐ接続はできない。
 - `SOCK_STREAM` は `connect` の時点で `listen` 側の待ち行列（backlog 最大 8）に接続済みソケットを積む。データは 1 本 1024 B の環。`shutdown` と `close` は相手に終わり（読みが 0）を伝え、`close` 後の相手への送信は `EX_CONNABORTED`。
 - `SOCK_DGRAM` は bind したポートへ送る。受信待ち行列は 1024 B で `[長さ][送り手のポート][本体]`、1 通 500 B まで（超えると `EX_MSGSIZE`）。宛先ポートが無ければ捨てる（UDP と同じ）。`sendmsg`/`recvmsg` は 1 通にまとめる／分ける。
-- `so_gethostbyname` / `so_gethostbyaddr` は `localhost` と自分のホスト名（`so_sethostname`、31 文字まで）、127.x.y.z だけ解決する。
+- `so_gethostbyname` / `so_gethostbyaddr` は `localhost` と自分のホスト名（`so_sethostname`、31 文字まで。長い名は 31 文字に切る。ホスト名はシステムに 1 つで、共有画面の塊 0x63E86000 に置く）、127.x.y.z だけ解決する。
 - 値が原文に無い `FIONREAD` は BSD の 0x4004667F。`SIOCATMARK` は常に 0。`SO_KEEPALIVE` は原文どおり未対応（`EX_NOPROTOOPT`）。
 
 ## 未対応
@@ -35,7 +35,7 @@
 - `so_bind`: 結び付けたアドレスを記録し、`so_getsockname` で返す（以前は常に 127.0.0.1）。
 - `so_recvmsg`: ストリームの `MSG_PEEK` を複数の iovec に受けると、先頭から続いたデータを分けて入れる（以前は iovec ごとに先頭を覗いて同じデータを繰り返した）。
 
-**根本の差**: 原文の TCP/IP マネージャは LAN 通信のためのもので、このシステムには網の装置（virtio-net など）も TCP/IP の実装も無い。ソケットは同じプロセスの中のループバック（127.x）だけで、遠隔のアドレスは `EX_HOSTUNREACH`。そのため台帳で確認済みにしたのは、遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname`・`so_close` だけ。他は、LAN が無いこと、`so_finish` の `ER_BUSY`、`so_select`・`so_connect` が待たない・時間切れが無いこと、`O_NDELAY` が効かないこと、`SO_DEBUG`・`SO_BROADCAST` などのオプション、`SOCK_RAW`・ICMP、ホスト名がプロセスごとであることなどで未確認。
+**根本の差**: 原文の TCP/IP マネージャは LAN 通信のためのもので、このシステムには網の装置（virtio-net など）も TCP/IP の実装も無い。ソケットは同じプロセスの中のループバック（127.x）だけで、遠隔のアドレスは `EX_HOSTUNREACH`。そのため台帳で確認済みにしたのは、遠隔のホストに関わらない `so_start`・`so_read`・`so_write`・`so_shutdown`・`so_getpeername`・`so_gethostname`・`so_close`・`so_sethostname` だけ。他は、LAN が無いこと、`so_finish` の `ER_BUSY`、`so_select`・`so_connect` が待たない・時間切れが無いこと、`O_NDELAY` が効かないこと、`SO_DEBUG`・`SO_BROADCAST` などのオプション、`SOCK_RAW`・ICMP などで未確認。
 
 ## 記述子の誤りの照合（2026-12-03、#42）
 
