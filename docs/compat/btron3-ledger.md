@@ -238,8 +238,8 @@
 | `gpic_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | 原文 2.4 gpic_spl（誤りは EG_ADR だけで、点の数の上限を超えたときは 0） |
 | `gcop_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八）・G_CVCOLOR（描試六十四） | 原文 2.4 gcop_bmp と 2.2 の G_CVCOLOR。色変換は片方が装置で、その装置の色変換用カラー情報があるとき（解釈）。メモリを取らないので EG_LIMIT・EG_NOSPC は起きない |
 | `gsav_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり・G_CVCOLOR で装置の色を色変換用カラー情報の色へ（描試六十四） | 原文 2.4 gsav_bmp |
-| `grst_bmp` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
-| `grst_mbm` | 2.4 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | 0d68496（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八） | **基準 3 が ×**: EG_ENV・EG_FORM・EG_LIMIT の試験が無い |
+| `grst_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 6f20d35（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり・形式違いで EG_FORM、G_CVFORM で写す・描画環境が満ちて一時の環境が開けないと EG_LIMIT、閉じれば戻る（描試復誤） | 原文 2.4 grst_bmp。一時の環境で gcop_bmp に任せるので、EG_ENV（色変換用カラー情報の食い違い）は gcop_bmp と同じく起きない。一時の環境はメモリを取らないので EG_NOSPC も起きない |
+| `grst_mbm` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 6f20d35（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八）・形式違いで EG_FORM、G_CVFORM で写す・描画環境が満ちると EG_LIMIT（描試復誤） | 原文 2.4 grst_mbm。grst_bmp と同じ道筋なので EG_ENV・EG_NOSPC は起きない |
 | `grot_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d03962a（`make test` rc=0） | 描試: 0・90・180・270・45 は EG_NOSPT・負は EG_PAR・EG_GID・同じビットマップで重なってもよい・mask（GRGN）・rp の番地不正は EG_ADR・形式違いは EG_FORM（描試六十二） | 原文 2.4 grot_bmp。0・90・180・270 度以外は原文がインプリメントに任せる（EG_NOSPT） |
 | `gscr_rec` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | d9c148c（`make test` rc=0） | 描試: 戻り値の個数・EG_PAR・EG_GID・rlp に水平分解した矩形を順に入れ、要素が足りなければその分だけ・pat が NULL なら矩形だけ・rlp の番地不正は EG_ADR（描試五十七） | **基準 1 が ×**: 前置長方形リストで隠れていた部分が現れたときの塗り（原文）が無い。EG_NOSPC の試験も無い |
 | `gsiz_cbm` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 64c3fc8（`make test` rc=0） | 描試: NOCOMPAC・EG_NOSPT・EG_PAR・EG_GID・EG_ADR（描試五十九） | 原文 2.4 gsiz_cbm。MH・MR は原文の「現在のインプリメントではサポートしていない」（EG_NOSPT） |
@@ -503,5 +503,5 @@
 | `apnl_men` | 3.8 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 37212ac（`make test` rc=0） | 実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認 | 原文 3.8 apnl_men |
 | `achg_bgc` | 3.8 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | af74de7（`make test` rc=0） | 実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い | 原文 3.8 achg_bgc |
 
-**適合確認済: 307 関数**（台帳にある 495 関数のうち）。
+**適合確認済: 309 関数**（台帳にある 495 関数のうち）。
 
