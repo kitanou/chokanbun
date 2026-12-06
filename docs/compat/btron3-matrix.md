@@ -647,7 +647,7 @@
 | `so_sendmsg` | `WERR so_sendmsg (W s, MSGHDR *msg, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` | `EX_PAR` `EX_BADF` `EX_SHUTDOWN` `EX_CONNABORTED` `EX_MSGSIZE` `EX_NOBUFS` `EX_WOULDBLOCK` `EX_TIMEOUT` `EX_HOSTUNREACH` |  |
 | `so_shutdown` | `ERR so_shutdown (W s, W how)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PAR` `EX_BADF` | `EX_NOBUFS` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_socket` | `WERR so_socket (W domain, W type, W protocol)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PROTONOSUPPORT` |  |  |
-| `so_sethostname` | `ERR so_sethostname (B *name, W nlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` |  |  |
+| `so_sethostname` | `ERR so_sethostname (B *name, W nlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_setsockopt` | — | `tcpip.mkn` | — | あり | — |  |  |
 | `so_gethostname` | — | `tcpip.mkn` | — | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
