@@ -6314,10 +6314,13 @@
     設「旗四」之無符六四 為 呼「so_fcntl」以(「サーバ」, 3, 0)
     設「旗誤」之無符六四 為 呼「so_fcntl」以(「サーバ」, 9, 0)
     設「閉誤」之無符六四 為 呼「so_close」以(99)
-    若 (「始」 等於 0) 且 (「域誤」 等於 「EX_PFNOSUPPORT」) 且 (「型誤」 等於 「EX_SOCKTNOSUPPORT」) 且 (「プロ誤」 等於 「EX_PROTONOSUPPORT」) 且 (「サーバ」 等於 0) 且 (「クライ」 等於 1) 且 (「型取」 等於 0) 且 (「型値」 等於 1) 且 (「旗零」 等於 0) 且 (「旗四」 等於 4) 且 (「旗誤」 等於 「EX_PAR」) 且 (「閉誤」 等於 「EX_BADF」) 則
+    設「閉空」之無符六四 為 呼「so_close」以(15)
+    設「読負」之無符六四 為 呼「so_read」以(0xFFFFFFFF, 0x4071B000, 4)
+    設「聴外」之無符六四 為 呼「so_listen」以(16, 1)
+    若 (「始」 等於 0) 且 (「域誤」 等於 「EX_PFNOSUPPORT」) 且 (「型誤」 等於 「EX_SOCKTNOSUPPORT」) 且 (「プロ誤」 等於 「EX_PROTONOSUPPORT」) 且 (「サーバ」 等於 0) 且 (「クライ」 等於 1) 且 (「型取」 等於 0) 且 (「型値」 等於 1) 且 (「旗零」 等於 0) 且 (「旗四」 等於 4) 且 (「旗誤」 等於 「EX_PAR」) 且 (「閉誤」 等於 「EX_PAR」) 且 (「閉空」 等於 「EX_BADF」) 且 (「読負」 等於 「EX_PAR」) 且 (「聴外」 等於 「EX_PAR」) 則
         置「甲」為 1
     終若
-    置「失」為 「失」 加 呼「判定」以(取址(『so_socketは種類を検査して記述子を返し、so_getsockoptのSO_TYPEとso_fcntlのO_NDELAYとso_closeの不正記述子が働く』), 長度(『so_socketは種類を検査して記述子を返し、so_getsockoptのSO_TYPEとso_fcntlのO_NDELAYとso_closeの不正記述子が働く』), 「甲」)
+    置「失」為 「失」 加 呼「判定」以(取址(『so_socketは種類を検査して記述子を返し、so_getsockoptのSO_TYPEとso_fcntlのO_NDELAYが働き、負や範囲外の記述子はEX_PAR、開いていない記述子はEX_BADF』), 長度(『so_socketは種類を検査して記述子を返し、so_getsockoptのSO_TYPEとso_fcntlのO_NDELAYが働き、負や範囲外の記述子はEX_PAR、開いていない記述子はEX_BADF』), 「甲」)
     置「甲」為 0
     設「聴前」之無符六四 為 呼「so_accept」以(「サーバ」, 0, 0)
     設「束」之無符六四 為 呼「so_bind」以(「サーバ」, 「宛甲」, 16)
