@@ -342,7 +342,7 @@ cdel_par	3.3	○	○	○	○	—	○	○	○	026d589（`make test` rc=0）	描�
 cdel_pwd	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。P_SBARが原文と違う・未対応のため未確認	原文 3.3.4 cdel_pwd
 cdsp_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。P_RDISP・P_BLINKが原文と違う・未対応のため未確認	原文 3.3.4 cdsp_par
 cdsp_pwd	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。P_SBAR・P_RDISPが原文と違う・未対応のため未確認	原文 3.3.4 cdsp_pwd
-cchk_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。PNT を番地で受け EX_ADRが原文と違う・未対応のため未確認	原文 3.3.4 cchk_par
+cchk_par	3.3	○	○	○	○	—	○	○	○	017378f（`make test` rc=0）	描試: PNT の値で点を受け、中ならパーツの型・外は 0・禁止と消去状態は 0・EX_PID	原文 3.3.4 cchk_par
 cfnd_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。PNT を番地で受け EX_ADR・P_SBARが原文と違う・未対応のため未確認	原文 3.3.4 cfnd_par
 cact_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。EV_SWITCH・ボックス以外の型・P_MENUが原文と違う・未対応のため未確認	原文 3.3.4 cact_par
 cget_val	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。スイッチ以外の型の NULL・size は未試験が原文と違う・未対応のため未確認	原文 3.3.4 cget_val
@@ -352,9 +352,9 @@ cset_dat	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試
 ccut_txt	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。バッファ不足で切り詰めない・数値ボックスが原文と違う・未対応のため未確認	原文 3.3.4 ccut_txt
 cins_txt	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。位置が座標でない・選択の置き換えが原文と違う・未対応のため未確認	原文 3.3.4 cins_txt
 cget_pos	3.3	○	○	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 表示矩形・不正 ID は EX_PID（描試十五）	原文 3.3.4 cget_pos
-cset_pos	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。元の領域を消すが原文と違う・未対応のため未確認	原文 3.3.4 cset_pos
+cset_pos	3.3	○	○	○	○	—	○	○	○	017378f（`make test` rc=0）	描試: 矩形を変えて新しい領域に描き、元の領域の表示はそのまま、不正な矩形は EX_PAR・番地は EX_ADR・EX_PID	原文 3.3.4 cset_pos
 cget_sts	3.3	○	○	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 型・属性・状態の語と所属ウィンドウ・wid は NULL でもよい・不正 ID は EX_PID（描試十四）	原文 3.3.4 cget_sts
-cchg_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。cmd = 0 を EX_PARが原文と違う・未対応のため未確認	原文 3.3.4 cchg_par
+cchg_par	3.3	○	○	○	○	—	○	○	○	017378f（`make test` rc=0）	描試: 強調・不能・入力不可を立てて下ろし、強調の枠は 2 ピクセル、cmd = 0 は何も変えず 0、矛盾する組と不明なビットは EX_PAR、EX_PID	原文 3.3.4 cchg_par
 cchg_pwd	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。P_SBARが原文と違う・未対応のため未確認	原文 3.3.4 cchg_pwd
 cidl_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。点滅・ポインタの形が原文と違う・未対応のため未確認	原文 3.3.4 cidl_par
 cexe_par	3.3	○	×	○	○	—	○	○	○	026d589（`make test` rc=0）	描試: 既存の試験（描試十四・十五・十七ほか）。他のイベントで P_EVENT を返さないが原文と違う・未対応のため未確認	原文 3.3.4 cexe_par
@@ -448,7 +448,7 @@ odra_vor	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 ofnd_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。開いた仮身の内部の部位のため未確認	原文 3.8 ofnd_vob
 omov_vob	3.8	○	○	○	○	—	○	○	○	5501da9（`make test` rc=0）	実試: 左上の移動と大きさの保持・V_ERAORG・newr = NULL・暫定削除（他の関数は EX_VID、処理中なら oget_fsn は使える）と復旧・移動先の誤りでは暫定削除のまま・vid < 0 は newr・disp を見ずに全部を暫定削除・移動・処理中の仮身を移すと開いたウィンドウの親と生成元が変わり oend_prc で移動先に戻る・wid < 0 の EG_GID（V_NODISP は確かめない）・EX_PAR・EX_VID・EX_WID・EX_ADR	原文 3.8 omov_vob
 orsz_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。開いた仮身の再表示のため未確認	原文 3.8 orsz_vob
-ochg_chs	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。既定の文字サイズを 0 で返すのため未確認	原文 3.8 ochg_chs
+ochg_chs	3.8	○	○	○	○	—	○	○	○	33c81ce（`make test` rc=0）	実試: 変更前の文字サイズ (既定は 0)・高さはタイトル部の差だけ変わる・V_ADJUST は幅も比例・chsz = -1 は変えずに返し表示の指定で再表示・処理中の仮身は開いたウィンドウの生成元が変わる・EX_PAR (chsz・mode)・EX_VID・EX_ADR	原文 3.8 ochg_chs
 ochg_col	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。色の表示のため未確認	原文 3.8 ochg_col
 ochg_nam	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。名前の表示のため未確認	原文 3.8 ochg_nam
 ochg_rel	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。続柄の表示のため未確認	原文 3.8 ochg_rel
