@@ -121,7 +121,6 @@
 
 - `wget_org`・`wset_org`・`wget_wrk`・`wset_wrk`・`wchk_dsp` は原文どおりだった。足りなかった試験（読めない番地の `EX_ADR`、無いウィンドウの `EX_WID`、内部ウィンドウの `EX_WND`、`wset_org` の parent = wid）を足し、確認済みにした（3.1 は 8 関数）。内部ウィンドウに使えるのは `wcls_wnd`・`wget_gid`・`wset_dat`・`wget_dat` だけで、他は `EX_WND`（原文）。
 - `wend_dsp` は、管理プロセスでないときの `EX_WPRC` に試験が無い（他のプロセスのウィンドウを作れない）。
-- `wreq_dsp` は、再表示要求イベントが届くことを直接確かめる試験が無い。
 - `wrsp_evt` は、応答の箱が一杯のときに原文に無い `EX_NOSPC` を返し、応答先の PID が存在するかを確かめない。→ 直した（下）。
 - `wcnv_rec` は `WA_STD` の座標の解釈が未確定。
 - `wget_drg`: `EV_NULL` のときに `evt` へメタキーの状態（`get_pdp` の値）を入れるようにした（以前は data を 0 にして状態を入れなかった）。ドラッグ中のキー押下を取り出して型を返すこと、`EV_REQUEST` を取らずに残すことを試験した。他のプロセスからの `EX_DRAG` に試験が無いので未確認のまま。
