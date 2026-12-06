@@ -232,7 +232,7 @@
 | `gfra_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 枠・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十）・round の角・頂点 1001 は EG_LIMIT・頂点 2 は EG_PAR・EG_GID・EG_ADR・属性の EG_PAR（描試六十） | 原文 2.4 gfra_pol。round の丸めは 2 次曲線で近似（実装の選択）。メモリを取らないので EG_NOSPC は起きない |
 | `gfil_pol` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 8ef8cb8（`make test` rc=0） | 描試: 塗り・偶奇・EG_PAR・EG_LIMIT・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・round の角・EG_GID（描試六十） | 原文 2.4 gfil_pol。round の丸めは 2 次曲線で近似（実装の選択）。メモリを取らないので EG_NOSPC は起きない |
 | `gfil_gen` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 塗り・EG_LIMIT・EG_ADR・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_NOSPC が無い |
-| `gfil_rgn` | 2.4 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: 内・境界・外・クリップ外は 1・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二） | **基準 1 が ×**: EG_NOSPC の試験が無い（領域 98304 画素・積み 3072 の上限は実装の選択） |
+| `gfil_rgn` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 10ecc2f（`make test` rc=0） | 描試: 内・境界・外・クリップ外は 1・EG_GID・EG_PAR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・塗る領域が 98304 画素を超えると EG_NOSPC・種の積みが溢れると EG_NOSPC・収まれば 0 で全部塗る（描試領溢） | 原文 2.4 gfil_rgn。作業の上限（領域 98304 画素・積み 3072）は実装の選択で、超えれば EG_NOSPC |
 | `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
 | `gfil_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・点 0 は EG_PAR・61 は EG_LIMIT（描試六十一） | 原文 2.4 gfil_spl。点の数の上限 60 は実装の選択 |
 | `gpic_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | 原文 2.4 gpic_spl（誤りは EG_ADR だけで、点の数の上限を超えたときは 0） |
@@ -503,5 +503,5 @@
 | `apnl_men` | 3.8 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 37212ac（`make test` rc=0） | 実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認 | 原文 3.8 apnl_men |
 | `achg_bgc` | 3.8 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | af74de7（`make test` rc=0） | 実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い | 原文 3.8 achg_bgc |
 
-**適合確認済: 309 関数**（台帳にある 495 関数のうち）。
+**適合確認済: 310 関数**（台帳にある 495 関数のうち）。
 
