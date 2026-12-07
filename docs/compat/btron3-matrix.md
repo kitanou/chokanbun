@@ -629,8 +629,8 @@
 | `so_close` | `ERR so_close (W s)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_connect` | `ERR so_connect (W s, SOCKADDR *nam, W namlen)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_ADR` `EX_BADF` `EX_FAULT` `EX_HOSTUNREACH` `EX_INPROGRESS` `EX_TIMEDOUT` `EX_CONNABORTED` | `EX_PAR` `EX_FAULT` `EX_INPROGRESS` `EX_TIMEDOUT` `EX_CONNABORTED` |  |
 | `so_fcntl` | `WERR so_fcntl (W s, W cmd, W arg)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  |  |
-| `so_gethostbyname` | `ERR so_gethostbyname (B *nam, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` `EX_TIMEDOUT` | `EX_TIMEDOUT` |  |
-| `so_gethostbyaddr` | `ERR so_gethostbyaddr (B *addr, W type, W len, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` |  |  |
+| `so_gethostbyname` | `ERR so_gethostbyname (B *nam, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` `EX_TIMEDOUT` | `EX_TIMEDOUT` | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `so_gethostbyaddr` | `ERR so_gethostbyaddr (B *addr, W type, W len, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getpeername` | `ERR so_getpeername (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getsockname` | `ERR so_getsockname (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` |  |
 | `so_getsockopt` | `ERR so_getsockopt (W s, W level, W optnam, B *optval, W *optlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_NOPROTOOPT` | `EX_PAR` `EX_FAULT` |  |
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 

@@ -41,3 +41,9 @@
 
 - 原文はどの関数も、記述子の値が不正なら `EX_PAR`、ソケットが無効なら `EX_BADF` とする。以前は両方とも `EX_BADF` だったので、負や範囲外（16 以上）の値は `EX_PAR`、範囲内で開いていない記述子は `EX_BADF` に分けた（記述子を受ける 13 の関数すべて）。
 - これで `so_close` を確認済みにした（3.10 は 7 関数）。
+
+## ホスト情報の照合（2026-12-07、#42）
+
+- `so_gethostbyaddr`: 原文のエラーは `EX_ADR`・`EX_HOSTUNREACH` だけなので、`type` が `AF_INET` でない・`len` が 4 でないアドレスは `EX_HOSTUNREACH`（ホストが見つからない）にした（以前は原文に無い `EX_PAR`）。
+- `so_gethostbyname`・`so_gethostbyaddr`: `h_aliases` は原文のとおり NULL（以前は空のリストを指した）。`so_gethostbyname` の名は NUL まで 1 バイトずつ読めるかを調べる（以前は 32 バイトを決め打ちで調べた）。
+- LAN も名前解決のサーバも無いので、他のホストは見つからず（`EX_HOSTUNREACH`）、`EX_TIMEDOUT` の場面は無い。これで 2 関数を確認済みにした（3.10 は 10 関数）。
