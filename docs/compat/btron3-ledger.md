@@ -387,8 +387,8 @@
 | `so_setsockopt` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。オプションの一部だけのため未確認 | 原文 3.10 so_setsockopt |
 | `so_getsockname` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_getsockname |
 | `so_getpeername` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: 接続の相手・未接続は EX_NOTCONN（描試二十八） | 原文 3.10 so_getpeername |
-| `so_gethostbyname` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。名前解決が無いのため未確認 | 原文 3.10 so_gethostbyname |
-| `so_gethostbyaddr` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。遠隔のアドレス・EX_PAR を足しているのため未確認 | 原文 3.10 so_gethostbyaddr |
+| `so_gethostbyname` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | 04f702f（`make test` rc=0） | 描試: 自分のホスト名と localhost を引き、h_name・h_aliases は NULL・h_addrtype は AF_INET・h_length は 4・アドレスは 127.0.0.1、他の名は EX_HOSTUNREACH、読めない名・hp は EX_ADR（描試二十八）。LAN と名前解決のサーバが無いので、他のホストは見つからず EX_TIMEDOUT の場面は無い | 原文 3.10 so_gethostbyname |
+| `so_gethostbyaddr` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | 04f702f（`make test` rc=0） | 描試: 127.x.x.x は自分のホスト名を返し、他のアドレス・AF_INET でない type・長さが 4 でない len は EX_HOSTUNREACH、読めない addr は EX_ADR（描試二十八）。LAN が無いので他のホストは見つからない | 原文 3.10 so_gethostbyaddr |
 | `so_gethostname` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | d8fbea3（`make test` rc=0） | 描試: ホスト名を読む・番地は EX_ADR（描試二十八） | 原文 3.10 so_gethostname |
 | `so_sethostname` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | 1f8b9f5（`make test` rc=0） | 描試: 設定して読む・31 字を超える名は 31 字に切る・読めない名は EX_ADR（描試二十八）・親が設定した名を子 O が読める（描試他）。ホスト名はシステムに 1 つ（共有画面の塊に置く） | 原文 3.10 so_sethostname（ホスト名は最大 31 文字・エラーは EX_ADR だけ） |
 | `wopn_wnd` | 3.1 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | f28553f（`make test` rc=0） | 描試: 既存の試験（描試五〜十ほか）。WA_STD の正規座標・EX_WPRCのため未確認 | 原文 3.1 wopn_wnd |
@@ -503,5 +503,5 @@
 | `apnl_men` | 3.8 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 37212ac（`make test` rc=0） | 実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認 | 原文 3.8 apnl_men |
 | `achg_bgc` | 3.8 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | af74de7（`make test` rc=0） | 実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い | 原文 3.8 achg_bgc |
 
-**適合確認済: 325 関数**（台帳にある 495 関数のうち）。
+**適合確認済: 327 関数**（台帳にある 495 関数のうち）。
 
