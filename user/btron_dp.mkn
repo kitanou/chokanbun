@@ -7169,6 +7169,8 @@
     設「作業」之無符六四 為 0x4071E900
     設「引」之無符六四 為 呼「so_gethostbyname」以(「文」, 「ホスト」, 「作業」)
     設「別名」之無符六四 為 呼「W読」以(「ホスト」 加 16)
+    設「別名表」之無符六四 為 呼「DP八読」以(「ホスト」 加 8)
+    設「引名頭」之無符六四 為 呼「DPバ読」以(呼「DP八読」以(「ホスト」))
     設「アドレス長」之無符六四 為 呼「W読」以(「ホスト」 加 20)
     設「アドレス表」之無符六四 為 呼「DP八読」以(「ホスト」 加 24)
     設「アドレス本」之無符六四 為 呼「DP八読」以(「アドレス表」)
@@ -7185,6 +7187,10 @@
     行「DPバ置」以(「入」, 10)
     設「逆誤」之無符六四 為 呼「so_gethostbyaddr」以(「入」, 2, 4, 「ホスト」, 「作業」)
     設「逆型」之無符六四 為 呼「so_gethostbyaddr」以(「入」, 3, 4, 「ホスト」, 「作業」)
+    設「逆長」之無符六四 為 呼「so_gethostbyaddr」以(「入」, 2, 16, 「ホスト」, 「作業」)
+    設「逆址」之無符六四 為 呼「so_gethostbyaddr」以(0x10, 2, 4, 「ホスト」, 「作業」)
+    設「引址」之無符六四 為 呼「so_gethostbyname」以(0x10, 「ホスト」, 「作業」)
+    設「引宛」之無符六四 為 呼「so_gethostbyname」以(「文」, 0x10, 「作業」)
     設「終了」之無符六四 為 呼「so_finish」以(0)
     設「終了再」之無符六四 為 呼「so_finish」以(0)
     若 (「再設」 等於 0) 且 (「再取」 等於 0) 且 (「再値」 等於 1) 且 (「無オプ」 等於 「EX_NOPROTOOPT」) 且 (「保活」 等於 「EX_NOPROTOOPT」) 且 (「エラー値」 等於 0) 且 (「遅延」 等於 「EX_NOPROTOOPT」) 且 (「遅延階」 等於 0) 且 (「オプ短」 等於 「EX_PAR」) 則
@@ -7197,10 +7203,10 @@
     終若
     置「失」為 「失」 加 呼「判定」以(取址(『so_sethostnameとso_gethostnameでホスト名を設定して読み、31文字を超える名は31文字に切り、読めない名はEX_ADR』), 長度(『so_sethostnameとso_gethostnameでホスト名を設定して読み、31文字を超える名は31文字に切り、読めない名はEX_ADR』), 「甲」)
     置「甲」為 0
-    若 (「引」 等於 0) 且 (「別名」 等於 2) 且 (「アドレス長」 等於 4) 且 (「アドレス先頭」 等於 127) 且 (「引誤」 等於 「EX_HOSTUNREACH」) 且 (「逆引」 等於 0) 且 (「逆頭」 等於 0x61) 且 (「逆誤」 等於 「EX_HOSTUNREACH」) 且 (「逆型」 等於 「EX_PAR」) 且 (「終了」 等於 0) 且 (「終了再」 等於 「EX_NOSPT」) 則
+    若 (「引」 等於 0) 且 (「別名」 等於 2) 且 (「アドレス長」 等於 4) 且 (「アドレス先頭」 等於 127) 且 (「引誤」 等於 「EX_HOSTUNREACH」) 且 (「逆引」 等於 0) 且 (「逆頭」 等於 0x61) 且 (「逆誤」 等於 「EX_HOSTUNREACH」) 且 (「逆型」 等於 「EX_HOSTUNREACH」) 且 (「逆長」 等於 「EX_HOSTUNREACH」) 且 (「逆址」 等於 「EX_ADR」) 且 (「引址」 等於 「EX_ADR」) 且 (「引宛」 等於 「EX_ADR」) 且 (「別名表」 等於 0) 且 (「引名頭」 等於 0x61) 且 (「終了」 等於 0) 且 (「終了再」 等於 「EX_NOSPT」) 則
         置「甲」為 1
     終若
-    置「失」為 「失」 加 呼「判定」以(取址(『so_gethostbynameとso_gethostbyaddrがループバックの名前とアドレスを引き、他はEX_HOSTUNREACH、so_finishは二度目がEX_NOSPT』), 長度(『so_gethostbynameとso_gethostbyaddrがループバックの名前とアドレスを引き、他はEX_HOSTUNREACH、so_finishは二度目がEX_NOSPT』), 「甲」)
+    置「失」為 「失」 加 呼「判定」以(取址(『so_gethostbynameとso_gethostbyaddrがループバックの名前とアドレスを引き(別名はNULL)、他・AF_INETでない・長さが4でないアドレスはEX_HOSTUNREACH、読めない番地はEX_ADR、so_finishは二度目がEX_NOSPT』), 長度(『so_gethostbynameとso_gethostbyaddrがループバックの名前とアドレスを引き(別名はNULL)、他・AF_INETでない・長さが4でないアドレスはEX_HOSTUNREACH、読めない番地はEX_ADR、so_finishは二度目がEX_NOSPT』), 「甲」)
     置「甲」為 0
     註 待ち受けより若い番号の槽に受け付けたソケットがあっても接続できる。bind したアドレス (127.0.0.2) を getsockname が返す。
     註 ストリームの MSG_PEEK を 2 つの iovec に受けると続いたデータになる。受信の MSG_OOB は EX_OPNOTSUPP。
