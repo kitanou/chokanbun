@@ -396,7 +396,7 @@
 | `wget_tit` | `W wget_tit(W wid, W *pict, TC *title)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wset_tit` | `ERR wset_tit(W wid, W pict, TC *title, W mode)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wget_sts` | `W wget_sts(W wid, WDSTAT *stat, WDDISP *atr)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
-| `wget_gid` | `GID wget_gid(W wid)` | `wnd.mkn` | ○ | あり | `EX_WID` | `EX_WID` |  |
+| `wget_gid` | `GID wget_gid(W wid)` | `wnd.mkn` | ○ | あり | `EX_WID` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wset_bgp` | `ERR wset_bgp(W wid, PAT *pat)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` `EX_WND` | `EX_NOSPC` `EX_WID` `EX_WND` |  |
 | `wget_bgp` | `W wget_bgp(W wid, PAT *pat, W size)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
 | `wera_wnd` | `ERR wera_wnd(W wid, RECT *r)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_WID` `EX_WND` | `EX_WID` `EX_WND` |  |
@@ -664,6 +664,7 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
 
 
 
