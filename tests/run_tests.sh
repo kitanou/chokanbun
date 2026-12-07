@@ -643,13 +643,14 @@ if [ -f "$OUT/kernel.elf" ]; then
           for _ in $(seq 1 60); do grep -q "甲得" "$KLOG" 2>/dev/null && break; sleep 0.25; done
           printf '響 天下太平\n讀 史記\n怪\n讀 無題\n目\n書 筆記 天地玄黄\n讀 筆記\n書 一二三四五六七八九十壱 x\n書 筆記\n目\n削 筆記\n讀 筆記\n目\n削 筆記\n書 新稿 草\n目\n問安 日月\n數 一 二 三\n識試\n名試\n時試\n時元試\n時\n時 史記\n信試\n信手試\n利試\n強試\n同試\n緩試\n録試\n篇試\n貯試\n件試\n設試\n系試\n例試\n描試\n副試\n実試\n章 天地/家/殻章\n移 天地/家/殻章\n在\n書 甲 一二\n改 甲 乙\n讀 乙\n改 甲\n移 ..\n在\n移 天地/典/史記\n移 天地/典\n在\n存在せず 子\nabcdefghijklmnopq\n\n終了\n   \n実作 oa\n実作 ob\n実作 abcdefghijklmnopqrst\n実作 abcdefghijklmnopqrstu\n実作 日本\n実作 a/b\n実目\n仮置 oa ob\n実目\n実削 oa\n実目\n実名 ob oc\n実目\n実削 oc\n実目\n助\n終\n響 再起\n終\n' > "$PIPE.in" ) &
         FEEDPID=$!
-        # Wait up to ~40s for the final marker, then stop QEMU.  The generic
+        # Wait up to ~120s for the final marker, then stop QEMU (手元では約 20 秒で終わるが、
+        # CI の macOS では 2 倍以上かかり、40 秒の上限では 副試・実試 の途中で打ち切られていた)。The generic
         # timer fires five times (5 × CNTFRQ/40 ≈ 125 ms); the long parts are the
         # BTRON3 file-management test (録試) and the memory test (貯試), which
         # grows with every stage (3 つの子を起動して回収する).
         # 終 は殻を終えるだけで殻行程 (乙、init 兼殻) は終了しないため、再起動後の
         # 殻起動・殻響 と 2 回目の 殻終 を最終マーカーにする。
-        for _ in $(seq 1 80); do
+        for _ in $(seq 1 240); do
             [ "$(grep -ac "殻終" "$KLOG" 2>/dev/null)" -ge 2 ] 2>/dev/null && \
                 grep -q "殻響:再起" "$KLOG" 2>/dev/null && break
             sleep 0.5
