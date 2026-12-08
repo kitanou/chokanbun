@@ -435,8 +435,8 @@ wchk_dck	3.1	○	○	○	○	○	○	○	○	b29752b（`make test` rc=0）	描�
 wchg_dck	3.1	○	○	○	○	—	○	○	○	f28553f（`make test` rc=0）	描試: 以前の間隔を返し、0 以下は変えない（描試三十）	原文 3.1 wchg_dck
 wchg_ful	3.1	○	×	○	○	—	○	○	○	f28553f（`make test` rc=0）	描試: 既存の試験（描試五〜十ほか）。全面モードの見た目は実装依存のため未確認	原文 3.1 wchg_ful
 wcnv_rec	3.1	○	×	○	○	—	○	○	○	fb8b12e（`make test` rc=0）	描試: 既存の試験。WA_STD の座標の解釈が未確定のため未確認	原文 3.1 wcnv_rec
-wget_inf	3.1	○	○	○	○	—	○	○	○	HASH（`make test` rc=0）	描試: WI_DCLICKT (304) は wchg_dck と同じ間隔を返し大きさ 4・領域が足りなければ size バイトまで書いて 4・buf = NULL と size ≦ 0 は書かずに 4・読めない番地は EX_ADR・原文の番号で未対応の項目は EX_NOSPT・それ以外の番号は EX_PAR。どの項目に対応するかは原文で「インプリメントに依存」とされ、未対応の項目の EX_NOSPT は原文のエラーにある	原文 3.1 wget_inf
-wset_inf	3.1	○	○	○	○	—	○	○	○	HASH（`make test` rc=0）	描試: WI_DCLICKT (304) を更新して 4 (wchg_dck に効く)・buf = NULL と size ≦ 0 は既定値に戻して 0・0 以下の値と 4 バイトに満たない内容は不正で EX_PAR (値を変えない)・読めない番地は EX_ADR・原文の番号で未対応の項目は EX_NOSPT・それ以外の番号は EX_PAR。どの項目に対応するかは原文で「インプリメントに依存」とされ、未対応の項目の EX_NOSPT は原文のエラーにある	原文 3.1 wset_inf
+wget_inf	3.1	○	○	○	○	—	○	○	○	668efec（`make test` rc=0）	描試: WI_DCLICKT (304) は wchg_dck と同じ間隔を返し大きさ 4・領域が足りなければ size バイトまで書いて 4・buf = NULL と size ≦ 0 は書かずに 4・読めない番地は EX_ADR・原文の番号で未対応の項目は EX_NOSPT・それ以外の番号は EX_PAR。どの項目に対応するかは原文で「インプリメントに依存」とされ、未対応の項目の EX_NOSPT は原文のエラーにある	原文 3.1 wget_inf
+wset_inf	3.1	○	○	○	○	—	○	○	○	668efec（`make test` rc=0）	描試: WI_DCLICKT (304) を更新して 4 (wchg_dck に効く)・buf = NULL と size ≦ 0 は既定値に戻して 0・0 以下の値と 4 バイトに満たない内容は不正で EX_PAR (値を変えない)・読めない番地は EX_ADR・原文の番号で未対応の項目は EX_NOSPT・それ以外の番号は EX_PAR。どの項目に対応するかは原文で「インプリメントに依存」とされ、未対応の項目の EX_NOSPT は原文のエラーにある	原文 3.1 wset_inf
 oreg_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ウィンドウへの表示が描画環境に依る・vid = 0x8000 の扱いのため未確認	原文 3.8 oreg_vob
 b_odup_vob	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。複製した仮身の表示のため未確認	原文 3.8 b_odup_vob
 odel_vob	3.8	○	○	○	○	—	○	○	○	af74de7（`make test` rc=0）	実試: 既存の試験（vid < 0 の一括削除と数・EX_VID）。clr ≠ 0 はウィンドウの仮身をウィンドウの背景色で、wid < 0 の仮身を白で塗り潰す	原文 3.8 odel_vob
