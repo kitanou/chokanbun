@@ -455,7 +455,7 @@ ochg_rel	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 onew_obj	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。原紙の選び方のため未確認	原文 3.8 onew_obj
 ocre_obj	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。原紙の選び方のため未確認	原文 3.8 ocre_obj
 odsp_inf	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。表示の見た目が実装依存のため未確認	原文 3.8 odsp_inf
-odsk_inf	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。ディスク情報の項目の一部のため未確認	原文 3.8 odsk_inf
+odsk_inf	3.8	○	○	○	○	—	○	○	○	5fa8fda（`make test` rc=0）	実試: 仮身の FS のディスク状態パネルに原文の 7 項目 (FS 名・全体／使用／空きサイズの K バイト・使用比率・使用実身数・くず実身数) を出し、[ディスク整理] は出さずに OK で閉じて 0。全体 = 使用 + 空き、比率 = 使用 × 100 ÷ 全体。used = 0 なら実際に数え、参照カウント 0 の実身を 1 つ作ると使用実身数とくず実身数が 1 つずつ増える。used ≠ 0 なら used・gabage をそのまま出す (パネルの文字にも)。無い vid は EX_VID、付箋と虚身は EX_VOBJ。パネルの形と見出しの文言は原文で「インプリメントに依存」	原文 3.8 odsk_inf
 oget_vob	3.8	○	○	○	○	—	○	○	○	f11c50f（`make test` rc=0）	実試: 仮身は 0 で VLINK とセグメント (size まで・rsize)、付箋は 1 で FUSENSEG、vid < 0 は親の仮身の FS の根か EX_NOEXS。無い ID は EX_VID、読めない番地は EX_ADR	原文 3.8 oget_vob
 ochg_sts	3.8	○	○	○	○	—	○	○	○	2c01ec5（`make test` rc=0）	実試: 変更前の属性 (隠蔽は 0)・V_GETSTS・V_PURGE は状態を変えない・V_CHKREF はリンクファイルの参照先・V_CHKDUP はファイルそのもの・vid < 0 は全仮身を変えて 0 (V_GETSTS・V_CHKREF も 0)・付箋は pict ワードを返し N・T・A だけ変え他は EX_PAR・暫定削除は EX_VID・EX_PAR・EX_VID	原文 3.8 ochg_sts
 osta_prc	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。処理中の表示のため未確認	原文 3.8 osta_prc
