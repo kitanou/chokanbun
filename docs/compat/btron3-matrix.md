@@ -554,7 +554,7 @@
 | `ochg_nam` | `W ochg_nam(W vid, TC *name)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | name = NULL は名前変更パネル (omgrp.mkn の名入板)。取り消しは EX_PAR。実装依存: パネルの形 (A) |
 | `ochg_rel` | `W ochg_rel(W vid, W index)` | `omgr.mkn` | — | あり | `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | index < 0 は続柄変更パネル (選択パネル)。取り消しは EX_PAR。実装依存: パネルの形 (A) |
 | `onew_obj` | `VID onew_obj(W vid, VLINK *vlnk)` | `omgrd.mkn` | — | あり | `EX_ADR` `EX_LIMIT` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | 新版作成パネル (名入板)。空は元の名前、Cancel は EX_PAR。実装依存: パネルの形 (A) |
-| `ocre_obj` | `W ocre_obj(W vid, TC *name, W *nvid, LINK *lnk, W copy)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | 名前が空・NULL は保存先指定パネル (名入板)。取り消しは EX_PAR。実装依存: パネルの形 (A) |
+| `ocre_obj` | `W ocre_obj(W vid, TC *name, W *nvid, LINK *lnk, W copy)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)）。名前が空・NULL は保存先指定パネル (名入板)。取り消しは EX_PAR。実装依存: パネルの形 (A) |
 | `odsp_inf` | `ERR odsp_inf(W vid)` | `omgri.mkn` | — | あり | `EX_NOEXS` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） |  |
 | `odsk_inf` | `ERR odsk_inf(W vid, W used, W gabage)` | `omgri.mkn` | — | あり | `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)）。ディスク状態パネル (確入板。使用量の表示は未対応)。実装依存: パネルの形 (A) |
 | `oget_vob` | `W oget_vob(W vid, VLINK *vlnk, VP vseg, UW size, UW *rsize)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_NOEXS` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
