@@ -588,7 +588,7 @@
 | `ofmt_vob` | `W ofmt_vob(W vid)` | `omgrd.mkn` | — | あり | `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | デバイス仮身 (ルートを指す仮身) の FS を切断・整形 (漢令 135、核の拡張)・再接続。フォーマットパネルの Cancel は 1 |
 | `ocnv_vob` | `W ocnv_vob(W org, W vid, LINK *lnk)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） |  |
 | `oopn_obj` | `W oopn_obj(W vid, LINK *lnk, UW omode, TC *pwd)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） |  |
-| `odel_obj` | `W odel_obj(LINK *lnk, W mode)` | `omgr.mkn` | — | なし | `EX_ADR` | —（日本語名の関数。要確認） | mode ≠ 0 でエラーならエラーパネル (確入板)。試験は日本語名の 実身削除 で行う。実装依存: パネルの形 (A) |
+| `odel_obj` | `W odel_obj(LINK *lnk, W mode)` | `omgr.mkn` | — | なし | `EX_ADR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)）。mode ≠ 0 でエラーならエラーパネル (確入板)。試験は日本語名の 実身削除 で行う。実装依存: パネルの形 (A) |
 | `oget_fsn` | `ERR oget_fsn(W vid, W fd, VP dat, UW size)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` `EX_PAR` | —（日本語名の関数。要確認） |  |
 | `oput_fsn` | `ERR oput_fsn(W vid, W fd, VP dat)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） |  |
 | `ocre_chd` | `W ocre_chd(W vid, TC *name, W *nvid)` | `omgrd.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` `EX_PAR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)）。名前が空・NULL は保存先指定パネル (名入板)。実装依存: パネルの形 (A) |
