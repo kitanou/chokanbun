@@ -471,8 +471,8 @@ oget_vmn	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 oexe_vmn	3.8	○	×	○	○	—	○	○	○	2f3a7be（`make test` rc=0）	実試: 既存の試験（実試 108 項目）。メニューの項目が独自で、VM_NEW など一部の操作が無いのため未確認	原文 3.8 oexe_vmn
 ochg_env	3.8	○	○	○	○	—	○	○	○	e067e85（`make test` rc=0）	実試: スタックレベルを返し、同じファイルは古い定義を消し、lnk = NULL で直前に戻るか他の wid の定義だけ消し、実行環境ウィンドウを閉じると定義が自動で消える。9 段目は EX_LIMIT、読めない lnk は EX_ADR	原文 3.8 ochg_env
 oget_env	3.8	○	○	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 未定義は EX_NOEXS、現在のウィンドウ ID と LINK を返し、lnk = NULL では LINK を書かず、読めない lnk は EX_ADR	原文 3.8 oget_env
-oreg_apg	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。登録先の FSのため未確認	原文 3.8 oreg_apg
-odel_apg	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。登録の保存先のため未確認	原文 3.8 odel_apg
+oreg_apg	3.8	○	○	○	○	—	○	○	○	430fa8d（`make test` rc=0）	実試: 実行可能 (atype の最上位ビット) で先頭が実行プログラムレコード、機能付箋 (appl・データタイプ名) を持つファイルを、そのファイルの FS の根の直下の登録ファイルに登録して 0・同じファイルの再登録は EX_EXS・実行可能でない／先頭が実行プログラムでない／機能付箋が無い・データタイプ ID が (0, 0) のファイルは EX_PAR・読めない lnk は EX_ADR。登録ファイルの名前と形は原文に定めが無く実装が決める。未接続の FS で返る ER_NOFS はファイル管理のエラー (ofnd_apg で原文が明記するのと同じ扱い) とみなして確認済とした	原文 3.8 oreg_apg
+odel_apg	3.8	○	○	○	○	—	○	○	○	430fa8d（`make test` rc=0）	実試: 登録を外すと 0 で以後は検索で見つからない・再度の削除と未登録のファイルは EX_NOEXS・アプリのファイル自体は残る・読めない lnk は EX_ADR。登録ファイルはファイルの FS の根の直下で、名前と形は原文に定めが無く実装が決める。未接続の FS で返る ER_NOFS はファイル管理のエラー (ofnd_apg で原文が明記するのと同じ扱い) とみなして確認済とした	原文 3.8 odel_apg
 oset_sea	3.8	○	○	○	○	—	○	○	○	2f3a7be（`make test` rc=0）	実試: 設定して数を返し、cnt = 0・NULL で空、9 件と負の cnt は EX_LIMIT、読めない lnk は EX_ADR	原文 3.8 oset_sea
 oget_sea	3.8	○	○	○	○	—	○	○	○	2f3a7be（`make test` rc=0）	実試: 根の LINK と全体の数を返し、cnt より多ければ cnt 個だけ書き、空なら 0 で何も書かず、cnt < 0 は EX_PAR、読めない lnk は EX_ADR	原文 3.8 oget_sea
 ofnd_apg	3.8	○	○	○	○	—	○	○	○	18eb3b2（`make test` rc=0）	実試: fs_name 指定ならその FS だけを探し appl が一致する登録 (0 の appl なら全部) の LINK とデータタイプ名を返す・一致しなければ 0・cnt <= 0 は EX_PAR・未接続の FS は ER_NOFS (原文が明記するファイル管理のエラー)・読めない領域は EX_ADR。fs_name が空なら実行環境の FS、次に検索対象 FS (未接続は除く) を探し、同じ FS は 1 回だけ探す (同じアプリを 2 度返さない)	原文 3.8 ofnd_apg
