@@ -1323,6 +1323,8 @@
     行「仮身取出」以(付, 0, 緩付二, 128, 0)
     置「失」為 失 加 呼「判定」以(取址(『ochg_col の付箋: 枠・文字・タイトル背景の色は変わり (oget_vob の FUSENSEG)、bgcol は無視し、V_DISPAREA でも V_DISP と同じくタイトル部を描く』), 長度(『ochg_col の付箋: 枠・文字・タイトル背景の色は変わり (oget_vob の FUSENSEG)、bgcol は無視し、V_DISPAREA でも V_DISP と同じくタイトル部を描く』), 呼「等」以(付色, 0) 位與 呼「等」以(付色画, 0xCD) 位與 呼「等」以(付地後, 付地前) 位與 呼「等」以(呼「W読」以(緩付二 加 10) 位與 0xFFFFFFFF, 0x11) 位與 呼「等」以(呼「W読」以(緩付二 加 14) 位與 0xFFFFFFFF, 0x22) 位與 呼「等」以(呼「W読」以(緩付二 加 18) 位與 0xFFFFFFFF, 0xCD))
     設「付子」之無符六四 為 呼「ocre_chd」以(付, 名甲, 0)
+    設「付機取」之無符六四 為 呼「実行機能取得」以(付, 0, 点址, 16)
+    設「付機設」之無符六四 為 呼「実行機能設定」以(付, 0, 点址)
     設「菜」之無符六四 為 呼「oget_men」以(付, 点址, 0, 点址 加 16, 点址 加 24)
     設「菜身」之無符六四 為 呼「H読」以(呼「DP八読」以(点址 加 16) 加 10)
     設「菜付」之無符六四 為 呼「H読」以(呼「DP八読」以(点址 加 24) 加 12)
@@ -1334,7 +1336,7 @@
     若 (付 大於 0) 且 (表示 等於 1) 且 (枠画 不等 0xFF) 且 (外画 等於 0xFF) 且 (移動 等於 0) 且 (取出 等於 1) 且 (取段 等於 1) 且 (取短 等於 1) 且 (取短二 等於 1) 且 (開試 等於 「EX_VOBJ」) 且 (情報 等於 「EX_VOBJ」) 且 (新版 等於 「EX_VOBJ」) 且 (切断 等於 「EX_VOBJ」) 且 (切断残 等於 0x203) 且 (仮操作 等於 「EX_VOBJ」) 且 (付操作 等於 10) 且 (菜 等於 0) 且 (菜身 等於 0) 且 (菜付 等於 0x1000) 且 (菜実 等於 0) 且 (長誤 等於 「EX_NOSPC」) 且 (宛誤 等於 「EX_ADR」) 則
         置「甲」為 1
     終若
-    置「失」為 失 加 呼「判定」以(取址(『oend_req・odsk_inf・ocre_obj・ocre_chd: 付箋の仮身 ID は EX_VOBJ』), 長度(『oend_req・odsk_inf・ocre_obj・ocre_chd: 付箋の仮身 ID は EX_VOBJ』), 呼「等」以(付要終, 「EX_VOBJ」) 位與 呼「等」以(付盤, 「EX_VOBJ」) 位與 呼「等」以(付生, 「EX_VOBJ」) 位與 呼「等」以(付子, 「EX_VOBJ」))
+    置「失」為 失 加 呼「判定」以(取址(『oend_req・odsk_inf・ocre_obj・ocre_chd・oget_fsn・oput_fsn: 付箋の仮身 ID は EX_VOBJ』), 長度(『oend_req・odsk_inf・ocre_obj・ocre_chd・oget_fsn・oput_fsn: 付箋の仮身 ID は EX_VOBJ』), 呼「等」以(付要終, 「EX_VOBJ」) 位與 呼「等」以(付盤, 「EX_VOBJ」) 位與 呼「等」以(付生, 「EX_VOBJ」) 位與 呼「等」以(付子, 「EX_VOBJ」) 位與 呼「等」以(付機取, 「EX_VOBJ」) 位與 呼「等」以(付機設, 「EX_VOBJ」))
     置「失」為 失 加 呼「判定」以(取址(『oupd_fil: 付箋の仮身 ID は update の値によらず EX_VOBJ』), 長度(『oupd_fil: 付箋の仮身 ID は update の値によらず EX_VOBJ』), 呼「等」以(付更新, 「EX_VOBJ」) 位與 呼「等」以(付更新負, 「EX_VOBJ」))
     置「失」為 失 加 呼「判定」以(取址(『ochg_sts: 付箋の関数値はFUSENSEGのpictワード(隠蔽ビットは0)、V_NONAME・V_NOTYPE・V_AUTEXEはpictの属性になり、他のモードはEX_PAR』), 長度(『ochg_sts: 付箋の関数値はFUSENSEGのpictワード(隠蔽ビットは0)、V_NONAME・V_NOTYPE・V_AUTEXEはpictの属性になり、他のモードはEX_PAR』), 付状甲)
     置「失」為 失 加 呼「判定」以(取址(『oreg_vob: vlnk=NULLで付箋を登録し、表示・移動はでき、仮身取出は1を返しvlnkに書かずFUSENSEG(矩形・chsz・続き)をsizeまで書き、実身開・odsp_inf・onew_obj・仮身切断 (エラーパネルを出さない)・仮身操作メニューはEX_VOBJ、付箋操作の起動はVM_EXREQ、メニューは付箋操作だけ有効。固有データ65 BはEX_NOSPC、読めないFUSENSEGはEX_ADR』), 長度(『oreg_vob: vlnk=NULLで付箋を登録し、表示・移動はでき、仮身取出は1を返しvlnkに書かずFUSENSEG(矩形・chsz・続き)をsizeまで書き、実身開・odsp_inf・onew_obj・仮身切断 (エラーパネルを出さない)・仮身操作メニューはEX_VOBJ、付箋操作の起動はVM_EXREQ、メニューは付箋操作だけ有効。固有データ65 BはEX_NOSPC、読めないFUSENSEGはEX_ADR』), 甲)
