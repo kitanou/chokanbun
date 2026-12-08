@@ -578,8 +578,8 @@
 | `oget_sea` | `W oget_sea(W cnt, LINK *lnk)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_PAR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `ofnd_apg` | `W ofnd_apg(VLINK *vlnk, LINK *lnk, TC *dtype, W cnt)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_PAR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oexe_apg` | `W oexe_apg(W vid, W item)` | `omgr.mkn` | — | あり | `EX_NOEXS` `EX_PAR` `EX_VID` | —（日本語名の関数。要確認） |  |
-| `odet_fls` | `ERR odet_fls(TC *dev, W eject)` | `omgr.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） |  |
-| `ofdt_fls` | `ERR ofdt_fls(TC *dev, W eject)` | `omgr.mkn` | — | あり | `EX_ADR` `ER_BUSY` | —（日本語名の関数。要確認） |  |
+| `odet_fls` | `ERR odet_fls(TC *dev, W eject)` | `omgr.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
+| `ofdt_fls` | `ERR ofdt_fls(TC *dev, W eject)` | `omgr.mkn` | — | あり | `EX_ADR` `ER_BUSY` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oatt_fls` | `ERR oatt_fls(TC *dev, TC *name, LINK *lnk, W ronly)` | `omgr.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） |  |
 | `ofat_fls` | `ERR ofat_fls(TC *dev, TC *name, LINK *lnk, W ronly)` | `omgr.mkn` | — | あり | `EX_ADR` `ER_BUSY` | —（日本語名の関数。要確認） |  |
 | `odet_vob` | `W odet_vob(W vid, TC *dev)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
