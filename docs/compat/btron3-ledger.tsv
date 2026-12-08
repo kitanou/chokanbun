@@ -464,7 +464,7 @@ oend_req	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試
 oreq_prc	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。要求イベントの一部のため未確認	原文 3.8 oreq_prc
 orsp_prc	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。応答の一部のため未確認	原文 3.8 orsp_prc
 oput_dat	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。貼り込み先が無く EX_NOEXS だけのため未確認	原文 3.8 oput_dat
-oupd_fil	3.8	○	○	○	○	—	○	○	○	HASH（`make test` rc=0）	実試: 仮身 ID が登録されていれば 0・無ければ EX_VID、付箋の仮身 ID は EX_VOBJ (update の値によらない)、vid ≠ 0 では lnk を読まない (読めない番地でも 0)、vid = 0 では lnk が読めれば 0・読めなければ EX_ADR、update < 0 でも同じ結果。実行メニュー・小物メニューは oget_men のたびに実身から作り直すので、通知で作り直すものは無い (この判断で確認済とした)	原文 3.8 oupd_fil
+oupd_fil	3.8	○	○	○	○	—	○	○	○	606ea48（`make test` rc=0）	実試: 仮身 ID が登録されていれば 0・無ければ EX_VID、付箋の仮身 ID は EX_VOBJ (update の値によらない)、vid ≠ 0 では lnk を読まない (読めない番地でも 0)、vid = 0 では lnk が読めれば 0・読めなければ EX_ADR、update < 0 でも同じ結果。実行メニュー・小物メニューは oget_men のたびに実身から作り直すので、通知で作り直すものは無い (この判断で確認済とした)	原文 3.8 oupd_fil
 oset_tmf	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。小物入れの使い方のため未確認	原文 3.8 oset_tmf
 oget_men	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。メニューの項目が独自のため未確認	原文 3.8 oget_men
 oget_vmn	3.8	○	×	○	○	—	○	○	○	37212ac（`make test` rc=0）	実試: 既存の試験（実試 105 項目）。メニューの項目が独自のため未確認	原文 3.8 oget_vmn
