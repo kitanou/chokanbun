@@ -74,7 +74,7 @@
 | 1.3 | プロセス／タスク同期通信管理 | kernel/taskcomm.html | `kernel/proc/sync.mkn`、`kernel/proc/sync2.mkn`、`user/btron/sync.mkn`（漢令 96〜111・115〜117） | **適合確認済**（19 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.4 | グローバル名管理 | kernel/gname.html | `kernel/proc/gname.mkn`、`user/btron/gname.mkn` | **適合確認済**（3 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.5 | メモリ管理（概要、定数、システムコール、ライブラリ） | kernel/memory.html | 頁池・MMU、`user/btron/mem.mkn`（漢令 120〜122） | **適合確認済**（19 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
-| 1.6 | ファイル管理（構成、構造、アクセス制御、操作、詳細情報、システムコール） | kernel/file.html | `kernel/vfs/`、篇藏設計 | **適合確認済**（41 関数中 37。残りは未試験の誤りと、写像中の ER_BUSY が原文より広いこと。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
+| 1.6 | ファイル管理（構成、構造、アクセス制御、操作、詳細情報、システムコール） | kernel/file.html | `kernel/vfs/`、篇藏設計 | **適合確認済**（41 関数中 37。残りの 4 関数〈wri_rec・ins_rec・del_rec・trc_rec〉は、写像中の ER_BUSY が原文より広いこと。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.7 | イベント管理（イベント、キーボード、ポインティングデバイス） | kernel/event.html | `kernel/proc/evt.mkn`、`user/btron/evt.mkn`（漢令 192〜211） | **適合確認済**（20 関数すべて。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.8 | デバイス管理 | kernel/device.html | `kernel/proc/dev.mkn`、`user/btron/dev.mkn`（漢令 212〜220） | **適合確認済**（9 関数中 8。`sus_dev` は電源管理が無く未確認。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
 | 1.9 | 時計管理 | kernel/clk.html | `user/btron/clk.mkn`（漢令 176〜178、PL031 RTC） | **適合確認済**（4 関数。[台帳](btron3-ledger.md)、[詳細](btron3-os.md)） |
