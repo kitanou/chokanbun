@@ -633,7 +633,7 @@
 | `so_gethostbyaddr` | `ERR so_gethostbyaddr (B *addr, W type, W len, HOSTENT *hp, B *buf)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_HOSTUNREACH` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getpeername` | `ERR so_getpeername (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getsockname` | `ERR so_getsockname (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `so_getsockopt` | `ERR so_getsockopt (W s, W level, W optnam, B *optval, W *optlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_NOPROTOOPT` | `EX_PAR` `EX_FAULT` |  |
+| `so_getsockopt` | `ERR so_getsockopt (W s, W level, W optnam, B *optval, W *optlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_NOPROTOOPT` | `EX_PAR` `EX_FAULT` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_ioctl` | `WERR so_ioctl (W s, W request, W arg)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` |  |  |
 | `so_listen` | `ERR so_listen (W s, W backlog)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_read` | `WERR so_read (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -648,7 +648,7 @@
 | `so_shutdown` | `ERR so_shutdown (W s, W how)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PAR` `EX_BADF` | `EX_NOBUFS` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_socket` | `WERR so_socket (W domain, W type, W protocol)` | `tcpip.mkn` | ○ | あり | `EX_NOBUFS` `EX_PROTONOSUPPORT` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_sethostname` | `ERR so_sethostname (B *name, W nlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `so_setsockopt` | — | `tcpip.mkn` | — | あり | — |  |  |
+| `so_setsockopt` | — | `tcpip.mkn` | — | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_gethostname` | — | `tcpip.mkn` | — | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.11 印刷マネージャ（9 関数）
