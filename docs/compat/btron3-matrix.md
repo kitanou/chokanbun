@@ -634,7 +634,7 @@
 | `so_getpeername` | `ERR so_getpeername (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_getsockname` | `ERR so_getsockname (W s, SOCKADDR *nam, W *namlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_getsockopt` | `ERR so_getsockopt (W s, W level, W optnam, B *optval, W *optlen)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_FAULT` `EX_NOPROTOOPT` | `EX_PAR` `EX_FAULT` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `so_ioctl` | `WERR so_ioctl (W s, W request, W arg)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` |  |  |
+| `so_ioctl` | `WERR so_ioctl (W s, W request, W arg)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_listen` | `ERR so_listen (W s, W backlog)` | `tcpip.mkn` | ○ | あり | `EX_PAR` `EX_BADF` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `so_read` | `WERR so_read (W s, B *buf, W len)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `so_recv` | `WERR so_recv (W s, B *buf, W len, W flags)` | `tcpip.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | `EX_ADR` `EX_PAR` `EX_BADF` `EX_WOULDBLOCK` `EX_TIMEDOUT` `EX_CONNABORTED` `EX_OPNOTSUP` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |

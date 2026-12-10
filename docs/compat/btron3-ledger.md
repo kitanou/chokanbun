@@ -384,7 +384,7 @@
 | `so_recvmsg` | 3.10 | ○ | △ | ○ | ○ | — | ○ | ○ | ○ | 差を認めて確認済 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_recvmsg。【差を認めた】(c) 網: 網の装置と TCP/IP が無く、同じプロセスの中のループバック（127.x）だけ。遠隔は EX_HOSTUNREACH、SOCK_RAW・ICMP は無く、connect は待たない（2026-12-10、#42 で利用者が差として認めると決めた） |
 | `so_select` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。待たない・時間切れが無い・efdsのため未確認 | 原文 3.10 so_select |
 | `so_fcntl` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。O_NDELAY が効かないのため未確認 | 原文 3.10 so_fcntl |
-| `so_ioctl` | 3.10 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SIOCATMARK が常に 0のため未確認 | 原文 3.10 so_ioctl |
+| `so_ioctl` | 3.10 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | 8f0fa48（`make test` rc=0） | 描試: FIONREAD（ストリームは受信データの量、データグラムは次のデータグラムの長さ）・SIOCATMARK は帯域外データの印に着くと 1、それ以外は 0（MSG_OOB の送信の後、普通の受信が印の手前で止まり 1 になり、SO_OOBINLINE で印を越えて読むと 0）・知らない要求は EX_PAR・番地不正は EX_ADR（描試二十八）。【判断】帯域外データは BSD と同じく最後の 1 バイト。受信側は 1 つだけ覚える | 原文 3.10 so_ioctl |
 | `so_getsockopt` | 3.10 | ○ | △ | ○ | ○ | — | ○ | ○ | ○ | 差を認めて確認済 | 1b986d8（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SO_REUSEADDR・SO_SNDBUF・SO_RCVBUF・SO_TYPE・SO_ERROR・TCP_NODELAY・TCP_MAXSEG に加え、SO_DEBUG・SO_DONTROUTE・SO_BROADCAST・SO_OOBINLINE は設定した値を返し、SO_LINGER は 8 バイト（短いと EX_FAULT）、IP_OPTIONS は 40 バイトまで（超えると EX_FAULT、長さ 0 で消す）、短い optlen は EX_FAULT、SO_KEEPALIVE（未サポート）と知らないオプション・レベルは EX_NOPROTOOPT | 原文 3.10 so_getsockopt。【差を認めた】(c) 網: 網が無いので、オプションは覚えて返すだけで、送受信の動きを変えない（2026-12-10、#42 で利用者が差として認めると決めた）。【判断】SOL_SOCKET の「トグル」は optval の値をそのまま覚える（0 で切、0 以外で入） |
 | `so_setsockopt` | 3.10 | ○ | △ | ○ | ○ | — | ○ | ○ | ○ | 差を認めて確認済 | 1b986d8（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。SO_REUSEADDR・SO_SNDBUF・SO_RCVBUF・SO_TYPE・SO_ERROR・TCP_NODELAY・TCP_MAXSEG に加え、SO_DEBUG・SO_DONTROUTE・SO_BROADCAST・SO_OOBINLINE は設定した値を返し、SO_LINGER は 8 バイト（短いと EX_FAULT）、IP_OPTIONS は 40 バイトまで（超えると EX_FAULT、長さ 0 で消す）、短い optlen は EX_FAULT、SO_KEEPALIVE（未サポート）と知らないオプション・レベルは EX_NOPROTOOPT | 原文 3.10 so_setsockopt。【差を認めた】(c) 網: 網が無いので、オプションは覚えて返すだけで、送受信の動きを変えない（2026-12-10、#42 で利用者が差として認めると決めた）。【判断】SOL_SOCKET の「トグル」は optval の値をそのまま覚える（0 で切、0 以外で入） |
 | `so_getsockname` | 3.10 | ○ | △ | ○ | ○ | — | ○ | ○ | ○ | 差を認めて確認済 | d8fbea3（`make test` rc=0） | 描試: ループバックでの試験（描試二十八）。LAN が無いのため未確認 | 原文 3.10 so_getsockname。【差を認めた】(c) 網: 網の装置と TCP/IP が無く、同じプロセスの中のループバック（127.x）だけ。遠隔は EX_HOSTUNREACH、SOCK_RAW・ICMP は無く、connect は待たない（2026-12-10、#42 で利用者が差として認めると決めた） |
@@ -505,7 +505,7 @@
 | `apnl_men` | 3.8 | ○ | △ | ○ | ○ | — | ○ | ○ | ○ | 差を認めて確認済 | 37212ac（`make test` rc=0） | 実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認 | 原文 3.8 apnl_men。【差を認めた】(d) 見た目は実装依存: パネルの見た目（2026-12-10、#42 で利用者が差として認めると決めた） |
 | `achg_bgc` | 3.8 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | af74de7（`make test` rc=0） | 実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い | 原文 3.8 achg_bgc |
 
-**適合確認済: 353 関数**（台帳にある 495 関数のうち）。
+**適合確認済: 354 関数**（台帳にある 495 関数のうち）。
 
-**差を認めて確認済: 60 関数**。残り（× のあるもの）: 82 関数。
+**差を認めて確認済: 60 関数**。残り（× のあるもの）: 81 関数。
 

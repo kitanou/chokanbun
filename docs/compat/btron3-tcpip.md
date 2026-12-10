@@ -53,3 +53,11 @@
 - `so_getsockopt`・`so_setsockopt` に `SO_DEBUG`・`SO_DONTROUTE`・`SO_BROADCAST`・`SO_OOBINLINE`（値を覚えて返す）、`SO_LINGER`（8 B）、`IP_OPTIONS`（40 B まで）を足した。
 - 短い optlen は、原文の一覧に無い `EX_PAR` でなく `EX_FAULT`（不正なオプション指定）にした。
 - 網が無いので、オプションは送受信の動きを変えない。この差は台帳で認めた（△）。
+
+## 帯域外データ（2026-12-10、#42）
+
+- ストリームの `MSG_OOB` の送信は、最後の 1 バイトを帯域外データにする（BSD と同じ）。以前は原文の `so_send` のエラーに無い `EX_OPNOTSUPP` を返していた。
+- 受け手は印の位置を覚え、普通の受信は印の手前で止まる。印に着くと `so_ioctl` の `SIOCATMARK` が 1 を返す（以前は常に 0）。
+- `MSG_OOB` の受信は覚えた 1 バイトを返し、無ければ `EX_WOULDBLOCK`。`SO_OOBINLINE` なら帯域外の 1 バイトも印の位置に入る。
+- データグラムには帯域外データが無いので、送信の `MSG_OOB` は普通に送り、受信の `MSG_OOB` は `EX_OPNOTSUPP`。
+- `so_ioctl` を確認済みにした（3.10 は 11 関数）。
