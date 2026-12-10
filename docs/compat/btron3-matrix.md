@@ -246,7 +246,7 @@
 | `gfin_dsp` | `ERR gfin_dsp ( )` | `dp.mkn` | ○ | なし | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gcls_env` | `ERR gcls_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gopn_dev` | `GID gopn_dev ( TC *dev, B *par )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_LIMIT` `EG_NOEXS` `EG_NOSPC` | `EG_DEV` | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `gopn_mem` | `GID gopn_mem ( TC *dev, BMP *bmap, B *par )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_LIMIT` `EG_NOEXS` `EG_NOSPC` `EG_PAR` | `EG_DEV` `EG_NOSPC` |  |
+| `gopn_mem` | `GID gopn_mem ( TC *dev, BMP *bmap, B *par )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_DEV` `EG_LIMIT` `EG_NOEXS` `EG_NOSPC` `EG_PAR` | `EG_DEV` `EG_NOSPC` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `gnew_env` | `GID gnew_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` `EG_LIMIT` `EG_NOSPC` | `EG_NOSPC` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gini_env` | `ERR gini_env ( GID gid )` | `dp.mkn` | ○ | あり | `EG_GID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `gget_spc` | `ERR gget_spc ( TC *dev, DEVSPEC *buf )` | `dp.mkn` | ○ | あり | `EG_ADR` `EG_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |

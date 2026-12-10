@@ -182,18 +182,18 @@
 | `gfin_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 0 を返す（描試六十一） | 原文 2.3 gfin_dsp（エラーは発生しない） |
 | `gcls_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 削除後の EG_GID・別の行程からは EG_GID（描試六十一） | 原文 2.3 gcls_env |
 | `gopn_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: SCREEN の環境・既定値・登録されていない装置は EG_NOEXS・par は EG_NOSPT・番地不正は EG_ADR・描画環境が満ちると EG_LIMIT（描試六十一） | 原文 2.3 gopn_dev。装置は SCREEN だけ（実装の選択）。画面の塊は核が持つので EG_NOSPC は起きない |
-| `gopn_mem` | 2.3 | × | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | c908ae3（`make test` rc=0） | 描試: 一般の環境・EG_PAR・EG_ADR・EG_LIMIT・プレーン数とピクセルビット数の EG_NOSPT | **基準 1 が ×**: 装置を指定したメモリ描画環境と CSPEC（par）が未対応（EG_NOEXS・EG_NOSPT）。プレーンは 1 つだけ |
+| `gopn_mem` | 2.3 | △ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 差を認めて確認済 | b9d0b54（`make test` rc=0） | 描試: 一般の環境・EG_PAR・EG_ADR・EG_LIMIT・境界ビット数の EG_NOSPT。dev（SCREEN）に対するメモリ描画環境（種類 1、形式が違えば EG_DEV、知らない名前は EG_NOEXS、読めない dev は EG_ADR）。par（CSPEC）付きの汎用メモリ描画環境（RGB 5:6:5・カラーマップ・CMY・白黒で絶対 RGB の描画がいちばん近い色になる）。CSPEC の不正（予約ビット・カラー方式・要素数・colmap・成分）は EG_PAR、読めない番地は EG_ADR（描試六十五） | 原文 2.3 gopn_mem。【差を認めた】(d) 原文があいまい: プレーンが 2 つ以上のビットマップで、ピクセル値のどのビットがどのプレーンに入るかは図 19（画像）にしか無く、本文から決まらない。そのため作らずに EG_NOSPT を返す（EG_NOSPT は原文のエラーの表に無い）（2026-12-10、#42 で利用者が差として認めると決めた） |
 | `gnew_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: ビットマップの共有・線マスクの複製・前の持ち主の値が残らない・EG_GID・描画環境が満ちると EG_LIMIT（描試六十一） | 原文 2.3 gnew_env。メモリを取らないので EG_NOSPC は起きない |
 | `gini_env` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 作った直後の状態に戻りビットマップは残る・EG_GID | 原文 2.3 gini_env |
 | `gget_spc` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: SCREEN の仕様・EG_NOEXS・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_spc |
-| `gget_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 装置 0 と名前・一般 2・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_dev（メモリ描画環境 1 は作れないので返らない） |
-| `gget_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 装置 0・一般は EG_DEV・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_dsp |
-| `gget_csp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: SCREEN の CSPEC・一般は EG_DEV・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_csp |
-| `gset_bcs` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 設定・NULL で未定義・メモリは EG_ENV・EG_ADR・EG_GID・設定した情報が gsav_bmp・grst_bmp の G_CVCOLOR に効く（白黒・カラーマップ）（描試六十四） | 原文 2.3 gset_bcs |
+| `gget_dev` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: 装置 0 と名前・一般 2・描試四十八: EG_GID・EG_ADR。デバイスに対するメモリ描画環境は SCREEN と 1、カラー情報付きの汎用は 2（描試六十五） | 原文 2.3 gget_dev（メモリ描画環境 1 は作れないので返らない） |
+| `gget_dsp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: 装置 0・一般は EG_DEV・描試四十八: EG_GID・EG_ADR。デバイスに対するメモリ描画環境はデバイス情報を返し、汎用は EG_DEV（描試六十五） | 原文 2.3 gget_dsp |
+| `gget_csp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: SCREEN の CSPEC・一般は EG_DEV・描試四十八: EG_GID・EG_ADR。デバイスに対するメモリ描画環境は 1、カラー情報付きの汎用は CSPEC を返して 2（colmap は NULL）、gnew_env の複製も同じ（描試六十五） | 原文 2.3 gget_csp |
+| `gset_bcs` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: 設定・NULL で未定義・メモリは EG_ENV・EG_ADR・EG_GID・設定した情報が gsav_bmp・grst_bmp の G_CVCOLOR に効く（白黒・カラーマップ）（描試六十四）。カラー情報付きの汎用メモリ描画環境には設定できる（描試六十五） | 原文 2.3 gset_bcs |
 | `gget_bcs` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 取り出し・未定義は EG_ENV・EG_GID・呼び手の colmap へカラーマップの要素を写す（描試六十四） | 原文 2.3 gget_bcs |
-| `gset_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: カラーマップの無い環境は EG_ENV・EG_GID | 原文 2.3 gset_col（この実装の環境はすべて直接色でカラーマップが無い） |
-| `gget_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: ピクセル値から色・個数・EG_PAR・EG_ADR・EG_GID・メモリは EG_ENV | 原文 2.3 gget_col |
-| `gcnv_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 直接色の変換と近似度 0・一般は EG_ENV・EG_GID・装置の環境の番地不正は EG_ADR（描試六十一） | 原文 2.3 gcnv_col。直接色の環境なので色の 24〜27 ビットは使わない |
+| `gset_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: カラーマップの無い環境は EG_ENV・EG_GID。カラーマップ方式の CSPEC 付きでは colmap を書き換え、要素数以上は EG_PAR、直接方式は EG_ENV（描試六十五） | 原文 2.3 gset_col（この実装の環境はすべて直接色でカラーマップが無い） |
+| `gget_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: ピクセル値から色・個数・EG_PAR・EG_ADR・EG_GID・メモリは EG_ENV。カラー情報付きの汎用メモリ描画環境では CSPEC で直した値（5:6:5・CMY）、カラーマップ方式は colmap の値（描試六十五） | 原文 2.3 gget_col |
+| `gcnv_col` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: 直接色の変換と近似度 0・一般は EG_ENV・EG_GID・装置の環境の番地不正は EG_ADR（描試六十一）。カラー情報付きの汎用メモリ描画環境では CSPEC でいちばん近い色のピクセル値（RGB 5:6:5 の青は 0x1F）（描試六十五） | 原文 2.3 gcnv_col。直接色の環境なので色の 24〜27 ビットは使わない |
 | `gset_msk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 設定と読み戻し・EG_GID | 原文 2.3 gset_msk |
 | `gget_msk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 取り出し・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_msk |
 | `gget_clp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 66f07d8（`make test` rc=0） | 描試: 未定義は 0・a_size・足りる領域へ写して hp を直す・足りなければ 0・EG_GID・EG_ADR | 原文 2.3 gget_clp |
@@ -238,7 +238,7 @@
 | `gdra_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 開・閉・EG_PAR・EG_LIMIT・EG_ADR・EG_GID・線種 LN_DASH〜LN_LDASH・LN_MASK（描試五十） | 原文 2.4 gdra_spl。点の数の上限 60（超えると EG_LIMIT）は実装の選択 |
 | `gfil_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 内部の塗り・EG_ADR・中間調の標準パターン・spat のマスクのビットマップ・mpat（描試四十九）・ipat と mpat の形式変換（描試五十二）・点 0 は EG_PAR・61 は EG_LIMIT（描試六十一） | 原文 2.4 gfil_spl。点の数の上限 60 は実装の選択 |
 | `gpic_spl` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | ce059af（`make test` rc=0） | 描試: 曲線・閉じた内部・EG_ADR | 原文 2.4 gpic_spl（誤りは EG_ADR だけで、点の数の上限を超えたときは 0） |
-| `gcop_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八）・G_CVCOLOR（描試六十四） | 原文 2.4 gcop_bmp と 2.2 の G_CVCOLOR。色変換は片方が装置で、その装置の色変換用カラー情報があるとき（解釈）。メモリを取らないので EG_LIMIT・EG_NOSPC は起きない |
+| `gcop_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | b9d0b54（`make test` rc=0） | 描試: 別環境・XOR・重なり・EG_FORM・EG_ADR・EG_PAR・G_CVFORM・拡大縮小・mask（GRGN）（描試五十八）・G_CVCOLOR（描試六十四）。G_CVCOLOR は両方の描画環境のカラー情報で変換する（RGB 5:6:5 から SCREEN のメモリ描画環境へ赤が赤のまま）（描試六十五） | 原文 2.4 gcop_bmp と 2.2 の G_CVCOLOR。色変換は片方が装置で、その装置の色変換用カラー情報があるとき（解釈）。メモリを取らないので EG_LIMIT・EG_NOSPC は起きない |
 | `gsav_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 356cded（`make test` rc=0） | 描試: 保存と復元・EG_GID・EG_ADR・EG_PAR・拡大縮小と mask は gcop_bmp のとおり・G_CVCOLOR で装置の色を色変換用カラー情報の色へ（描試六十四） | 原文 2.4 gsav_bmp |
 | `grst_bmp` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 6f20d35（`make test` rc=0） | 描試: 復元・EG_ADR・拡大縮小と mask は gcop_bmp のとおり・形式違いで EG_FORM、G_CVFORM で写す・描画環境が満ちて一時の環境が開けないと EG_LIMIT、閉じれば戻る（描試復誤） | 原文 2.4 grst_bmp。一時の環境で gcop_bmp に任せるので、EG_ENV（色変換用カラー情報の食い違い）は gcop_bmp と同じく起きない。一時の環境はメモリを取らないので EG_NOSPC も起きない |
 | `grst_mbm` | 2.4 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | 6f20d35（`make test` rc=0） | 描試: マスク NULL の復元・1 ビットのマスクの 1 の画素だけ回復（描試五十八）・形式違いで EG_FORM、G_CVFORM で写す・描画環境が満ちると EG_LIMIT（描試復誤） | 原文 2.4 grst_mbm。grst_bmp と同じ道筋なので EG_ENV・EG_NOSPC は起きない |
@@ -507,5 +507,5 @@
 
 **適合確認済: 355 関数**（台帳にある 495 関数のうち）。
 
-**差を認めて確認済: 65 関数**。残り（× のあるもの）: 75 関数。
+**差を認めて確認済: 66 関数**。残り（× のあるもの）: 74 関数。
 
