@@ -431,7 +431,7 @@
 | `mget_itm` | `W mget_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `mset_itm` | `ERR mset_itm(W mid, W pnum, MENUITEM *item)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_MID` `EX_PAR` `EX_DNUM` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `mchg_atr` | `W mchg_atr(W mid, W selnum, UW mode)` | `menu.mkn` | ○ | あり | `EX_MID` `EX_PAR` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `mchg_dsp` | `W mchg_dsp(MENUDISP *attr, W posattr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` | `EX_DNUM` |  |
+| `mchg_dsp` | `W mchg_dsp(MENUDISP *attr, W posattr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `mcre_gmn` | `MNID mcre_gmn(GMENU *gm)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `mopn_gmn` | `MNID mopn_gmn(W dnum)` | `menu.mkn` | ○ | あり | `EX_DNUM` `EX_NOSPC` `EX_PAR` | `EX_DNUM` `EX_NOSPC` `EX_PAR` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `mdel_gmn` | `ERR mdel_gmn(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
