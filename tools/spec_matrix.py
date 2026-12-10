@@ -200,10 +200,18 @@ def confirmed(row):
     return all(x.strip() in ("○", "—") for x in row["基準"]) and any(x.strip() == "○" for x in row["基準"])
 
 
+def accepted(row):
+    """× が無く、△（原文との差を台帳に記して認めた。#42 で利用者が決めた扱い）が 1 つ以上あれば、差を認めて確認済。"""
+    return all(x.strip() in ("○", "—", "△") for x in row["基準"]) and any(x.strip() == "△" for x in row["基準"])
+
+
 def note_for(name, nt, lg):
     n = nt.get(name, "")
     if name in lg and confirmed(lg[name]):
         mark = "**適合確認済**（[台帳](btron3-ledger.md)）"
+        return mark + ("。" + n if n else "")
+    if name in lg and accepted(lg[name]):
+        mark = "**差を認めて確認済**（[台帳](btron3-ledger.md)）"
         return mark + ("。" + n if n else "")
     return n
 
@@ -213,16 +221,20 @@ def ledger_md():
     L = ["# BTRON3 適合確認の台帳（生成物）", "",
          "> 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42) Phase 5。`python3 tools/spec_matrix.py ledger -` で [btron3-ledger.tsv](btron3-ledger.tsv) から生成する。",
          "> 合否基準は [btron3-test-plan.md](btron3-test-plan.md) §3、独立性（基準 6）の判定規則は同 §3.1。基準 1〜8 がすべて ○ の関数だけを「適合確認済」とし、[btron3-matrix.md](btron3-matrix.md) の注記に出す。", "",
-         "記号: ○ 満たす、× 満たさない、— 対象が無い（規定が無い）。", "",
+         "記号: ○ 満たす、× 満たさない、— 対象が無い（規定が無い）、△ 原文との差を台帳（根拠の【差を認めた】）に記して認めた。", "",
+         "△ は、網・フォント・印刷などの大きな機能が無いこと、設計上の制約、原文が曖昧か見た目を実装に任せる所に限って使う（#42 で利用者が決めた扱い。仕分けは [btron3-remaining.md](btron3-remaining.md)）。△ を含み × の無い関数は「差を認めて確認済」とし、「適合確認済」とは分けて数える。", "",
          "| 関数 | 節 | " + " | ".join(f"{i + 1} {c}" for i, c in enumerate(CRITERIA)) + " | 状態 | 確認した版 | 試験 | 根拠 |",
          "|" + "---|" * (len(CRITERIA) + 6)]
     n = 0
+    m = 0
     for name, r in lg.items():
         ok = confirmed(r)
+        ac = accepted(r)
         n += ok
-        st = "適合確認済" if ok else "実装済・未検証"
+        m += ac
+        st = "適合確認済" if ok else ("差を認めて確認済" if ac else "実装済・未検証")
         L.append(f"| `{name}` | {r['節']} | " + " | ".join(x.strip() for x in r["基準"]) + f" | {st} | {r['版']} | {r['試験']} | {r['根拠']} |")
-    L += ["", f"**適合確認済: {n} 関数**（台帳にある {len(lg)} 関数のうち）。", ""]
+    L += ["", f"**適合確認済: {n} 関数**（台帳にある {len(lg)} 関数のうち）。", "", f"**差を認めて確認済: {m} 関数**。残り（× のあるもの）: {len(lg) - n - m} 関数。", ""]
     return "\n".join(L)
 
 
@@ -277,7 +289,7 @@ def matrix(work):
     L.append("- 本体に現れないエラー: 原文のエラーコードのうち、**その関数の本体に名前が直接現れないもの**。他の関数が返す場合や、そもそも未対応の場合がある（要確認）。第1章は核が返すので対象外。")
     L.append("- 3.8 は日本語名の関数で実装している。定義の直前の註に BTRON 名が書いてあるものを実装済みと数える（誤差があり得る）。対応は [design-object-model.md](design-object-model.md) と [btron3-conformance.md](btron3-conformance.md) の 3.8 の行を参照。")
     lg = ledger()
-    L.append(f"- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（{sum(1 for r in lg.values() if confirmed(r))} 関数）。")
+    L.append(f"- 状態は機械的な判定で、「適合確認済」は [btron3-ledger.md](btron3-ledger.md) で基準 1〜8 をすべて満たした関数だけに注記で付ける（{sum(1 for r in lg.values() if confirmed(r))} 関数）。原文との差を台帳に記して認めた関数は「差を認めて確認済」と分けて付ける（{sum(1 for r in lg.values() if accepted(r))} 関数）。")
     L.append("- 注記: [btron3-matrix-notes.tsv](btron3-matrix-notes.tsv) から入れる。「実装依存」は原文が実装に任せる画面デザイン（[btron3-phase3-gap.md](btron3-phase3-gap.md) の A）で、操作の意味は仕様どおり。注記だけ直すときは `python3 tools/spec_matrix.py renote docs/compat/btron3-matrix.md`。")
     L.append("")
     nt = notes()
