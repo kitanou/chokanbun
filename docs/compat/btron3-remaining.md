@@ -13,9 +13,9 @@
 | 分類 | 関数の数 | 内訳 |
 |---|---|---|
 | (a) | 14 | 2.3 `gcre_pat`（#281 で確認済）、3.8 の「細部のため」とだけ書いた 13 関数（要再監査） |
-| (b) | 60 | 3.3（25）、3.1（19）、3.8（9）、3.2（3）、2.3・2.4（3）、3.4（1） |
+| (b) | 58 | 3.3（25）、3.1（19）、3.8（9）、3.2（1）、2.3・2.4（3）、3.4（1） |
 | (c) | 49 | 3.10 の網（18）、2.5 のフォント（15）、1.6 の連続した本体（4）、3.11 の印刷（4）、データボックスの中身の形（5）、`oend_prc`・`sus_dev`・`iput_str` |
-| (d) | 18 | 見た目が実装依存とされる 3.8・3.1 の関数、`wend_dsp`・`def_exc`・`mchg_dsp`・`pdsp_tim`・`WA_STD` の座標 |
+| (d) | 20 | 見た目が実装依存とされる 3.8・3.1 の関数、`wend_dsp`・`def_exc`・`mchg_dsp`・`pdsp_tim`・`WA_STD` の座標 |
 
 ほかの 2 関数（1.6 `loc_rec`、3.1 `wsnd_evt`）は、開いている PR で確認済にする。(b) と (d) にまたがる `mchg_dsp` は (d) に数えた。
 
@@ -40,6 +40,7 @@
 | 1.10 `def_exc` | `ER_CTX` がどの文脈で起きるかを原文が定めない |
 | 3.2 `mchg_dsp` | `MENUDISP` の枠の属性は図 68（画像）。属性を描画に反映していない（(b) でもある） |
 | 3.4 `pdsp_tim` | `stat` のビットの意味が推定 |
+| 3.2 `mcre_men`・`mchg_atr` | 子項目は 127 までだが、原文は「実際に登録できる項目数は画面の大きさに依存する」とする。画面（240 ピクセル、1 行 12 ピクセル）に収まらない 32 項目を上限にしてよいか。`mcre_men` の attr・dnum（`MENUDISP`）は `mchg_dsp` と同じく (b) でもある |
 | 3.1 `wopn_wnd`・`wmov_wnd`・`wcnv_rec` | `WA_STD` の正規座標の解釈 |
 | 3.1 `wsta_dsp` | `RLIST` の形 |
 | 3.1 `wchg_wnd`・`wchg_ful`、3.8 `odsp_vob`・`odsp_vor`・`odsp_inf`・`aset_sel`・`adsp_sel`・`adsp_slt`・`apnl_men`・`oopn_obj` | 見た目が実装依存。見た目を期待値にしない形で確認済にしてよいか |
@@ -48,7 +49,7 @@
 
 - **3.3（25）**: 各 `ccre_*` の型ごとの差（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、`PARTDISP`）、`P_SBAR`（`cdel_pwd`・`cdsp_pwd`・`cfnd_par`・`cchg_pwd`）、`cdsp_par`、`cact_par`、`cset_val`、`cget_dat`・`cset_dat`（名前を写す）、`ccut_txt`・`cins_txt`、`cidl_par`、`cexe_par`。
 - **3.1（19）**: `wcls_wnd`（クロージングアニメーション）、`wmov_drg`・`wrsz_drg`・`wsta_drg`（ドラッグ中の枠、lock、`EX_DRAG`）、`wrsz_wnd`（最小サイズ）、`wscr_wnd`（`W_NOOVL`・`W_RDSET`・`W_VALID`）、`wget_evt`（非アクティブプロセス・`EV_MSG`・フロントエンドプロセス）、`wget_tit`・`wset_tit`（ピクトグラム）、`wget_sts`、`wset_bgp`・`wget_bgp`・`wera_wnd`（パターン）、`wchg_dsp`、`wget_bar`（スクロールバー）、`wget_dmn`・`wexe_dmn`（表示管理メニューの項目）、`wdef_fep`、`wopn_pwd`。
-- **3.2**: `mcre_men`（attr・dnum、32 項目を超える子項目）、`msel_men`（ロック状態、1 レベルのメニュー、キーマクロ）、`mchg_atr`（子項目 32〜127）。
+- **3.2**: `msel_men`（ロック状態、1 レベルのメニュー、キーマクロ）。
 - **3.4**: `pcre_pnl`（入力受付状態の横取り、枠の属性、dnum の項目、`ATR_TEXT`、PNID とウィンドウ ID）。
 - **2.3・2.4**: `gopn_mem`（装置を指定したメモリ描画環境、CSPEC、複数プレーン）、`gfil_gen`・`gscr_rec`（`EG_NOSPC`、隠れていた部分の塗り）。
 - **3.8**: `ochg_nam`（ウィンドウのタイトル、装置の仮身の名前、付箋）、`oget_men`・`oget_vmn`・`oexe_vmn`（メニューの項目、`VM_NEW`）、`otad_vob`（仮身リスト指定、`M_TADREQ`）、`oatt_vob`（論理デバイス名、エラーパネル）、`oput_dat`（貼り込み先）、`ocls_wnd`（照らし直した結果。`wcls_wnd` が呼ばない。wid < 0 で登録した仮身も消していたのは #282 で直した）、`ochg_rel`（照らし直した結果。index < 0 で切断状態ならデバイス接続パネルを出さず EX_VOBJ、パネルで既存の続柄を変えても他の仮身へ仮身要求イベントを送らない、パネルの取り消しが 0 でなく EX_PAR、エラーパネルが無い）。
