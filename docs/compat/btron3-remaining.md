@@ -12,8 +12,8 @@
 
 | 分類 | 関数の数 | 内訳 |
 |---|---|---|
-| (a) | 16 | 2.3 `gcre_pat`（#281 で確認済）、3.8 の「細部のため」とだけ書いた 15 関数（要再監査） |
-| (b) | 58 | 3.3（25）、3.1（19）、3.8（7）、3.2（3）、2.3・2.4（3）、3.4（1） |
+| (a) | 15 | 2.3 `gcre_pat`（#281 で確認済）、3.8 の「細部のため」とだけ書いた 14 関数（要再監査） |
+| (b) | 59 | 3.3（25）、3.1（19）、3.8（8）、3.2（3）、2.3・2.4（3）、3.4（1） |
 | (c) | 49 | 3.10 の網（18）、2.5 のフォント（15）、1.6 の連続した本体（4）、3.11 の印刷（4）、データボックスの中身の形（5）、`oend_prc`・`sus_dev`・`iput_str` |
 | (d) | 18 | 見た目が実装依存とされる 3.8・3.1 の関数、`wend_dsp`・`def_exc`・`mchg_dsp`・`pdsp_tim`・`WA_STD` の座標 |
 
@@ -51,12 +51,12 @@
 - **3.2**: `mcre_men`（attr・dnum、32 項目を超える子項目）、`msel_men`（ロック状態、1 レベルのメニュー、キーマクロ）、`mchg_atr`（子項目 32〜127）。
 - **3.4**: `pcre_pnl`（入力受付状態の横取り、枠の属性、dnum の項目、`ATR_TEXT`、PNID とウィンドウ ID）。
 - **2.3・2.4**: `gopn_mem`（装置を指定したメモリ描画環境、CSPEC、複数プレーン）、`gfil_gen`・`gscr_rec`（`EG_NOSPC`、隠れていた部分の塗り）。
-- **3.8**: `ochg_nam`（ウィンドウのタイトル、装置の仮身の名前、付箋）、`oget_men`・`oget_vmn`・`oexe_vmn`（メニューの項目、`VM_NEW`）、`otad_vob`（仮身リスト指定、`M_TADREQ`）、`oatt_vob`（論理デバイス名、エラーパネル）、`oput_dat`（貼り込み先）。
+- **3.8**: `ochg_nam`（ウィンドウのタイトル、装置の仮身の名前、付箋）、`oget_men`・`oget_vmn`・`oexe_vmn`（メニューの項目、`VM_NEW`）、`otad_vob`（仮身リスト指定、`M_TADREQ`）、`oatt_vob`（論理デバイス名、エラーパネル）、`oput_dat`（貼り込み先）、`ocls_wnd`（照らし直した結果。`wcls_wnd` が呼ばない。wid < 0 で登録した仮身は自動では消さない、と原文はするが消している）。
 
 ## (a) 試験か台帳の見直しで済む見込みのもの
 
 - 2.3 `gcre_pat`: `EG_NOSPC`（確保の失敗）の試験が無いだけだった。ローカル塊域を埋める試験を足して確認済にした。
-- 3.8 の要再監査: `oreg_vob`・`b_odup_vob`・`ocls_wnd`・`odra_vob`・`odra_vor`・`ofnd_vob`・`orsz_vob`・`ochg_rel`・`onew_obj`・`osta_prc`・`oreq_prc`・`orsp_prc`・`oexe_apg`・`oprc_dev`・`ofmt_vob`。台帳の理由が「〜の細部のため」だけで、原文と照らした差が書かれていない。照らし直して、(a) か (b) に分ける。
+- 3.8 の要再監査: `oreg_vob`・`b_odup_vob`・`odra_vob`・`odra_vor`・`ofnd_vob`・`orsz_vob`・`ochg_rel`・`onew_obj`・`osta_prc`・`oreq_prc`・`orsp_prc`・`oexe_apg`・`oprc_dev`・`ofmt_vob`。台帳の理由が「〜の細部のため」だけで、原文と照らした差が書かれていない。照らし直して、(a) か (b) に分ける。
 
 ## 開いている PR
 
