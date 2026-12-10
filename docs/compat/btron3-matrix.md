@@ -387,7 +387,7 @@
 | `wugt_evt` | `ERR wugt_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wpas_evt` | `ERR wpas_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wswi_wnd` | `ERR wswi_wnd(W wid, WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` `EX_WND` | `EX_WID` | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `wsnd_evt` | `W wsnd_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` `EX_WND` | `EX_WND` |  |
+| `wsnd_evt` | `W wsnd_evt(WEVENT *evt)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` `EX_WND` | `EX_WND` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wrsp_evt` | `ERR wrsp_evt(WEVENT *evt, W nak)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wwai_rsp` | `W wwai_rsp(WEVENT *evt, W cmd, UW tmout)` | `wnd.mkn` | ○ | あり | `EX_ADR` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `wreq_dsp` | `ERR wreq_dsp(W wid)` | `wnd.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
