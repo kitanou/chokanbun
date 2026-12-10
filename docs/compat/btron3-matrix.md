@@ -423,7 +423,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `mcre_men` | `MNID mcre_men(W nitem, MENUITEM *item, MENUDISP *attr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` |  |  |
+| `mcre_men` | `MNID mcre_men(W nitem, MENUITEM *item, MENUDISP *attr)` | `menu.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `mopn_men` | `MNID mopn_men(W dnum)` | `menu.mkn` | ○ | あり | `EX_DNUM` `EX_NOSPC` `EX_PAR` | `EX_NOSPC` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `mdel_men` | `ERR mdel_men(W mid)` | `menu.mkn` | ○ | あり | `EX_MID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `msel_men` | `W msel_men(W mid, PNT pos)` | `menu.mkn` | ○ | あり | `EX_MID` |  |  |

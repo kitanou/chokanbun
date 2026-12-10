@@ -17,18 +17,18 @@
 - 3.10 `so_finish`（`ER_BUSY`）・`so_accept`（`O_NDELAY`）・`so_select`（待ち・時間切れ・efds）・`so_fcntl`（`O_NDELAY`）・`so_ioctl`（`SIOCATMARK`。帯域外データを足し、原文があいまいなので (d) で差を認めた）・`so_getsockopt`・`so_setsockopt`（オプション）。ループバックでも実装できる。
 - 3.8 `oend_prc`（update と付箋の固有データの更新、原文に無い `EX_VOBJ`）。
 - 3.1 `wmov_wnd`（全面モードから戻したときの大きさ）。
-- 3.2 `mcre_men`・`mchg_dsp`（`MENUDISP` の属性を描画に使わない）。`mchg_dsp` は背景・インジケータのパターンと文字色を足し、枠の属性（図 68）を (d) で差として認めた。
+- 3.2 `mcre_men`・`mchg_dsp`（`MENUDISP` の属性を描画に使わない）。`mchg_dsp` は背景・インジケータのパターンと文字色を足し、枠の属性（図 68）を (d) で差として認めた。`mcre_men` はメニューごとの表示属性・dnum（`TEXT_DATA`）・画面に合わせた切り詰め（19 項目）を足した。
 
 ## まとめ（決定のあと）
 
 | 分類 | 関数の数 | 状態 |
 |---|---|---|
-| 差を認めた（(c) 47・(d) 20） | 67 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp` は MENUDISP のパターンと文字色を足して (b) から移した |
+| 差を認めた（(c) 47・(d) 21） | 68 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp`・`mcre_men` は MENUDISP のパターンと文字色（`mcre_men` はさらに dnum と切り詰め）を足して (b) から移した |
 | (a) | 13 | 3.8 の「細部のため」とだけ書いた関数（要再監査）。`gcre_pat` は #281 で確認済 |
-| (b) | 58 | 3.3（25）、3.1（20）、3.8（10）、3.2（2）、3.4（1） |
+| (b) | 57 | 3.3（25）、3.1（20）、3.8（10）、3.2（1）、3.4（1） |
 | 開いている PR で確認済にする | 2 | 1.6 `loc_rec`（#277）、3.1 `wsnd_evt`（#278） |
 
-#42 を閉じるには、(a) と (b) の 71 関数を実装と試験で確認済にする必要がある。
+#42 を閉じるには、(a) と (b) の 70 関数を実装と試験で確認済にする必要がある。
 
 ## 決定の前の仕分け（記録）
 
