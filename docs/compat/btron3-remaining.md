@@ -14,7 +14,7 @@
 
 ただし、△ にしたのは、× の理由が (c) か (d) だけの関数に限った。(b) の不足も持つ関数は × のまま (b) に移した:
 
-- 3.10 `so_finish`（`ER_BUSY`）・`so_accept`（`O_NDELAY`）・`so_select`（待ち・時間切れ・efds）・`so_fcntl`（`O_NDELAY`）・`so_ioctl`（`SIOCATMARK`。帯域外データを足して確認済）・`so_getsockopt`・`so_setsockopt`（オプション）。ループバックでも実装できる。
+- 3.10 `so_finish`（`ER_BUSY`）・`so_accept`（`O_NDELAY`）・`so_select`（待ち・時間切れ・efds）・`so_fcntl`（`O_NDELAY`）・`so_ioctl`（`SIOCATMARK`。帯域外データを足し、原文があいまいなので (d) で差を認めた）・`so_getsockopt`・`so_setsockopt`（オプション）。ループバックでも実装できる。
 - 3.8 `oend_prc`（update と付箋の固有データの更新、原文に無い `EX_VOBJ`）。
 - 3.1 `wmov_wnd`（全面モードから戻したときの大きさ）。
 - 3.2 `mcre_men`・`mchg_dsp`（`MENUDISP` の属性を描画に使わない）。
@@ -23,7 +23,7 @@
 
 | 分類 | 関数の数 | 状態 |
 |---|---|---|
-| 差を認めた（(c) 47・(d) 17） | 64 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して (b) から移した |
+| 差を認めた（(c) 47・(d) 18） | 65 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して (b) から移した |
 | (a) | 13 | 3.8 の「細部のため」とだけ書いた関数（要再監査）。`gcre_pat` は #281 で確認済 |
 | (b) | 60 | 3.3（25）、3.1（20）、3.8（10）、3.2（3）、2.3（1）、3.4（1） |
 | 開いている PR で確認済にする | 2 | 1.6 `loc_rec`（#277）、3.1 `wsnd_evt`（#278） |
