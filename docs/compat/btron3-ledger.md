@@ -203,7 +203,7 @@
 | `gget_for` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 設定したリストの取り出し・NULL は EG_ADR・EG_GID | 原文 2.3 gget_for |
 | `gset_for` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 設定・NULL で消す・点の描画に効く・9 個は EG_PAR・EG_GID・不正な要素は EG_PAR | 原文 2.3 gset_for。要素の上限 8 は実装の選択 |
 | `gsiz_pat` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | af2c8ce（`make test` rc=0） | 描試: 大きさ（8 + hsize × vsize × 4）・ipat は EG_PAR・予約は EG_NOSPT・大きさ 0 は EG_PAR・EG_ADR・EG_GID | 原文 2.3 gsiz_pat。内部パターンイメージの形式は実装の選択（dpx.mkn） |
-| `gcre_pat` | 2.3 | ○ | ○ | × | ○ | ○ | ○ | ○ | ○ | 実装済・未検証 | af2c8ce（`make test` rc=0） | 描試: spat から作る（loc あり・NULL で確保）・作った ipat で塗る・違う形式の mpat は G_CVFORM が無ければ EG_FORM・ipat は EG_PAR・EG_ADR・EG_GID | **基準 3 が ×**: EG_NOSPC（確保の失敗）の試験が無い |
+| `gcre_pat` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | fac5045（`make test` rc=0） | 描試: spat から作る（loc あり・NULL で確保）・作った ipat で塗る・違う形式の mpat は G_CVFORM が無ければ EG_FORM・ipat は EG_PAR・EG_ADR・EG_GID・loc = NULL で確保できなければ EG_NOSPC（ローカル塊域を get_mbk で埋めて試す。描試五十二） | EG_NOSPC（確保の失敗）は、ローカル塊域を埋めて試験した |
 | `gset_lmk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | d422ec7（`make test` rc=0） | 描試: 設定・EG_PAR・EG_ADR・EG_GID・LN_MASK の線の描画に効く（描試五十） | 原文 2.3 gset_lmk と 2.2.4 の線マスクパターン |
 | `gget_lmk` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: 既定 1 バイト 0xFF・設定したバイト数・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_lmk |
 | `gget_bmp` | 2.3 | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | 適合確認済 | c908ae3（`make test` rc=0） | 描試: ビットマップの記述・描試四十八: EG_GID・EG_ADR | 原文 2.3 gget_bmp |
@@ -503,5 +503,5 @@
 | `apnl_men` | 3.8 | ○ | × | ○ | ○ | — | ○ | ○ | ○ | 実装済・未検証 | 37212ac（`make test` rc=0） | 実試: 既存の試験（実試 105 項目）。パネルの見た目のため未確認 | 原文 3.8 apnl_men |
 | `achg_bgc` | 3.8 | ○ | ○ | ○ | ○ | — | ○ | ○ | ○ | 適合確認済 | af74de7（`make test` rc=0） | 実試: 既存の試験（取り消しは 0・EX_ADR・選んだ色と mask 7・同じなら 0）。bgc ≧ 0 では「仮身背景色と同じ」で mask 0・color に bgc、bgc < 0 ではその選択肢が無い | 原文 3.8 achg_bgc |
 
-**適合確認済: 352 関数**（台帳にある 495 関数のうち）。
+**適合確認済: 353 関数**（台帳にある 495 関数のうち）。
 
