@@ -1087,10 +1087,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         fi
         DP_N="$(grep -ac '^描試 ' "$KLOG" 2>/dev/null)"
         DP_BAD="$(grep -a '^描試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${DP_N:-0}" -eq 313 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
+        if [ "${DP_N:-0}" -eq 314 ] && [ "${DP_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (汎用メモリ描画環境・描画環境のデータ・座標変換・点と長方形の描画・描画モードの ${DP_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/313、失敗=${DP_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 ディスプレイプリミティブ (項目=${DP_N:-0}/314、失敗=${DP_BAD:-?})"
             grep -a '^描試 ' "$KLOG" 2>/dev/null | sed 's/^/      /' | head -60
         fi
         MH_N="$(grep -ac '^信手試 ' "$KLOG" 2>/dev/null)"
@@ -1127,10 +1127,10 @@ if [ -f "$OUT/kernel.elf" ]; then
         # --- #42 1.6 B1: ファイル管理の接続とパス解決 ----------------------------------
         FL_N="$(grep -ac '^録試 ' "$KLOG" 2>/dev/null)"
         FL_BAD="$(grep -a '^録試 ' "$KLOG" 2>/dev/null | grep -vc '0x0000000000000001$')"
-        if [ "${FL_N:-0}" -eq 143 ] && [ "${FL_BAD:-1}" -eq 0 ]; then
+        if [ "${FL_N:-0}" -eq 145 ] && [ "${FL_BAD:-1}" -eq 0 ]; then
             pass "kernel qemu: BTRON3 互換層 ファイル管理 B1・B2 (接続・get_lnk・chg_wrk・作成・削除・開閉・状態の ${FL_N} 項目)"
         else
-            fail "kernel qemu: BTRON3 互換層 ファイル管理 B1 (項目=${FL_N:-0}/143、失敗=${FL_BAD:-?})"
+            fail "kernel qemu: BTRON3 互換層 ファイル管理 B1 (項目=${FL_N:-0}/145、失敗=${FL_BAD:-?})"
             grep -a '^録試 ' "$KLOG" 2>/dev/null | sed 's/^/      /'
         fi
         # --- #42 G6b: メッセージバッファとランデブポート (1.3) ------------------------
