@@ -60,7 +60,7 @@
 | 1.10 `def_exc` | `ER_CTX` がどの文脈で起きるかを原文が定めない |
 | 3.2 `mchg_dsp` | `MENUDISP` の枠の属性は図 68（画像）。属性を描画に反映していない（(b) でもある） |
 | 3.4 `pdsp_tim` | `stat` のビットの意味が推定 |
-| 3.2 `mcre_men`・`mchg_atr` | 子項目は 127 までだが、原文は「実際に登録できる項目数は画面の大きさに依存する」とする。画面（240 ピクセル、1 行 12 ピクセル）に収まらない 32 項目を上限にしてよいか。`mcre_men` の attr・dnum（`MENUDISP`）は `mchg_dsp` と同じく (b) でもある |
+| 3.2 `mcre_men`・`mchg_atr` | 子項目は 127 までだが、原文は「実際に登録できる項目数は画面の大きさに依存する」とする。画面（240 ピクセル、1 行 12 ピクセル）に表示できる 19 項目を上限にした（#292。以前は 32）。`mcre_men` の attr・dnum は #292 で足した |
 | 3.1 `wopn_wnd`・`wmov_wnd`・`wcnv_rec` | `WA_STD` の正規座標の解釈 |
 | 3.1 `wsta_dsp` | `RLIST` の形 |
 | 3.1 `wchg_wnd`・`wchg_ful`、3.8 `odsp_vob`・`odsp_vor`・`odsp_inf`・`aset_sel`・`adsp_sel`・`adsp_slt`・`apnl_men`・`oopn_obj` | 見た目が実装依存。見た目を期待値にしない形で確認済にしてよいか |
