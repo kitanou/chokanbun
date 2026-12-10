@@ -455,7 +455,7 @@
 | `ccre_sel` | `PAID ccre_sel(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_scr` | `PAID ccre_scr(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_vol` | `PAID ccre_vol(W wid, UW ty, RECT *r, W *val, W patnum, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `copn_par` | `PAID copn_par(W wid, W dnum, PNT *pos)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` `EX_NOSPC` `EX_PAR` `EX_WID` | `EX_NOSPC` `EX_PAR` |  |
+| `copn_par` | `PAID copn_par(W wid, W dnum, PNT *pos)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` `EX_NOSPC` `EX_PAR` `EX_WID` | `EX_NOSPC` `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cdel_par` | `ERR cdel_par(W pid, W opt)` | `parts.mkn` | ○ | あり | `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cdel_pwd` | `ERR cdel_pwd(W wid, W opt)` | `parts.mkn` | ○ | あり | `EX_WID` |  |  |
 | `cdsp_par` | `ERR cdsp_par(W pid, UW vis)` | `parts.mkn` | ○ | あり | `EX_PAR` `EX_PID` |  |  |
