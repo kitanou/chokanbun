@@ -1,0 +1,65 @@
+# BTRON3 適合確認の残り（#42 の仕分け）
+
+2026-12-10 時点の main（#276 まで）の台帳で、確認済でない **143 関数**を、確認済にするには何が要るかで 4 つに分ける。
+個々の理由は [台帳](btron3-ledger.md) にある。開いている PR（#277 `loc_rec`、#278 `wsnd_evt`、#279 `copn_par` の直し）の分は、それぞれの行に書いた。
+
+- **(a) 理由が古いか、試験が足りないだけ**: 実装はそのままで、試験を足すか台帳を見直せば確認済にできる見込み。
+- **(b) 実装の作業が要る**: 原文に定めがあり、実装が足りない。量は関数ごとに違う。
+- **(c) 方針を決めてもらう必要がある**: 設計の作り直しや大きな機能（網・印刷・フォントなど）が要るか、原文と違う扱いを「差として記して認める」かを決める。
+- **(d) 原文が曖昧か、図が読めていない**: 原文の中で食い違う、定めが無い、図が画像のまま。決めた解釈を【判断】として認めるかは (c) と同じ問い。
+
+## まとめ
+
+| 分類 | 関数の数 | 内訳 |
+|---|---|---|
+| (a) | 16 | 2.3 `gcre_pat`、3.8 の「細部のため」とだけ書いた 15 関数（要再監査） |
+| (b) | 58 | 3.3（25）、3.1（19）、3.8（7）、3.2（3）、2.3・2.4（3）、3.4（1） |
+| (c) | 49 | 3.10 の網（18）、2.5 のフォント（15）、1.6 の連続した本体（4）、3.11 の印刷（4）、データボックスの中身の形（5）、`oend_prc`・`sus_dev`・`iput_str` |
+| (d) | 18 | 見た目が実装依存とされる 3.8・3.1 の関数、`wend_dsp`・`def_exc`・`mchg_dsp`・`pdsp_tim`・`WA_STD` の座標 |
+
+ほかの 2 関数（1.6 `loc_rec`、3.1 `wsnd_evt`）は、開いている PR で確認済にする。(b) と (d) にまたがる `mchg_dsp` は (d) に数えた。
+
+## (c) 方針を決めてもらう必要があるもの
+
+| まとまり | 関数 | 必要なこと |
+|---|---|---|
+| 網が無い | 3.10 の 18 関数（`so_socket`・`so_bind`・`so_listen`・`so_connect`・`so_accept`・`so_recv`・`so_recvfrom`・`so_send`・`so_sendto`・`so_sendmsg`・`so_recvmsg`・`so_select`・`so_fcntl`・`so_ioctl`・`so_getsockopt`・`so_setsockopt`・`so_getsockname`・`so_finish`） | virtio-net と TCP/IP を実装するか、ループバックだけを差として認めるか。`so_select`・`so_connect` の待ちと時間切れ、`O_NDELAY` はループバックでも実装できる（(b)） |
+| フォント | 2.5 の 15 関数（`gset_chd`・`gget_chd`・`gset_fon`・`gget_fon`・`gset_scr`・`gget_chw`・`gget_chh`・`gget_stw`・`gget_sth`・`gget_str`・`gdra_chr`・`gdra_chp`・`gdra_str`・`gdra_stp`・`gcop_chr`） | 8×8 の ASCII しか無い。文字間隔・縦書き・大きさ・全角の字形・言語指定コードの切り替えには、フォントを入れる必要がある |
+| 連続した本体 | 1.6 `wri_rec`・`ins_rec`・`del_rec`・`trc_rec` | 写像中の `ER_BUSY` が原文より広い。ファイルの本体を 1 つの連続した領域に置く設計を変えるか、差として認めるか |
+| 印刷 | 3.11 `rprn_fil`・`rset_par`・`rout_fil`・`rpvw_fil` | レイアウタ・ドライバが無い |
+| データボックスの中身 | 3.3 `copn_par`、3.2 `mopn_men`・`mopn_gmn`、3.4 `popn_pnl`・`pact_err` | 原文は `PARTS_DATA`・`MENU_DATA`・`GMENU_DATA`・`PANEL_DATA` の中身の形を定めていない。「対応する `ccre_par`・`mcre_men`・`mcre_gmn`・`pcre_pnl` の定義と同じ形」と決めてよいか。決めれば、`mopn_*`・`popn_pnl`・`pact_err` は実装できる |
+| 登録簿 | 3.8 `oend_prc` | 固有データの 64 B の上限。登録簿の項の配置（1 項 192 B）を変える必要がある |
+| 電源管理 | 1.8 `sus_dev` | サスペンドの仕組みが無い（QEMU virt 上で何を「サスペンド」とするか） |
+| かな漢字変換 | 3.7 `iput_str` | 変換モードが無い |
+
+## (d) 原文が曖昧なもの
+
+| 関数 | 曖昧な所 |
+|---|---|
+| 3.1 `wend_dsp` | 解説は管理プロセスでないときを `EX_WPRC`、エラーの一覧は `EX_ADR` とする |
+| 1.10 `def_exc` | `ER_CTX` がどの文脈で起きるかを原文が定めない |
+| 3.2 `mchg_dsp` | `MENUDISP` の枠の属性は図 68（画像）。属性を描画に反映していない（(b) でもある） |
+| 3.4 `pdsp_tim` | `stat` のビットの意味が推定 |
+| 3.1 `wopn_wnd`・`wmov_wnd`・`wcnv_rec` | `WA_STD` の正規座標の解釈 |
+| 3.1 `wsta_dsp` | `RLIST` の形 |
+| 3.1 `wchg_wnd`・`wchg_ful`、3.8 `odsp_vob`・`odsp_vor`・`odsp_inf`・`aset_sel`・`adsp_sel`・`adsp_slt`・`apnl_men`・`oopn_obj` | 見た目が実装依存。見た目を期待値にしない形で確認済にしてよいか |
+
+## (b) 実装の作業が要るもの
+
+- **3.3（25）**: 各 `ccre_*` の型ごとの差（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、`PARTDISP`）、`P_SBAR`（`cdel_pwd`・`cdsp_pwd`・`cfnd_par`・`cchg_pwd`）、`cdsp_par`、`cact_par`、`cset_val`、`cget_dat`・`cset_dat`（名前を写す）、`ccut_txt`・`cins_txt`、`cidl_par`、`cexe_par`。
+- **3.1（19）**: `wcls_wnd`（クロージングアニメーション）、`wmov_drg`・`wrsz_drg`・`wsta_drg`（ドラッグ中の枠、lock、`EX_DRAG`）、`wrsz_wnd`（最小サイズ）、`wscr_wnd`（`W_NOOVL`・`W_RDSET`・`W_VALID`）、`wget_evt`（非アクティブプロセス・`EV_MSG`・フロントエンドプロセス）、`wget_tit`・`wset_tit`（ピクトグラム）、`wget_sts`、`wset_bgp`・`wget_bgp`・`wera_wnd`（パターン）、`wchg_dsp`、`wget_bar`（スクロールバー）、`wget_dmn`・`wexe_dmn`（表示管理メニューの項目）、`wdef_fep`、`wopn_pwd`。
+- **3.2**: `mcre_men`（attr・dnum、32 項目を超える子項目）、`msel_men`（ロック状態、1 レベルのメニュー、キーマクロ）、`mchg_atr`（子項目 32〜127）。
+- **3.4**: `pcre_pnl`（入力受付状態の横取り、枠の属性、dnum の項目、`ATR_TEXT`、PNID とウィンドウ ID）。
+- **2.3・2.4**: `gopn_mem`（装置を指定したメモリ描画環境、CSPEC、複数プレーン）、`gfil_gen`・`gscr_rec`（`EG_NOSPC`、隠れていた部分の塗り）。
+- **3.8**: `ochg_nam`（ウィンドウのタイトル、装置の仮身の名前、付箋）、`oget_men`・`oget_vmn`・`oexe_vmn`（メニューの項目、`VM_NEW`）、`otad_vob`（仮身リスト指定、`M_TADREQ`）、`oatt_vob`（論理デバイス名、エラーパネル）、`oput_dat`（貼り込み先）。
+
+## (a) 試験か台帳の見直しで済む見込みのもの
+
+- 2.3 `gcre_pat`: `EG_NOSPC`（確保の失敗）の試験が無いだけ。
+- 3.8 の要再監査: `oreg_vob`・`b_odup_vob`・`ocls_wnd`・`odra_vob`・`odra_vor`・`ofnd_vob`・`orsz_vob`・`ochg_rel`・`onew_obj`・`osta_prc`・`oreq_prc`・`orsp_prc`・`oexe_apg`・`oprc_dev`・`ofmt_vob`。台帳の理由が「〜の細部のため」だけで、原文と照らした差が書かれていない。照らし直して、(a) か (b) に分ける。
+
+## 開いている PR
+
+- #277: 1.6 `loc_rec` を確認済にする（待ちの順と `ER_MINTR`）。
+- #278: 3.1 `wsnd_evt` を確認済にする（受け箱の満杯、内部・パネルウィンドウ宛）。
+- #279: 3.3 `copn_par` の誤りコードとパネルへの登録を直す。データボックスの中身の形の問題で、確認済にはしない。
