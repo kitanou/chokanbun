@@ -23,11 +23,11 @@
 
 | 分類 | 関数の数 | 状態 |
 |---|---|---|
-| 差を認めた（(c) 59・(d) 30） | 89 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp`・`mcre_men` は MENUDISP のパターンと文字色（`mcre_men` はさらに dnum と切り詰め）を足して (b) から、`orsz_vob` は V_ADJUST 系・付箋・処理中の生成元を、`ofnd_vob` は名前を描いた所に合わせた位置コードを、`odra_vor` は odra_vob の直しを受けて、`oreq_prc`・`orsp_prc` は二つの行程の往復の試験を足して (a) から、`oend_prc` は処理中でない仮身・虚身・付箋の update を直して、`otad_vob` は r との交わりと仮身の状態の色を入れて (b) から、`oexe_vmn` は対応する関数の操作を足して (b) から (c) へ、`oget_men`・`oget_vmn` は不能の属性コードの値が原文に無いので (b) から (d) へ、`msel_men` はロック・1 レベル・キーマクロ・プレスを足して、`pcre_pnl` は PNID・横取り・項目の種類・dnum を足して (b) から (c) へ移した。`wmov_wnd`・`wrsz_wnd` は全面モードと範囲外を直し、管理プロセスの誤りの表と解説の食い違いを (d) として認めた。`wget_dmn`・`wexe_dmn` は表示管理メニューの項目と属性コードのビットの並びが原文の図（画像）にしか無いので (d) として認めた |
+| 差を認めた（(c) 59・(d) 31） | 90 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp`・`mcre_men` は MENUDISP のパターンと文字色（`mcre_men` はさらに dnum と切り詰め）を足して (b) から、`orsz_vob` は V_ADJUST 系・付箋・処理中の生成元を、`ofnd_vob` は名前を描いた所に合わせた位置コードを、`odra_vor` は odra_vob の直しを受けて、`oreq_prc`・`orsp_prc` は二つの行程の往復の試験を足して (a) から、`oend_prc` は処理中でない仮身・虚身・付箋の update を直して、`otad_vob` は r との交わりと仮身の状態の色を入れて (b) から、`oexe_vmn` は対応する関数の操作を足して (b) から (c) へ、`oget_men`・`oget_vmn` は不能の属性コードの値が原文に無いので (b) から (d) へ、`msel_men` はロック・1 レベル・キーマクロ・プレスを足して、`pcre_pnl` は PNID・横取り・項目の種類・dnum を足して (b) から (c) へ移した。`wmov_wnd`・`wrsz_wnd` は全面モードと範囲外を直し、管理プロセスの誤りの表と解説の食い違いを (d) として認めた。`wget_dmn`・`wexe_dmn` は表示管理メニューの項目と属性コードのビットの並びが原文の図（画像）にしか無いので (d) として認めた。`wopn_wnd` はスクロールバーを足して (b) から（ウィンドウの数が一杯なら EX_NOSPC、小さい外枠は最小に広げて、原文の誤りの表に無い EX_LIMIT・EX_PAR をやめた。差は前からの WA_STD の座標と管理プロセスの誤りの (d)） |
 | (a) | 0 | 3.8 の「細部のため」とだけ書いた関数（要再監査）。`gcre_pat` は #281、`onew_obj` は照らし直して確認済、`orsz_vob`・`ofnd_vob` は差を認めて確認済、`odra_vob` は照らし直して確認済、`odra_vor` は差を認めて確認済、`oreg_vob`・`b_odup_vob`・`osta_prc`・`oexe_apg`・`ofmt_vob`・`oprc_dev` は照らし直して確認済 |
-| (b) | 28 | 3.3（25）、3.1（3）。3.8 の `oput_dat` は処理中を EX_VOBJ にして、`oatt_vob` は装置を核に探させて、`ocls_wnd` はウィンドウマネージャから呼ばせて確認済 |
+| (b) | 25 | 3.3（25）。3.1 の `wchg_dsp`・`wget_bar` はスクロールバーを足して確認済。3.8 の `oput_dat` は処理中を EX_VOBJ にして、`oatt_vob` は装置を核に探させて、`ocls_wnd` はウィンドウマネージャから呼ばせて確認済 |
 
-#42 を閉じるには、(a) と (b) の 28 関数を実装と試験で確認済にする必要がある。
+#42 を閉じるには、(a) と (b) の 25 関数を実装と試験で確認済にする必要がある。
 
 ## 決定の前の仕分け（記録）
 
@@ -66,8 +66,8 @@
 
 ## (b) 実装の作業が要るもの
 
-- **3.3（25）**: 各 `ccre_*` の型ごとの差（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、`PARTDISP`）、`P_SBAR`（`cdel_pwd`・`cdsp_pwd`・`cfnd_par`・`cchg_pwd`）、`cdsp_par`、`cact_par`、`cset_val`、`cget_dat`・`cset_dat`（名前を写す）、`ccut_txt`・`cins_txt`、`cidl_par`、`cexe_par`。
-- **3.1（3）**: `wopn_wnd`・`wchg_dsp`・`wget_bar`（スクロールバー。3.3 の `P_SBAR` のボリュームとして作る）。`wopn_pwd` は EV_INACT の受信を待つようにして確認済、`wget_dmn`・`wexe_dmn` は (d) として差を認めて確認済にした。`wget_evt`（非アクティブプロセス・`EV_MSG`・フロントエンドプロセス）・`wdef_fep` は実装と試験で確認済、`wmov_wnd`・`wrsz_wnd` は (d) として差を認めて確認済にした。`wcls_wnd`・`wget_sts`・`wera_wnd`・`wget_tit`・`wset_tit` は実装と試験で確認済、`wsta_drg`・`wmov_drg`・`wrsz_drg`・`wscr_wnd`（管理プロセスの誤りの表と解説の食い違い。`wmov_drg`・`wrsz_drg` はドラッグ中に残すイベントの上限も (c)）は (d)、`wset_bgp`・`wget_bgp`（パターンの kind 0 だけ）は (c) として差を認めて確認済にした。`wopn_wnd` はスクロールバーが無いことを照らし直して (b) に戻した。
+- **3.3（25）**: 各 `ccre_*` の型ごとの差（実数の数値ボックス、シリアルボックスのフィールド数と Z/A フラグ、2 列のセレクタ、`P_NUMBER`、ピクトグラム、ボリュームのパターン、`P_DCLICK`・`P_PRESS`、`PARTDISP`）、パネルに属するパーツ（`cdel_pwd`・`cdsp_pwd`・`cfnd_par`・`cchg_pwd`。`P_SBAR` のボリュームを対象外にするのは済）、`cdsp_par`、`cact_par`、`cset_val`、`cget_dat`・`cset_dat`（名前を写す）、`ccut_txt`・`cins_txt`、`cidl_par`、`cexe_par`。
+- **3.1（0）**: `wopn_wnd`・`wchg_dsp`・`wget_bar` はスクロールバーを 3.3 の `P_SBAR` のボリュームとして作って、`wchg_dsp`・`wget_bar` は確認済、`wopn_wnd` は前からの (d)（WA_STD の座標・管理プロセスの誤り）で差を認めて確認済にした。`wopn_pwd` は EV_INACT の受信を待つようにして確認済、`wget_dmn`・`wexe_dmn` は (d) として差を認めて確認済にした。`wget_evt`（非アクティブプロセス・`EV_MSG`・フロントエンドプロセス）・`wdef_fep` は実装と試験で確認済、`wmov_wnd`・`wrsz_wnd` は (d) として差を認めて確認済にした。`wcls_wnd`・`wget_sts`・`wera_wnd`・`wget_tit`・`wset_tit` は実装と試験で確認済、`wsta_drg`・`wmov_drg`・`wrsz_drg`・`wscr_wnd`（管理プロセスの誤りの表と解説の食い違い。`wmov_drg`・`wrsz_drg` はドラッグ中に残すイベントの上限も (c)）は (d)、`wset_bgp`・`wget_bgp`（パターンの kind 0 だけ）は (c) として差を認めて確認済にした。`wopn_wnd` はスクロールバーが無いことを照らし直して (b) に戻した。
 - 2.3 `gopn_mem` は、装置を指定したメモリ描画環境と CSPEC を足し、複数プレーン（ビットの並びが図にしか無い）を (d) で差として認めた。2.4 `gfil_gen`・`gscr_rec` は、隠れていた部分の塗りを足し、`EG_NOSPC` が起きないことを記録して確認済にした。
 - **3.8**: `ochg_nam` はウィンドウのタイトル・デバイス仮身の名前・付箋・取り消しの 0・パネルを足して、`ochg_rel` は続柄名の変更・登録とパネルを足して、`onew_obj` は取り消しの 0・切断状態のデバイス接続パネル・エラーパネル・新版作成中パネルを足して確認済にした。`oget_men`・`oget_vmn`・`oexe_vmn`（メニューの項目、`VM_NEW`）、`otad_vob`（仮身リスト指定、`M_TADREQ`）、`oatt_vob`（論理デバイス名、エラーパネル）、`oput_dat`（貼り込み先）、`ocls_wnd`（照らし直した結果。`wcls_wnd` が呼ばない。wid < 0 で登録した仮身も消していたのは #282 で直した）。
 - 3.8 の照らし直しでは、2 関数とも実装の差が見つかった。残りの「細部のため」の関数も (b) である見込みが高い。
