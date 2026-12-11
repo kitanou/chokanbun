@@ -1,8 +1,8 @@
 註 BTRON3 OS 仕様編 第3章 3.4 パネルマネージャ (docs/compat/btron3-panel.md) の最小実装。要: btron/dp.mkn・btron/dpchr.mkn・btron/er.mkn・btron/evt.mkn・btron/wnd.mkn・btron/parts.mkn (PARTS_ITEM)・btron/menu.mkn (画面の退避を借りる)・btron/data.mkn (popn_pnl)・btron/clk.mkn (pdsp_tim の時刻)。
-註 実装するのは pcre_pnl・pdel_pnl・pget_gid・pact_pnl・pget_itm・pset_itm の 6 関数と、項目 NULL_ITEM・TEXT_ITEM (どちらも ACT_ITEM を重ねられる)・PARTS_ITEM。
-註 【選択の記録: PARTS_ITEM】ptr は PARTS (ccre_par の引数と同じ 32 B)。pcre_pnl がパネルの描画環境に属するパーツ (parts.mkn の所属 -gid) を作り、ID を記録の +96 に持つ。
-註   座標はパネルの描画環境の座標 (パネルの左上が原点、pget_gid と同じ)。ir は使わない。pget_itm はパーツ ID を返す。pdel_pnl はパーツも削除する。
-註   defsw より小さい番号の PARTS_ITEM は EX_PAR (原文)。パーツを作れなければパネルも消してそのエラー。pset_itm で PARTS_ITEM を変える・PARTS_ITEM へ変えるのは EX_PAR (選択)。
+註 実装するのは pcre_pnl・pdel_pnl・pget_gid・pact_pnl・pget_itm・pset_itm などと、項目 NULL・PTR・PICT・PAT・BMAP・TEXT (ATR_TEXT を含む)・PARTS (ACT_ITEM を重ねられる)。dnum の項目はデータマネージャ (data.mkn) から引く。
+註 【選択の記録: PARTS_ITEM】ptr は PARTS (ccre_par の引数と同じ 32 B)、dnum は PARTS_DATA (copn_par)。pcre_pnl がパネルの描画環境に属するパーツ (parts.mkn の所属 -gid) を作り、ID を記録の +96 に持つ。
+註   座標はパネルの描画環境の座標 (パネルの左上が原点、pget_gid と同じ)。定義の長方形の左上を ir の左上へ動かす (原文)。pget_itm はパーツ ID を返す。pdel_pnl はパーツも削除する。
+註   defsw より小さい番号の PARTS_ITEM は EX_PAR (原文)。パーツを作れなければパネルも消してそのエラー。pset_itm はパーツを削除して新しい定義で作り直す。既定スイッチは太枠。
 註 【選択の記録: ボックス入力】pact_pnl は入力状態のボックス (TB・XB・NB のパーツの PARTS_ITEM、記録の +224) が無ければ最小番号のボックスにする。
 註   キー (KEYDWN・AUTKEY) はそのボックスへ cexe_par で渡し、KEYUP は捨てる。ボックスがタブ・改行で終わると ev = EV_NULL・itemno = ボックスの項目番号で cexe_par の値を返す。
 註   タブは入力状態を次のボックスへ移し、改行は次の呼び出しで既定スイッチを動かす (ev = EV_NULL・itemno = -既定スイッチ・戻り 0)。ボックスの中の押下は入力状態をそこへ移して挿入位置を置く。
@@ -12,8 +12,8 @@
 註 記録: +0 使用中、+8 登録行程、+16 描画環境 (gid)、+24 PANEL の番地、+32/40/48/56 本体の絶対座標 (左・上・右・下、影を含まない、符号付き 8 B)、+64 項目数、+72 既定スイッチ、+88 前後の通し番号。
 註 【選択の記録: 構造体】原文の図 (PANEL・PNL_ITEM の欄の幅) は取得できていない。PANEL は 40 B: +0 oframe (4)・+4 iframe (4)・+8 bgpat (4)・+12 r (RECT 8 B)・+20 defsw (4)・+24 nitem (4)・+32 item (8)。
 註   PNL_ITEM は 32 B: +0 itype (4)・+4 info (4)・+8 ir (RECT 8 B)・+16 desc (4)・+20 dnum (4)・+24 ptr (8)。TEXT_ITEM の ptr は TC の文字列 (NUL 終わり、64 字まで)。
-註 【選択の記録: 形状】本体は黒の 2 ピクセルの外枠と白地、右と下に 2 ピクセルの黒い影。oframe・iframe・bgpat は使わない (既定のみ)。描画環境は左上を (0,0) とし、フレーム長方形は本体全体、表示長方形は外枠の内側 (2 ピクセル内)。
-註   項目は ir に白で塗って文字を ir の左上に置き、ir にクリップする (空の ir は描かない)。位置 p の x・y が 0x8000 なら中央、画面からはみ出すときは中へ寄せる。
+註 【選択の記録: 形状】本体は黒の 2 ピクセルの外枠と白地 (bgpat があればそのパターン)、右と下に 2 ピクセルの黒い影。oframe・iframe は使わない (欄の並びが図にしか無い)。描画環境は左上を (0,0) とし、フレーム長方形は本体全体、表示長方形は外枠の内側 (2 ピクセル内)。
+註   項目は ir に白で塗って ir の左上から描き、ir にクリップする (空の ir は描かない)。位置 p の x・y が 0x8000 なら中央、画面からはみ出すときは中へ寄せる。PNID はパネルウィンドウ (wopn_pwd) の ID で、入力受付状態を横取りする。
 註 【選択の記録: 操作】pact_pnl は PD の押下 (1.7 の EV_BUTDWN、絶対座標) を、ACT_ITEM の項目の ir の中なら ev に入れて itemno にその番号を返し、0 を返す。ir の外の押下は捨てる。
 註   他のイベントは ev に入れて P_EVENT (0x6020)・itemno = 0。イベントが無いまま一定の回数が尽きると ev = EV_NULL・itemno = 0 で 0。pdel_pnl は最前面のパネルしか消せない (他は EX_PNID)。
 註   EX_PNID・EX_SAVE は er.mkn に追加。
@@ -23,8 +23,7 @@
 註   システムメッセージパネルは画面の下端の高さ 16 ピクセルの帯 (灰色の地、上に黒線)。メッセージは板表 + 0x50000 に持つ (+0 文字数、+8 pdsp_tim の stat、+0x100 から TC 127 字まで)。
 註   pdsp_msg は帯の左に文字を出し (NULL は消すだけ)、出した字数を返す。pdsp_tim は帯の右に stat の表示 (ビット 0 が 1 で J・0 で E、ビット 1 が 1 で A・0 で -、推定) と現在時刻 HH:MM を出す。
 註   pact_msg は帯の中の PD の押下・離しを取って帯を描き直し、ev を EV_NULL にして 1 を返す (関係無いイベントは 0)。EX_PNID・EX_SAVE・EX_DNUM は er.mkn。
-註 【未対応】PTR/PICT/PAT/BMAP/FIG_ITEM・ATR_TEXT・BLT_TEXT・dnum の項目 (どれも EX_PAR)、defsw の太枠、
-註   入力状態の移動 (EV_SWITCH・W_SWITCH)、枠・背景の種類、パネルの種類 (警告)、登録行程の終了での自動削除、他のウィンドウとの重なりの再表示、システムメッセージパネルの自動生成。
+註 【未対応】FIG_ITEM・BLT_TEXT (原文に定義の値しか無い。EX_PAR)、枠の種類 (oframe・iframe)、パネルの種類 (警告)、他のウィンドウとの重なりの再表示、システムメッセージパネルの自動生成。
 
 常「NULL_ITEM」之無符六四 為 0
 常「PTR_ITEM」之無符六四 為 1
