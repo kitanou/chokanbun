@@ -28,6 +28,7 @@
 註 @取込 btron/data.mkn
 註 @取込 btron/font.mkn
 註 @取込 btron/omgrp.mkn
+註 @取込 btron/ptr.mkn
 
 常「甲鎖」之無符六四 為 0x40700000    註 VLINK (52 B)
 常「乙鎖」之無符六四 為 0x40700100
