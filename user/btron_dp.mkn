@@ -16,6 +16,8 @@
 註 @取込 btron/dpgen.mkn
 註 @取込 btron/wndx.mkn
 註 @取込 btron/wnd.mkn
+註 @取込 btron/vreq.mkn
+註 @取込 btron/vreqs.mkn
 註 @取込 btron/parts.mkn
 註 @取込 btron/menu.mkn
 註 @取込 btron/panel.mkn
@@ -8652,7 +8654,9 @@
     設「応元」之無符六四 為 呼「orsp_prc」以(得, 0, 0, 0)
     行「W置」以(得 加 16, 1)
     設「応大」之無符六四 為 呼「orsp_prc」以(得, 0x4071F000, 300, 0)
-    若 (送 等於 1) 且 (取型 等於 9) 且 (取命令 等於 133) 且 (取窓 等於 窓) 且 (応 等於 0) 且 (待 等於 7) 且 (戻値 等於 0x11223344) 且 (否待 等於 呼「W拡張」以(0xFFFFFFFB)) 且 (時切 等於 「EX_NOEXS」) 且 (要誤 等於 「EX_PAR」) 且 (窓誤 等於 「EX_WID」) 且 (宛誤 等於 「EX_ADR」) 且 (応宛 等於 「EX_ADR」) 且 (応型 等於 「EX_PAR」) 且 (応命 等於 「EX_PAR」) 且 (応元 等於 「EX_PAR」) 且 (応大 等於 「EX_NOSPC」) 則
+    設「窓零」之無符六四 為 呼「oreq_prc」以(0, 1, 0)
+    設「応空」之無符六四 為 呼「orsp_prc」以(得, 0, 4, 0)
+    若 (送 等於 1) 且 (取型 等於 9) 且 (取命令 等於 133) 且 (取窓 等於 窓) 且 (応 等於 0) 且 (待 等於 7) 且 (戻値 等於 0x11223344) 且 (否待 等於 呼「W拡張」以(0xFFFFFFFB)) 且 (時切 等於 「EX_NOEXS」) 且 (窓零 等於 「EX_WID」) 且 (応空 等於 「EX_ADR」) 且 (要誤 等於 「EX_PAR」) 且 (窓誤 等於 「EX_WID」) 且 (宛誤 等於 「EX_ADR」) 且 (応宛 等於 「EX_ADR」) 且 (応型 等於 「EX_PAR」) 且 (応命 等於 「EX_PAR」) 且 (応元 等於 「EX_PAR」) 且 (応大 等於 「EX_NOSPC」) 則
         置「甲」為 1
     終若
     置「失」為 「失」 加 呼「判定」以(取址(『oreq_prc系: 要求タイプに128を足した要求イベントを送り、orsp_prcの応答の状態と情報を応答待ちで受け取る(負の状態もそのまま)。応答が来なければEX_NOEXS、不正な要求・宛先・イベント・大きさはEX_PAR・EX_WID・EX_ADR・EX_NOSPC』), 長度(『oreq_prc系: 要求タイプに128を足した要求イベントを送り、orsp_prcの応答の状態と情報を応答待ちで受け取る(負の状態もそのまま)。応答が来なければEX_NOEXS、不正な要求・宛先・イベント・大きさはEX_PAR・EX_WID・EX_ADR・EX_NOSPC』), 甲)
