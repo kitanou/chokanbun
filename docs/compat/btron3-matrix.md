@@ -481,7 +481,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `pcre_pnl` | `PNID pcre_pnl(PANEL *pnl, PNT *p)` | `panel.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_SAVE` |  | PARTS_ITEM はパネルの描画環境に属するパーツを作る (所属 -gid) |
+| `pcre_pnl` | `PNID pcre_pnl(PANEL *pnl, PNT *p)` | `panel.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_SAVE` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)）。PARTS_ITEM はパネルの描画環境に属するパーツを作る (所属 -gid) |
 | `popn_pnl` | `PNID popn_pnl(W dnum, PNT *p)` | `panel.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` `EX_NOSPC` `EX_PAR` `EX_SAVE` | `EX_NOSPC` `EX_SAVE` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `pdel_pnl` | `ERR pdel_pnl(W pnid)` | `panel.mkn` | ○ | あり | `EX_PNID` |  | **適合確認済**（[台帳](btron3-ledger.md)）。パネルに属するパーツも削除 |
 | `pact_pnl` | `W pact_pnl(W pnid, EVENT *ev, W *itemno)` | `panel.mkn` | ○ | あり | `EX_ADR` `EX_PNID` |  | **適合確認済**（[台帳](btron3-ledger.md)）。ボックス (TB・XB・NB の PARTS_ITEM) へキーを、他のパーツへ押下・離しを渡す |
