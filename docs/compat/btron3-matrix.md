@@ -474,7 +474,7 @@
 | `cget_sts` | `W cget_sts(W pid, W *wid)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cchg_par` | `ERR cchg_par(W pid, UW cmd)` | `parts.mkn` | ○ | あり | `EX_PAR` `EX_PID` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cchg_pwd` | `ERR cchg_pwd(W wid, UW cmd)` | `parts.mkn` | ○ | あり | `EX_PAR` `EX_WID` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `cidl_par` | `ERR cidl_par(W wid, PNT *pos)` | `parts.mkn` | ○ | なし | `EX_ADR` `EX_WID` |  |  |
+| `cidl_par` | `ERR cidl_par(W wid, PNT *pos)` | `parts.mkn` | ○ | なし | `EX_ADR` `EX_WID` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `cexe_par` | `W cexe_par(W pid, WEVENT *ev)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  |  |
 
 ## 3.4 パネルマネージャ（12 関数）
