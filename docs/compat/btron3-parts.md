@@ -122,10 +122,10 @@
 
 `ccre_sbx`・`ccre_pas`・`ccre_pms`・`ccre_sel`・`ccre_scr`・`ccre_vol`・`copn_par` の 7 関数を足し（計 33/33）、型は `SB_PARTS`・`PA_PARTS`・`PM_PARTS`・`WS_PARTS`・`SS_PARTS`・`VL_PARTS` を扱う（`描試` 10 項目を足して 31 項目）。`cget_val`・`cset_val`・`cget_dat`・`cset_dat`・`cact_par`・`cexe_par`・`ccre_par`・表示は型で分けた。`EX_DNUM`（0xFFFE0012）を `er.mkn` に足した。選び方は `parts.mkn` の第 4 弾の先頭にも記す。
 
-- **引数**（公開の `ccre_*` は原文の原型 `(wid, ty, r, …, PARTDISP *atr)`。`ty` の型ビットは無視、`atr` は NULL か 16 B の領域、`ccre_vol` の `val` は `W[4]`。内部の `部作*` は属性の語を受ける）。`ccre_sbx(wid, r, fmt, nfld, cv, atr)`・`ccre_pas(wid, r, cv, onpat, offpat, atr)`・`ccre_pms(wid, r, onpat, atr)`・`ccre_sel`・`ccre_scr(wid, r, cv, items, atr)`・`ccre_vol(wid, r, clo, chi, lo, hi, atr)`。`items` は TC の列で、項目ごとに NUL、最後に空の項目（127 字・32 項目まで）。`cv` は 0 起点で、`P_NOSEL` なら -1 も可。`ccre_par` の `PARTS` は +12・+16・+20・+24（atr）・+28 を型ごとに使い、SB は +32 に `cv` の番地を持つ 40 B。
+- **引数**（公開の `ccre_*` は原文の原型 `(wid, ty, r, …, PARTDISP *atr)`。`ty` の型ビットは無視、`atr` は NULL か 16 B の領域、`ccre_vol` の `val` は `W[4]`。内部の `部作*` は属性の語を受ける）。`ccre_sbx(wid, r, fmt, nfld, cv, atr)`・`ccre_pas(wid, r, cv, onpat, offpat, atr)`・`ccre_pms(wid, r, onpat, atr)`・`ccre_sel`・`ccre_scr(wid, r, cv, items, atr)`・`ccre_vol(wid, r, clo, chi, lo, hi, atr)`。`items` は TC の列で、項目ごとに NUL、最後に空の項目（127 字・32 項目まで）。WS・SS の `cv` は原文どおり 1 起点で、0 は選んでいない（`P_NOSEL` のときだけ）。VL の lo・hi・clo・chi は大小を問わない（clo・chi が lo と hi の間にあり、lo ≠ hi）。`ccre_par` の `PARTS` は +12・+16・+20・+24（atr）・+28 を型ごとに使い、SB は +32 に `cv` の番地を持つ 40 B。
 - **SB の `fmt`**: 数値欄は 0x0C00 + 桁数（1〜9）の後に最小・最大（0〜65535）、項目欄は 0x0800 + 選択肢の数（1〜16）の後に選択肢（NUL 終わり）、終わりは 0。欄は 8 まで。
 - **表示と操作**: WS・SS は 12 ピクセルごとの行で、選んだ行が白黒反転。VL は `P_HALIGN` で横、無ければ縦で、clo〜chi を帯にする。SB は欄を空白 1 字で区切る。PA・PM は `BMAP_DATA` が無いので、onpat か offpat が 0 でなければ中に小さな四角を描く。離したのが矩形の中なら、WS・SS は行の選択（`P_NOSEL` で再クリックすると解除）、VL は近い方の端を動かす（clo = chi なら両方）、SB は押した欄を 1 つ進める（最大の次は最小、選択肢は一巡）、PA は反転。値が変わると `P_CHANGE`。
-- **値・定義**: `cget_val` は SB が欄の値、WS が番号、SS が [番号, 見える行数, 先頭番号]、VL が clo・chi・lo・hi。`cset_val` は範囲を検査し、SS は見える所へスクロール。`cget_dat` は PA・PM が onpat・offpat、他は項目数・欄数・`patnum`。`cset_dat` は PA・PM が 2 語の番地、VL が `patnum`、SB・WS・SS は `EX_PAR`。
+- **値・定義**: `cget_val` は SB が欄の値、WS が番号、SS が [番号, 見える行数, 先頭番号]（番号は 1 起点）、MS・PM が 0、VL が clo・chi・lo・hi。`cset_val` は範囲を検査し、SS は見える所へスクロール。`cget_dat` は PA・PM が onpat・offpat、他は項目数・欄数・`patnum`。`cset_dat` は PA・PM が 2 語の番地、VL が `patnum`、SB・WS・SS は `EX_PAR`。
 - **`copn_par`**: データマネージャ（3.6、`data.mkn`）の `PARTS_DATA` の dnum 番から `ccre_par` と同じ手順で登録する（`pos` で左上を動かす。無ければ `EX_DNUM`、32 B 未満は `EX_PAR`）。
 
 【未対応】`P_NUMBER`（SS の番号付け）、SB のキー操作・数値欄の直接入力、VL のドラッグ・縦横の向きの検証、ピクトグラムの絵、矢印キー・ドラッグ選択・カーソルの点滅、点滅、パネルの所属、行程終了での自動削除。
@@ -198,3 +198,7 @@
   - **SS**: size が 2 なら、`value[1]` の行に現在値が見えるようにスクロールする。選んでいないときは `value[1]` を先頭の番号にする。
   - **MS・PM**: オンの状態を持たないので、現在値は 0 だけを受ける（【判断】）。
 - 試験: `描試部値`（描試 369 → 371）。
+- 見直し（#42）
+  - **セレクタの番号**: WS・SS の現在値を原文どおり 1 起点にした。0 は選んでいない意味で、`P_NOSEL` のときだけ使える。`ccre_sel`・`ccre_scr`・`ccre_par`・`cget_val`・`cset_val` の受け渡しが対象で、中では 0 起点のまま持つ。
+  - **MS・PM**: 現在値を使わないので、`cset_val` は何も変えずに 1 を返し、`cget_val` は常に 0 を返す。
+  - **VL**: lo・hi・clo・chi の大小を問わない（原文「大小関係は特に意味はない」）。描画・押下・ノブの判定は向きを問わず位置を計算する。
