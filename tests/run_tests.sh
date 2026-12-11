@@ -1916,7 +1916,7 @@ PYEOF
             fail "boot: 独立ブートローダー 導"
             grep -a '^導\|^樹 有効\|^樹 EL' "$OUT/loader1.log" "$OUT/loader2.log" "$OUT/loader3.log" "$OUT/loader4.log" 2>/dev/null | cut -c1-100 | sed 's/^/      /' | head -20
         fi
-        # --- #47 T4: RTC を 1970-01-01 に固定した起動。PL031 が 0 を返し、時計は無効になる ----
+        # --- #47 T4: RTC を 1970-01-01 から始めた起動。PL031 は読むまでに数秒進むが 1985 年より前なので、時計は無効になる ----
         RTC_IMG="$OUT/rtc_off_serial"
         rm -f "$RTC_IMG.in" "$RTC_IMG.out" "$OUT/rtc_off.log"
         mkfifo "$RTC_IMG.in" "$RTC_IMG.out"
