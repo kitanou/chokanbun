@@ -296,3 +296,8 @@
         行「pdel_pnl」以(「板」)
     終若
 終術
+
+註 oreg_vob の登録後の表示 (omgrx.mkn の odsp_vob)。パネルを使わない像 (obj・objapp) は omgrx.mkn を取り込まないので、omgrp0.mkn の同名の関数は何もしない。
+術曰「登録表示」 受「識」之無符六四 受「表示」之無符六四 返 無
+    行「odsp_vob」以(「識」, 0, 「表示」)
+終術
