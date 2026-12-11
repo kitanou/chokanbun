@@ -567,9 +567,9 @@
 | `oput_dat` | `ERR oput_dat(W vid)` | `omgrd.mkn` | — | あり | `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oupd_fil` | `ERR oupd_fil(W vid, LINK *lnk, W update)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oset_tmf` | `ERR oset_tmf(LINK *lnk)` | `omgr.mkn` | — | あり | `EX_ADR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `oget_men` | `ERR oget_men(W vid, TC **emenu, TC **tmenu, TC **vmenu, TC **fmenu)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_VID` | —（日本語名の関数。要確認） | 実装依存: 仮身操作・実身操作・ディスク操作・付箋操作メニューの項目名と並び (A) |
-| `oget_vmn` | `ERR oget_vmn(W vid, TC **emenu, TC **tmenu, TC **vmenu, TC **omenu, TC **dmenu, TC **fmenu)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_VID` | —（日本語名の関数。要確認） | 実装依存: 仮身操作メニューの項目名と並び (A) |
-| `oexe_vmn` | `W oexe_vmn(W vid, W item, VP buf)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | Name・Relation は名前変更・続柄変更パネルを出す (VM_NONE)。項目番号は oget_men・oget_vmn の並び (実装依存、A) |
+| `oget_men` | `ERR oget_men(W vid, TC **emenu, TC **tmenu, TC **vmenu, TC **fmenu)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_VID` | —（日本語名の関数。要確認） | **差を認めて確認済**（[台帳](btron3-ledger.md)）。実装依存: 仮身操作・実身操作・ディスク操作・付箋操作メニューの項目名と並び (A) |
+| `oget_vmn` | `ERR oget_vmn(W vid, TC **emenu, TC **tmenu, TC **vmenu, TC **omenu, TC **dmenu, TC **fmenu)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_NOSPC` `EX_VID` | —（日本語名の関数。要確認） | **差を認めて確認済**（[台帳](btron3-ledger.md)）。実装依存: 仮身操作メニューの項目名と並び (A) |
+| `oexe_vmn` | `W oexe_vmn(W vid, W item, VP buf)` | `omgrm.mkn` | — | あり | `EX_ADR` `EX_PAR` `EX_VID` `EX_VOBJ` | —（日本語名の関数。要確認） | **差を認めて確認済**（[台帳](btron3-ledger.md)）。Name・Relation は名前変更・続柄変更パネルを出す (VM_NONE)。項目番号は oget_men・oget_vmn の並び (実装依存、A) |
 | `ochg_env` | `W ochg_env(LINK *lnk, W wid)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_LIMIT` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oget_env` | `WID oget_env(LINK *lnk)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_NOEXS` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `oreg_apg` | `ERR oreg_apg(LINK *lnk)` | `omgr.mkn` | — | あり | `EX_ADR` `EX_EXS` `EX_PAR` | —（日本語名の関数。要確認） | **適合確認済**（[台帳](btron3-ledger.md)） |
