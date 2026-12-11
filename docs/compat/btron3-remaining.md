@@ -23,9 +23,9 @@
 
 | 分類 | 関数の数 | 状態 |
 |---|---|---|
-| 差を認めた（(c) 52・(d) 22） | 74 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp`・`mcre_men` は MENUDISP のパターンと文字色（`mcre_men` はさらに dnum と切り詰め）を足して (b) から、`orsz_vob` は V_ADJUST 系・付箋・処理中の生成元を、`ofnd_vob` は名前を描いた所に合わせた位置コードを、`odra_vor` は odra_vob の直しを受けて、`oreq_prc`・`orsp_prc` は二つの行程の往復の試験を足して (a) から、`oend_prc` は処理中でない仮身・虚身・付箋の update を直して (b) から移した |
+| 差を認めた（(c) 53・(d) 22） | 75 | 差を認めて確認済（△）。`so_getsockopt`・`so_setsockopt` はオプションを足して、`so_finish` は照らし直して、`so_select` は待ちと efds を足して、`so_accept`・`so_fcntl` は照らし直して、`mchg_dsp`・`mcre_men` は MENUDISP のパターンと文字色（`mcre_men` はさらに dnum と切り詰め）を足して (b) から、`orsz_vob` は V_ADJUST 系・付箋・処理中の生成元を、`ofnd_vob` は名前を描いた所に合わせた位置コードを、`odra_vor` は odra_vob の直しを受けて、`oreq_prc`・`orsp_prc` は二つの行程の往復の試験を足して (a) から、`oend_prc` は処理中でない仮身・虚身・付箋の update を直して、`otad_vob` は r との交わりと仮身の状態の色を入れて (b) から移した |
 | (a) | 0 | 3.8 の「細部のため」とだけ書いた関数（要再監査）。`gcre_pat` は #281、`onew_obj` は照らし直して確認済、`orsz_vob`・`ofnd_vob` は差を認めて確認済、`odra_vob` は照らし直して確認済、`odra_vor` は差を認めて確認済、`oreg_vob`・`b_odup_vob`・`osta_prc`・`oexe_apg`・`ofmt_vob`・`oprc_dev` は照らし直して確認済 |
-| (b) | 50 | 3.3（25）、3.1（20）、3.8（3）、3.2（1）、3.4（1）。3.8 の `oput_dat` は処理中を EX_VOBJ にして、`oatt_vob` は装置を核に探させて、`otad_vob` は r との交わりを入れて、`ocls_wnd` はウィンドウマネージャから呼ばせて確認済 |
+| (b) | 50 | 3.3（25）、3.1（20）、3.8（3）、3.2（1）、3.4（1）。3.8 の `oput_dat` は処理中を EX_VOBJ にして、`oatt_vob` は装置を核に探させて、`ocls_wnd` はウィンドウマネージャから呼ばせて確認済 |
 
 #42 を閉じるには、(a) と (b) の 50 関数を実装と試験で確認済にする必要がある。
 
