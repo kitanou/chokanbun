@@ -13,8 +13,7 @@
 註 【選択の記録: 操作】cact_par は押す (EV_BUTDWN) から離す (EV_BUTUP) までを、wget_evt の NOWAIT で一定の回数まで取りに行く (wugt_evt で戻したイベントは WAIT・NOWAIT でしか取り出せないため)。関係の無いイベントが来たときと回数が尽きたときは、
 註   そのイベントを ev に入れて P_EVENT (0x6020) を返す。アプリが処理して ev = EV_NULL で呼び直すと、押下中の状態 (記録の +72) から続ける。離したのが矩形の中なら P_CHANGE 付き、外なら無し。
 註   AS は離したときに現在値を反転する。戻りの形は 01PC SSSS SSSS SSSS (0x4000 + 中断 + 変化 + 終了理由、離したのは P_BUT = 3)。MS・AS の終了コードの詳細は原文が薄いので (推定)。
-註 【未対応】テキストボックスほかの 9 種、ccre_par・copn_par、cget_dat・cset_dat・ccut_txt・cins_txt・cget_pos・cset_pos・cchg_par・cchg_pwd・cexe_par・cidl_par、点滅 (P_BLINK は表示と同じ)、
-註   登録行程の終了での自動削除 (窓を閉じる自動削除は wcls_wnd が行う)。
+註   ボックス (TB・XB・NB・SB) の操作は 部箱始・部文押・部串押 の註、WS・SS・VL は各 ccre_* の註を見よ。登録行程の終了での自動削除は無い (窓を閉じる自動削除は wcls_wnd が行う)。
 
 常「TB_PARTS」之無符六四 為 1
 常「AS_PARTS」之無符六四 為 5
@@ -710,6 +709,23 @@
     歸 数
 終術
 
+註 パーツの属するウィンドウが入力受付状態で、呼んだ行程がアクティブプロセスなら 1 (原文 cact_par: そうでなければ何もせずに 0)。
+註   パネル (負の所属) は開いている間は入力を受けるとする (cidl_par と同じ。pact_pnl がパネルのイベントを配る)。
+術曰「部受か」 受「部」之無符六四 返 無符六四
+    設「主」之無符六四 為 呼「DP八読」以(「部」 加 24)
+    若 主 大等 0x80000000 則
+        歸 1
+    終若
+    設「基」之無符六四 為 呼「窓基」以()
+    若 呼「窓活」以(基, 主 位與 0xFFFF) 等於 0 則
+        歸 0
+    終若
+    若 呼「窓活自」以(基) 等於 0 則
+        歸 0
+    終若
+    歸 1
+終術
+
 註 cact_par: ev が PD の押下 (EV_BUTDWN・EV_SWITCH) で、点がこのパーツの中にあり、表示中で P_DISABLE でなければ、離す (EV_BUTUP) までを処理する。
 註   不能状態 (P_INACT) なら可能状態にする (原文)。モーメンタリスイッチ (MS・PM) は EV_NULL でも矩形内の押下とみなす。対象外は 0。
 註   離したら原文の 010C 0000 0000 000S: 0x4000 | C << 12 | S。C は矩形内で離したら 1。S は AS では新しい現在値、MS では 1 (シングルクリック。C = 0 なら 0)。
@@ -721,6 +737,9 @@
     設「部」之無符六四 為 呼「部検」以(「pid」)
     若 部 等於 0 則
         歸 「EX_PID」
+    終若
+    若 呼「部受か」以(部) 等於 0 則
+        歸 0
     終若
     若 呼「部箱型」以(部) 等於 1 則
         歸 呼「部文操」以(部, 「ev」)
@@ -1225,8 +1244,9 @@
 註 PARTS (ccre_par) の並びは原文 3.3.3 の各構造 (ポインタは 8 B で自然な境界): +0 type (型・属性・状態)・+4 r・+12 第 1 欄・+16 第 2 欄…、atr (PARTDISP) は P_PARTDISP のときだけ各構造の後ろ (下の ccre_par)。
 註   ccre_tbx・ccre_xbx・ccre_nbx (wid, ty, r, txsize か fmt, text か val, atr)。text = NULL は空。text が txsize - 1 字を超えると EX_PAR。数値は整数だけで、fmt の T (実数) は EX_PAR。
 註   TB・NB の初めの選択は全体 (P_APPEND は末尾のヌル選択)、XB は常に全体。表示は表示属性 (部示) の背景・枠で、TB は文字、XB は斜線、NB は入りきれば右詰め。入力状態の選択領域は 1 ピクセルの枠 (ちらつき枠) で囲み、ヌル選択はカレット (縦線)。cget_val・cset_val は文字列 (TC、NUL を含む、size は W の語数)・NB は W 1 語、cget_dat・cset_dat は txsize・fmt。
-註   cexe_par (1 イベント) と cact_par は、KEYDWN・AUTKEY の文字 (イベントの情報の下位 16 ビット) で、0x20 以上は選択を置き換えて挿入 (NB は数字・'-')、BS (0x08)・DEL (0x7F) は削除、Enter (0x0D・0x0A) は P_NL、Tab (0x09) は P_TAB で終わる。
-註   領域内の BUTDWN は挿入位置を置き、領域外の BUTDWN は P_BUT で終わる。終わりの値は 0x4000 + 理由 (+ 操作中に変わったなら P_CHANGE)。矢印キー・ドラッグでの選択は未対応。カーソル・ちらつき枠の点滅は cidl_par。
+註   cexe_par (1 イベント) と cact_par は、KEYDWN・AUTKEY の文字 (イベントの情報の下位 16 ビット) で、0x20 以上は選択を置き換えて挿入 (NB は数字・'-')、BS (0x08)・DEL (0x7F) は削除、Enter (0x0D・0x0A) は P_NL、Tab (0x09) は P_TAB で終わる
+註   ([命令] と共になら TB・XB は字として入れる)。領域内の BUTDWN は部文押 (ドラッグでの選択・ダブルクリック・移動と複写)、領域外の BUTDWN は P_BUT で終わる。終わりの値は 0x4000 + 理由 (+ 操作中に変わったなら P_CHANGE)。
+註   【差を認めた】(c) 仮名漢字変換は無い (変換の仕組みが無い)。カーソル・ちらつき枠の点滅は cidl_par。
 註   ccut_txt・cins_txt は TB・NB (XB は EX_PID)。下の各関数の註を見よ。
 
 常「XB_PARTS」之無符六四 為 2
@@ -2261,7 +2281,7 @@
     行「部描」以(「部」, 0)
 終術
 
-註 ボックスの操作を始める (cact_par・cexe_par。原文): EV_BUTDWN・EV_SWITCH は領域内、EV_KEYDWN・EV_AUTKEY・EV_NULL は今の選択領域に対して。
+註 ボックスの操作を始める (cact_par・cexe_par。原文): EV_BUTDWN・EV_SWITCH は領域内、EV_KEYDWN・EV_NULL は今の選択領域に対して (EV_AUTKEY では始めない)。
 註   表示中で許可状態でなければ、また対象のイベントでなければ 0。メニュー指定なら P_MENU。始めたら不能状態を解き、操作中 (+72 = 1) にして 1。
 註   押下は部文押・部串事が入力状態にする (それまで入力状態でなかったボックスの押下は、選択領域の上でも移動・複写にしない)。他は入力状態にする。
 術曰「部箱始」 受「部」之無符六四 受「ev」之無符六四 返 無符六四
@@ -2271,7 +2291,7 @@
     若 (型 等於 「EV_BUTDWN」) 或 (型 等於 「EV_SWITCH」) 則
         置「押型」為 1
     終若
-    若 (押型 等於 0) 且 (型 不等 「EV_KEYDWN」) 且 (型 不等 「EV_AUTKEY」) 且 (型 不等 「EV_NULL」) 則
+    若 (押型 等於 0) 且 (型 不等 「EV_KEYDWN」) 且 (型 不等 「EV_NULL」) 則
         歸 0
     終若
     若 ((語 位與 「P_DISP」) 等於 0) 或 ((語 位與 「P_DISABLE」) 不等 0) 則
@@ -2298,7 +2318,7 @@
     歸 1
 終術
 
-註 ボックス (TB・XB・NB・SB) の cact_par (原文)。EV_BUTDWN・EV_SWITCH は領域内なら、EV_KEYDWN・EV_AUTKEY・EV_NULL は今の選択領域に対して操作を始める。
+註 ボックス (TB・XB・NB・SB) の cact_par (原文)。EV_BUTDWN・EV_SWITCH は領域内なら、EV_KEYDWN・EV_NULL は今の選択領域に対して操作を始める。
 註   不能状態なら可能状態にして入力状態にする。キーを取り続けて Tab・Enter・領域外の押下・ボックス外への移動・複写で終わる (終わりの値は部文事と同じ。契機のイベントを ev に入れる)。
 註   メニュー指定 (部菜か) は ev に入れて P_MENU、関係ないイベントは ev に入れて P_EVENT で中断する。ev = EV_NULL での再呼出しで続く。
 術曰「部文操」 受「部」之無符六四 受「ev」之無符六四 返 無符六四
@@ -2475,6 +2495,9 @@
     若 部 等於 0 則
         歸 「EX_PID」
     終若
+    若 呼「部受か」以(部) 等於 0 則
+        歸 0
+    終若
     若 呼「部箱型」以(部) 等於 1 則
         設「型」之無符六四 為 呼「W読」以(「ev」) 位與 0xFFFFFFFF
         若 呼「DP八読」以(部 加 72) 等於 0 則
@@ -2486,11 +2509,12 @@
             若 呼「部菜か」以(部, 「ev」) 等於 1 則
                 歸 「P_MENU」
             終若
-            若 (型 大於 「EV_AUTKEY」) 且 (型 不等 「EV_SWITCH」) 則
+            若 型 大於 「EV_AUTKEY」 則
                 歸 「P_EVENT」
             終若
         終若
         若 (型 等於 「EV_BUTDWN」) 或 (型 等於 「EV_SWITCH」) 或 (型 等於 「EV_KEYDWN」) 或 (型 等於 「EV_AUTKEY」) 則
+            註 EV_SWITCH は始めの押下 (部箱始) だけ。操作中は他のイベントとして上で P_EVENT にしている。
             設「結」之無符六四 為 呼「部箱事」以(部, 「ev」)
             若 結 不等 0 則
                 歸 結
@@ -3118,11 +3142,11 @@
 註 --- 第 4 弾: シリアルボックス (SB_PARTS)・ピクトグラム (PA_PARTS・PM_PARTS)・スイッチセレクタ (WS_PARTS)・スクロールセレクタ (SS_PARTS)・ボリューム (VL_PARTS)・copn_par ---
 註 記録の使い方: +64 現在値 (PA は 0/1、WS・SS は選んだ番号を 0 起点で (P_NOSEL で選ばないときは -1。関数の受け渡しでは原文どおり 1 起点で 0 が選んでいない)、VL は clo)、+80 数 (WS・SS の項目数、SB の欄数、VL の patnum)、+88 SS の先頭番号、
 註   +96/+104/+112 PA・PM は onpat・offpat、VL は chi・lo・hi (符号付き)。SB は下の部串基の註。項目の列と SB の fmt は 部表 + 0x4000 から 256 B ずつの文字の置き場 (TB・XB と同じ) に写す。
-註 【選択の記録: 引数】ccre_sbx(wid, r, fmt, nfld, cv, atr)・ccre_pas(wid, r, cv, onpat, offpat, atr)・ccre_pms(wid, r, onpat, atr)・ccre_sel(wid, r, cv, items, atr)・ccre_scr(wid, r, cv, items, atr)・ccre_vol(wid, r, clo, chi, lo, hi, atr)。
+註 【選択の記録: 引数】ccre_sbx(wid, r, fmt, nfld, cv, atr)・ccre_pas(wid, r, cv, onpat, offpat, atr)・ccre_pms(wid, r, onpat, atr)・ccre_sel(wid, r, cv, items, atr)・ccre_scr(wid, r, cv, items, atr)・ccre_vol(wid, r, val, patnum, atr)。
 註   items は原文の選択肢名の列 (属性コードで区切る。部列写)。127 語・32 項目まで。cv は原文どおり 1 起点の番号 (WS・SS は P_NOSEL なら 0 = 選ばない も可)。
-註   ccre_par の PARTS は +12 第 1 欄・+16 第 2 欄・+24 atr・+28 第 3 欄 (VL の hi)・+32 第 4 欄 (SB の cv の番地、SB だけ 40 B)。PA・PM は +16 の下位 4 B が onpat・上位 4 B が offpat。
-註 【選択の記録: 表示と操作】WS・SS は 12 ピクセルごとの行で選択行が白黒反転 (SS は先頭番号から)。VL は P_HALIGN で横、無ければ縦で、clo〜chi を黒い帯にする。SB は部串描・部串事。PA・PM は BMAP_DATA が無いので、onpat か offpat が 0 でなければ中に小さな四角を描く。
-註   離したのが矩形の中なら、WS・SS は行の選択 (P_NOSEL で選択行をもう一度で解除)、VL は押した位置の値へ近い方の端を動かす (clo = chi なら両方)、PA は反転。値が変わると P_CHANGE。矢印キーなどのキー操作は未対応。
+註   ccre_par の PARTS は原文 3.3.3 の各構造 (ポインタは 8 B)。atr は TB・XB・NB・AS・MS・PA・PM・WS・SS が +24、VL が +32 (patnum は +28)、SB が +40。
+註 【選択の記録: 表示と操作】型ごとの表示と操作は、スイッチ 4 種・WS・SS・VL・SB・ボックスのそれぞれの註を見よ。
+註   【差を認めた】(d) WS・SS・SB の [変換]・[逆変換] のキー操作は、キーのコードが手元の原文に無いので扱わない (SS は原文でも「場合もある」とする)。
 註 【copn_par】データマネージャ (3.6) の PARTS_DATA から登録する (下の copn_par)。
 常「SB_PARTS」之無符六四 為 4
 常「PA_PARTS」之無符六四 為 7
@@ -6180,7 +6204,7 @@
     歸 結
 終術
 
-註 ccre_vol: val は W[4] = [clo, chi, lo, hi] の番地 (現在値の範囲と全体の範囲)。patnum (ノブのパターンのデータ番号) は未対応で無視する。
+註 ccre_vol: val は W[4] = [clo, chi, lo, hi] の番地 (現在値の範囲と全体の範囲)。patnum はパターンのデータ番号 (0 は標準の灰色。上の ccre_vol の註を見よ)。
 術曰「ccre_vol」 受「wid」之無符六四 受「ty」之無符六四 受「r」之無符六四 受「val」之無符六四 受「patnum」之無符六四 受「atr」之無符六四 返 無符六四
     設「誤」之無符六四 為 呼「部表示属検」以(「atr」)
     若 誤 不等 0 則
