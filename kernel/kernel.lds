@@ -41,6 +41,9 @@ SECTIONS
         *(.rodata.*)
     }
 
+    /* The read-only image (code, rodata, embedded 漢像) must fit in the first 2 MiB block. */
+    ASSERT(. <= 0x40200000, "kernel read-only image overflows the 0x40000000 2 MiB block")
+
     /* Writable image: a separate 2 MiB block (see 設頁表). */
     . = 0x40200000;
 
