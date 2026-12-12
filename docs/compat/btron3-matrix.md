@@ -447,11 +447,11 @@
 | `ccre_tbx` | `PAID ccre_tbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_xbx` | `PAID ccre_xbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_nbx` | `PAID ccre_nbx(W wid, UW ty, RECT *r, UW fmt, W *val, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `ccre_sbx` | `PAID ccre_sbx(W wid, UW ty, RECT *r, TC *fmt, W nfld, W *cv, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_asw` | `PAID ccre_asw(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_msw` | `PAID ccre_msw(W wid, UW ty, RECT *r, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_pas` | `PAID ccre_pas(W wid, UW ty, RECT *r, W cv, W onp, W offp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_pms` | `PAID ccre_pms(W wid, UW ty, RECT *r, W onp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
+| `ccre_sbx` | `PAID ccre_sbx(W wid, UW ty, RECT *r, TC *fmt, W nfld, W *cv, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_asw` | `PAID ccre_asw(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_msw` | `PAID ccre_msw(W wid, UW ty, RECT *r, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_pas` | `PAID ccre_pas(W wid, UW ty, RECT *r, W cv, W onp, W offp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_pms` | `PAID ccre_pms(W wid, UW ty, RECT *r, W onp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_sel` | `PAID ccre_sel(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_scr` | `PAID ccre_scr(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_vol` | `PAID ccre_vol(W wid, UW ty, RECT *r, W *val, W patnum, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
