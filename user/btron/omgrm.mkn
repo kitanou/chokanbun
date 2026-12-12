@@ -8,8 +8,8 @@
 註      仮身操作 (oget_vmn): Vobj / 1 Open / 2 Close / 3 Paste / 4 Detach / 5 Attach
 註      実身操作: Robj / 1 Name / 2 Relation / 3 Info / 4 New / 5 AplReg / 6 AplDel   ディスク操作: Disk / 1 Info / 2 Format
 註      付箋操作: Fusen / 1 Start   共通項目だけの仮身操作: Vobj / 1 Info
-註  - 【差を認めた】(d) 項目リストの「不能状態」: 原文は不能の属性コード (MC_INACT) の値を書いておらず、MENUITEM の inact はメニューを登録してから決めるので、
-註    親項目だけのリストで表す。仮身の状態は、適用されない項目を oexe_vmn が EX_VOBJ にすることで反映する (切断状態の Detach・接続状態の Attach・付箋と仮身の取り違え)。
+註  - 不能状態のメニューは親項目を MC_INACT (0x1800。3.3 の属性コードの値) にした項目リストで表す (原文 3.2.1.4: 親項目が不能なら子項目は表示されない)。
+註    仮身操作メニューは仮身の状態を MC_INACT で反映する (MN身態・MN身不)。適用されない項目は oexe_vmn でも EX_VOBJ になる。
 註  - 各項目は対応する関数で行う: Open・Close = orsz_vob、Name = ochg_nam(vid, NULL)、Relation = ochg_rel(vid, -1)、Info = odsp_inf、Disk = odsk_inf、
 註    New = onew_obj(vid, NULL) (buf に新版の仮身 ID)、Detach = odet_vob、Attach = oatt_vob、Format = ofmt_vob、Paste = oput_dat (buf にアプリの戻り値)、
 註    AplReg・AplDel = oreg_apg・odel_apg (仮身の指すファイル)、Start = VM_EXREQ (起動は oexe_apg)。パネルの取り消しは VM_NONE。
