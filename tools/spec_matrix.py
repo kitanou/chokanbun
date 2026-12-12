@@ -176,23 +176,56 @@ def notes():
 
 
 LEDGER = os.path.join(ROOT, "docs/compat/btron3-ledger.tsv")
+SLEDGER = os.path.join(ROOT, "docs/compat/btron3-shared-ledger.tsv")
 # 台帳の列: 関数 節 基準1〜8 確認した版 試験 根拠
 CRITERIA = ["要求", "正常", "異常", "境界", "相互作用", "独立性", "再現性", "記録"]
 
 
-def ledger():
-    """btron3-ledger.tsv を読む。# の行は註。戻りは 関数 → 欄の辞書。"""
+def ledger(path=LEDGER):
+    """btron3-ledger.tsv (共有データ編は btron3-shared-ledger.tsv) を読む。# の行は註。戻りは 関数 (項目) → 欄の辞書。"""
     d = {}
-    if os.path.exists(LEDGER):
-        for line in open(LEDGER, encoding="utf-8"):
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
             line = line.rstrip("\n")
             if not line or line.startswith("#"):
                 continue
             c = line.split("\t")
             if len(c) < 13:
-                sys.exit(f"btron3-ledger.tsv: 欄が足りない: {line}")
+                sys.exit(f"{os.path.basename(path)}: 欄が足りない: {line}")
             d[c[0].strip()] = {"節": c[1], "基準": c[2:10], "版": c[10], "試験": c[11], "根拠": c[12]}
     return d
+
+
+def sledger_md():
+    """共有データ編の台帳 (btron3-shared-ledger.tsv。1 行 = セグメント ID と SUBID の組) を表にする。"""
+    lg = ledger(SLEDGER)
+    L = ["# BTRON3 共有データ編 適合確認の台帳（生成物）", "",
+         "> 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42) Phase 5。`python3 tools/spec_matrix.py sledger -` で [btron3-shared-ledger.tsv](btron3-shared-ledger.tsv) から生成する。",
+         "> 1 行 = セグメント ID と SUBID の組（付箋は `TS_TPAGE/0` のように書く）。合否基準は [btron3-test-plan.md](btron3-test-plan.md) §3 と、データ形式への当てはめの §3.2。節の状態は、その節の行がすべて確認済なら決まる（[btron3-shared-data-sections.md](btron3-shared-data-sections.md)）。", "",
+         "記号は [btron3-ledger.md](btron3-ledger.md) と同じ（○ 満たす、× 満たさない、— 対象が無い、△ 差を根拠の【差を認めた】に記して認めた）。", "",
+         "| 項目 | 節 | " + " | ".join(f"{i + 1} {c}" for i, c in enumerate(CRITERIA)) + " | 状態 | 確認した版 | 試験 | 根拠 |",
+         "|" + "---|" * (len(CRITERIA) + 6)]
+    n = m = 0
+    for name, r in lg.items():
+        ok, ac = confirmed(r), accepted(r)
+        n += ok
+        m += ac
+        st = "適合確認済" if ok else ("差を認めて確認済" if ac else "実装済・未検証")
+        L.append(f"| `{name}` | {r['節']} | " + " | ".join(x.strip() for x in r["基準"]) + f" | {st} | {r['版']} | {r['試験']} | {r['根拠']} |")
+    L += ["", f"**適合確認済: {n} 項目**、**差を認めて確認済: {m} 項目**（台帳にある {len(lg)} 項目のうち）。", ""]
+    return "\n".join(L)
+
+
+def shared_ledger_state(num):
+    """節 num の台帳の行がすべて確認済なら その状態、行が無いか × があれば None。"""
+    rows = [r for r in ledger(SLEDGER).values() if r["節"].strip() == num]
+    if not rows:
+        return None
+    if all(confirmed(r) for r in rows):
+        return "適合確認済"
+    if all(confirmed(r) or accepted(r) for r in rows):
+        return "差を認めて確認済"
+    return None
 
 
 def confirmed(row):
@@ -407,6 +440,9 @@ def shared_sections(work):
 
 
 def shared_status(num):
+    st = shared_ledger_state(num)
+    if st:
+        return ("tad.mkn・tadfld.mkn", st, "[台帳](btron3-shared-ledger.md)")
     best = None
     for pre, impl, state, note in SHARED_STATUS:
         if num == pre or num.startswith(pre + "."):
@@ -420,7 +456,7 @@ def shared_md(work):
     L = ["# BTRON3 共有データ編 節別マトリクス（生成物）", "",
          "> 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42)。`python3 tools/spec_matrix.py shared <作業ディレクトリ>` で生成（原文の取得は `fetch`）。",
          "> 原文の本文は転載せず、節番号・表題・`#define` 名・構造体名だけを記録する。要求の要約は [btron3-shared-data.md](btron3-shared-data.md)。", "",
-         "- 状態の判定は `tools/spec_matrix.py` の `SHARED_STATUS`（節番号の前置きで割り当てる。人が決める）。**「適合確認済み」は 0 件**。",
+         "- 状態の判定は、[共有データ編の台帳](btron3-shared-ledger.md)にその節の行があり、すべて確認済ならその状態（適合確認済・差を認めて確認済）。無ければ `tools/spec_matrix.py` の `SHARED_STATUS`（節番号の前置きで割り当てる。人が決める）。",
          "- 実装の列は `user/btron/` の関連ファイル。節の中の個々の欄・セグメントの配置は、`tad.mkn` が解釈していないものを含む。", "",
          "| 編章 | 節 | 表題 | `#define` 名 | 構造体名 | 関連する実装 | 状態 |", "|---|---|---|---|---|---|---|"]
     n = 0
@@ -518,6 +554,96 @@ def tad_mkn(work):
     return "\n".join(L)
 
 
+# --- TAD の付箋の欄の型 (SUBID ごと) (#42 Phase 5、共有データ編) ---------------------------------
+# 欄の型の 1 文字: b = B、B = UB、h = H、H = UH、w = W、W = UW。PNT は hh、RECT は hhhh、COLOR は W、UNITS は h、
+# CHSIZE・SCALE・RATIO・TC は H。'[' から後は省略できる欄、型の後の '*' はデータ本体の終わりまでの配列。
+TAD_TYPE = {"B": "b", "UB": "B", "H": "h", "UH": "H", "W": "w", "UW": "W", "PNT": "hh", "RECT": "hhhh", "COLOR": "W",
+            "UNITS": "h", "CHSIZE": "H", "SCALE": "H", "RATIO": "H", "TC": "H"}
+
+
+def tad_fields(work):
+    """(節, 親 ID, SUBID, LEN の書き方, 型の列) と、型を読めなかった (節, 親 ID, SUBID, 理由)。tad_catalog と同じ節の判定。"""
+    out, bad = [], []
+    for fn, ids in (("tad2", TEXT_IDS), ("tad3", FIG_IDS)):
+        t = open(os.path.join(work, "shared_data", fn + ".txt")).read().replace("&lt;", "<").replace("&gt;", ">")
+        lines = t.split("\n")
+        sec = None
+        for i, ln in enumerate(lines):
+            m = re.match(r"^(\d+\.\d+(?:\.\d+)*)[ 　]+(\S.*)$", ln)
+            if m and not re.match(r"^\d+\.\d+\.\d+\.\d+", ln):
+                sec = m.group(1)
+            if re.match(r"^付録", ln):
+                break
+            if not (re.match(r"^\s*LEN\s*:", ln) and sec in ids and i + 1 < len(lines)):
+                continue
+            sm = re.match(r"^\s*SUBID\s*:\s*(\d+)\b", lines[i + 1])
+            if not sm:
+                continue
+            lenspec = re.sub(r"\s+", " ", ln.split(":", 1)[1].strip())
+            code, attr, opt, why, mode = "", None, False, None, None
+            for ln2 in lines[i + 2:i + 40]:
+                if re.match(r"^\s*ATTR\s*:", ln2):
+                    mode, body = "A", ln2.split(":", 1)[1]
+                elif re.match(r"^\s*DATA\s*:", ln2):
+                    mode, body = "D", ln2.split(":", 1)[1]
+                elif mode == "D" and re.match(r"^\s+\[?\s*[A-Z][A-Za-z_]*\s+\S", ln2):
+                    body = ln2
+                else:
+                    if mode == "D" or (mode == "A" and ln2.strip() == ""):
+                        break
+                    continue
+                b = body.split("--")[0]
+                arr = "[]" in b or re.search(r"\w\[\w+\]", b) is not None
+                b = b.replace("[]", "")
+                if re.search(r"(^|\s)\[", b):
+                    opt = True
+                b = re.sub(r"(^|\s)\[", " ", b)
+                b = re.sub(r"\](\s|$)", " ", b).strip()
+                parts = b.split()
+                if not parts:
+                    continue
+                ty = parts[0]
+                if mode == "A":
+                    if ty not in ("B", "UB"):
+                        why = "ATTR の型 %s" % ty
+                    attr = TAD_TYPE.get(ty, "B")
+                    continue
+                if ty not in TAD_TYPE:
+                    why = "DATA の型 %s" % ty
+                    continue
+                if opt and "[" not in code:
+                    code += "["
+                c = TAD_TYPE[ty]
+                code += (c + "*") if arr else c
+            if attr is None:
+                why = why or "ATTR が無い"
+            if why:
+                bad.append((sec, ids[sec], int(sm.group(1)), why))
+            else:
+                out.append((sec, ids[sec], int(sm.group(1)), lenspec, attr + code))
+    return out, bad
+
+
+def tad_fld_mkn(work):
+    """TAD欄型 (識, 副): 欄の型の列の番地 (下位 48 ビット) と長さ (上位 16 ビット)。規定が無ければ 0。"""
+    rows, bad = tad_fields(work)
+    L = ["註 生成物 (python3 tools/spec_matrix.py tadfld <作業ディレクトリ>)。共有データ編 3.5・3.6 の付箋の欄の型を SUBID ごとに表にした。",
+         "註 型の列は先頭が ATTR (b = B・B = UB)、続いて DATA の欄 (b B h H w W。PNT は hh、RECT は hhhh、COLOR は W、UNITS は h、CHSIZE・SCALE・RATIO・TC は H)。",
+         "註 '[' から後は省略できる欄、型の後の '*' はデータ本体の終わりまでの配列。TAD欄読・TAD欄書 (btron/tad.mkn) が使う。要: btron/tad.mkn。",
+         "註 型を読めなかった規定 (%d 件) は表に入れない: %s。" % (len(bad), "、".join("%s %s %d (%s)" % b for b in bad) or "なし"), "",
+         "術曰「TAD欄型」 受「識」之無符六四 受「副」之無符六四 返 無符六四"]
+    for sec, tsid, sub, lenspec, code in rows:
+        L.append("    若 (「識」 等於 「%s」) 且 (「副」 等於 %d) 則" % (tsid, sub))
+        L.append("        險")
+        L.append("            歸 (長度(『%s』) 左移 48) 位或 轉〈無符六四〉(取址(『%s』))" % (code, code))
+        L.append("        終險")
+        L.append("    終若")
+    L.append("    歸 0")
+    L.append("終術")
+    L.append("")
+    return "\n".join(L)
+
+
 def tad_md(work):
     cat = tad_catalog(work)
     L = ["# BTRON3 TAD 付箋・図形セグメントの LEN 規定（生成物）", "",
@@ -582,13 +708,17 @@ if __name__ == "__main__":
         print(renote(work))
     elif cmd == "tadvec":
         print(tad_mkn(work))
+    elif cmd == "tadfld":
+        print(tad_fld_mkn(work))
     elif cmd == "tadcat":
         print(tad_md(work))
     elif cmd == "consts":
         print(consts_md(work))
     elif cmd == "ledger":
         print(ledger_md())
+    elif cmd == "sledger":
+        print(sledger_md())
     elif cmd == "shared":
         print(shared_md(work))
     else:
-        sys.exit("使い方: spec_matrix.py fetch|matrix|renote|tadvec|tadcat|consts|shared|ledger <作業ディレクトリ>")
+        sys.exit("使い方: spec_matrix.py fetch|matrix|renote|tadvec|tadfld|tadcat|consts|shared|ledger|sledger <作業ディレクトリ>")
