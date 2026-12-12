@@ -444,9 +444,9 @@
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
 | `ccre_par` | `PAID ccre_par(W wid, PARTS *parts)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` `EX_DNUM` | `EX_NOSPC` `EX_WID` `EX_DNUM` |  |
-| `ccre_tbx` | `PAID ccre_tbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_xbx` | `PAID ccre_xbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_nbx` | `PAID ccre_nbx(W wid, UW ty, RECT *r, UW fmt, W *val, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
+| `ccre_tbx` | `PAID ccre_tbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_xbx` | `PAID ccre_xbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_nbx` | `PAID ccre_nbx(W wid, UW ty, RECT *r, UW fmt, W *val, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_sbx` | `PAID ccre_sbx(W wid, UW ty, RECT *r, TC *fmt, W nfld, W *cv, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_asw` | `PAID ccre_asw(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
 | `ccre_msw` | `PAID ccre_msw(W wid, UW ty, RECT *r, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |

@@ -118,6 +118,11 @@
 
 【未対応】矢印キー・ドラッグでの選択・カーソルの点滅（TB・XB・NB）、点滅、パネルの所属、行程終了での自動削除（残りは §10）。
 
+【後の変更（#42、2026-12-12）】この節の記録・引数・表示の一部は次のとおり変わった（台帳 `btron3-ledger.md` が今の扱い）。
+- `ccre_par` の `PARTS` は原文 3.3.3 の各構造（ポインタは 8 B で自然な境界）。状態と属性は type の語に入れ、`atr`（PARTDISP、16 B）は type に `P_PARTDISP` があるときだけ各構造の後ろ（TB・XB・NB・AS・MS・WS・SS・PA・PM は +24、VL は +32、SB は +40）から読む。`copn_par`・`PARTS_ITEM` はこの形を 56 B まで写す。
+- 表示は表示属性（frpat・bgpat・chcol・misc）で描き、禁止状態は枠でなく下線、XB は斜線（入力状態で字に OR）、入りきらない字は横に送る。選択領域は反転でなく 1 ピクセルのちらつき枠で、`cidl_par` が点滅させる。XB は常に全体が選択領域。
+- `text` の先頭の `MC_STR`・`MC_ATTR` を読み、`MC_ATTR` の色を字に使う。NB の `fmt` は原文の SSSS SSSS TPxF DDDD で、T = 1（実数）は `EX_PAR`、値は W 全体、`L_UNDEF` は空白。
+
 ## 10. 実装の状況（第 4 弾: 残りの 6 種と `copn_par`）
 
 `ccre_sbx`・`ccre_pas`・`ccre_pms`・`ccre_sel`・`ccre_scr`・`ccre_vol`・`copn_par` の 7 関数を足し（計 33/33）、型は `SB_PARTS`・`PA_PARTS`・`PM_PARTS`・`WS_PARTS`・`SS_PARTS`・`VL_PARTS` を扱う（`描試` 10 項目を足して 31 項目）。`cget_val`・`cset_val`・`cget_dat`・`cset_dat`・`cact_par`・`cexe_par`・`ccre_par`・表示は型で分けた。`EX_DNUM`（0xFFFE0012）を `er.mkn` に足した。選び方は `parts.mkn` の第 4 弾の先頭にも記す。

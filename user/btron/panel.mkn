@@ -1,6 +1,6 @@
 註 BTRON3 OS 仕様編 第3章 3.4 パネルマネージャ (docs/compat/btron3-panel.md) の最小実装。要: btron/dp.mkn・btron/dpchr.mkn・btron/er.mkn・btron/evt.mkn・btron/wnd.mkn・btron/parts.mkn (PARTS_ITEM)・btron/menu.mkn (画面の退避を借りる)・btron/data.mkn (popn_pnl)・btron/clk.mkn (pdsp_tim の時刻)。
 註 実装するのは pcre_pnl・pdel_pnl・pget_gid・pact_pnl・pget_itm・pset_itm などと、項目 NULL・PTR・PICT・PAT・BMAP・TEXT (ATR_TEXT を含む)・PARTS (ACT_ITEM を重ねられる)。dnum の項目はデータマネージャ (data.mkn) から引く。
-註 【選択の記録: PARTS_ITEM】ptr は PARTS (ccre_par の引数と同じ 32 B)、dnum は PARTS_DATA (copn_par)。pcre_pnl がパネルの描画環境に属するパーツ (parts.mkn の所属 -gid) を作り、ID を記録の +96 に持つ。
+註 【選択の記録: PARTS_ITEM】ptr は PARTS (ccre_par の引数と同じ。56 B まで写す)、dnum は PARTS_DATA (copn_par)。pcre_pnl がパネルの描画環境に属するパーツ (parts.mkn の所属 -gid) を作り、ID を記録の +96 に持つ。
 註   座標はパネルの描画環境の座標 (パネルの左上が原点、pget_gid と同じ)。定義の長方形の左上を ir の左上へ動かす (原文)。pget_itm はパーツ ID を返す。pdel_pnl はパーツも削除する。
 註   defsw より小さい番号の PARTS_ITEM は EX_PAR (原文)。パーツを作れなければパネルも消してそのエラー。pset_itm はパーツを削除して新しい定義で作り直す。既定スイッチは太枠。
 註 【選択の記録: ボックス入力】pact_pnl は入力状態のボックス (TB・XB・NB のパーツの PARTS_ITEM、記録の +224) が無ければ最小番号のボックスにする。
@@ -31,7 +31,7 @@
 常「PAT_ITEM」之無符六四 為 3
 常「BMAP_ITEM」之無符六四 為 4
 常「ATR_TEXT」之無符六四 為 0x20
-常「板部写」之無符六四 為 0x4071D4A8   註 PARTS_ITEM の定義を ir の位置へ動かして写す作業 (40 B)
+常「板部写」之無符六四 為 0x4071D4A8   註 PARTS_ITEM の定義を ir の位置へ動かして写す作業 (56 B。0x4071D4F8 の前まで)
 常「板文写」之無符六四 為 0x4071D600   註 描く文字を窓の中へ写す作業 (TC 64 字。dnum のデータの本体は窓の外にある)
 常「TEXT_ITEM」之無符六四 為 6
 常「PARTS_ITEM」之無符六四 為 7
@@ -358,12 +358,12 @@
         歸 呼「copn_par」以(属, 番号, 「板矩」)
     終若
     設「定」之無符六四 為 呼「DP八読」以(個 加 24)
-    設「長」之無符六四 為 32
-    若 呼「DP窓内」以(定, 40) 不等 0 則
-        置「長」為 40
+    設「長」之無符六四 為 24
+    若 呼「DP窓内」以(定, 56) 不等 0 則
+        置「長」為 56
     終若
     設「巡」之無符六四 為 0
-    當 巡 小於 40 則
+    當 巡 小於 56 則
         設「字」之無符六四 為 0
         若 巡 小於 長 則
             置「字」為 呼「DPバ読」以(定 加 巡)
