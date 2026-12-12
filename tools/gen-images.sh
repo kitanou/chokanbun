@@ -18,7 +18,14 @@ n=$#
         name="${kv%%=*}"; file="${kv#*=}"
         len="$(wc -c <"$file" | tr -d ' ')"
         nlen="$(printf '%s' "$name" | wc -c | tr -d ' ')"
-        echo "    .quad image_name_$i, $nlen, image_data_$i, $len"
+        # 同じ漢像ファイルは 1 つだけ埋め込み、名前の項はそれを指す (最初に出た項の番号の image_data)。
+        j=0; first=$i
+        for kv2 in "$@"; do
+            if [ "$j" -ge "$i" ]; then break; fi
+            if [ "${kv2#*=}" = "$file" ]; then first=$j; break; fi
+            j=$((j + 1))
+        done
+        echo "    .quad image_name_$i, $nlen, image_data_$first, $len"
         i=$((i + 1))
     done
     i=0
@@ -40,9 +47,17 @@ for ch in sys.argv[1][:20]:
 cs += [0] * (20 - len(cs))
 print(",".join(str(c) for c in cs))
 ' "$name")"
-        echo "image_data_$i:"
-        echo "    .incbin \"$abs\""
-        echo '    .balign 8'
+        j=0; dup=0
+        for kv2 in "$@"; do
+            if [ "$j" -ge "$i" ]; then break; fi
+            if [ "${kv2#*=}" = "$file" ]; then dup=1; break; fi
+            j=$((j + 1))
+        done
+        if [ "$dup" -eq 0 ]; then
+            echo "image_data_$i:"
+            echo "    .incbin \"$abs\""
+            echo '    .balign 8'
+        fi
         i=$((i + 1))
     done
     echo '    .text'
