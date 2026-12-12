@@ -122,19 +122,19 @@
 - `ccre_par` の `PARTS` は原文 3.3.3 の各構造（ポインタは 8 B で自然な境界）。状態と属性は type の語に入れ、`atr`（PARTDISP、16 B）は type に `P_PARTDISP` があるときだけ各構造の後ろ（TB・XB・NB・AS・MS・WS・SS・PA・PM は +24、VL は +32、SB は +40）から読む。`copn_par`・`PARTS_ITEM` はこの形を 56 B まで写す。
 - 表示は表示属性（frpat・bgpat・chcol・misc）で描き、禁止状態は枠でなく下線、XB は斜線（入力状態で字に OR）、入りきらない字は横に送る。選択領域は反転でなく 1 ピクセルのちらつき枠で、`cidl_par` が点滅させる。XB は常に全体が選択領域。
 - `text` の先頭の `MC_STR`・`MC_ATTR` を読み、`MC_ATTR` の色を字に使う。NB の `fmt` は原文の SSSS SSSS TPxF DDDD で、T = 1（実数）は `EX_PAR`、値は W 全体、`L_UNDEF` は空白。
-- SB（`ccre_sbx`）は原文 3.3.2.4 の fmt（先頭の属性コード・整数フィールド指定と Z/A・項目フィールド指定と候補項目リスト・固定文字列）で 16 欄まで。欄の値は `部表` + 0x9000 に置く。ボックスとして入力状態を持ち、押した点に最も近い欄を選び、後端の操作ボックスの ▲▼・数字・[一字消]・[タブ] で変える。
+- SB（`ccre_sbx`）は原文 3.3.2.4 の fmt（先頭の属性コード・整数フィールド指定と Z/A・項目フィールド指定と候補項目リスト・固定文字列）で 16 欄まで。欄の値は `部表` + 0x9000 に置く。ボックスとして入力状態を持ち、押した点に最も近い欄を選び、後端の操作ボックスの ▲▼・数字・[一字消]・[タブ] で変える。パネルでもボックスとして扱う。項目データの図形（MC_FIG）と、押し続けての連続の変化・[変換]・[逆変換] はまだ。
 
 ## 10. 実装の状況（第 4 弾: 残りの 6 種と `copn_par`）
 
 `ccre_sbx`・`ccre_pas`・`ccre_pms`・`ccre_sel`・`ccre_scr`・`ccre_vol`・`copn_par` の 7 関数を足し（計 33/33）、型は `SB_PARTS`・`PA_PARTS`・`PM_PARTS`・`WS_PARTS`・`SS_PARTS`・`VL_PARTS` を扱う（`描試` 10 項目を足して 31 項目）。`cget_val`・`cset_val`・`cget_dat`・`cset_dat`・`cact_par`・`cexe_par`・`ccre_par`・表示は型で分けた。`EX_DNUM`（0xFFFE0012）を `er.mkn` に足した。選び方は `parts.mkn` の第 4 弾の先頭にも記す。
 
 - **引数**（公開の `ccre_*` は原文の原型 `(wid, ty, r, …, PARTDISP *atr)`。`ty` の型ビットは無視、`atr` は NULL か 16 B の領域、`ccre_vol` の `val` は `W[4]`。内部の `部作*` は属性の語を受ける）。`ccre_sbx(wid, r, fmt, nfld, cv, atr)`・`ccre_pas(wid, r, cv, onpat, offpat, atr)`・`ccre_pms(wid, r, onpat, atr)`・`ccre_sel`・`ccre_scr(wid, r, cv, items, atr)`・`ccre_vol(wid, r, clo, chi, lo, hi, atr)`。`items` は TC の列で、項目ごとに NUL、最後に空の項目（127 字・32 項目まで）。WS・SS の `cv` は原文どおり 1 起点で、0 は選んでいない（`P_NOSEL` のときだけ）。VL の lo・hi・clo・chi は大小を問わない（clo・chi が lo と hi の間にあり、lo ≠ hi）。`ccre_par` の `PARTS` は +12・+16・+20・+24（atr）・+28 を型ごとに使い、SB は +32 に `cv` の番地を持つ 40 B。
-- **SB の `fmt`**: 数値欄は 0x0C00 + 桁数（1〜9）の後に最小・最大（0〜65535）、項目欄は 0x0800 + 選択肢の数（1〜16）の後に選択肢（NUL 終わり）、終わりは 0。欄は 8 まで。
+- **SB の `fmt`**: 数値欄は 0x0C00 + 桁数（1〜9）の後に最小・最大（0〜65535）、項目欄は 0x0800 + 選択肢の数（1〜16）の後に選択肢（NUL 終わり）、終わりは 0。欄は 8 まで。（【後の変更】今は原文 3.3.2.4 の形。下の「後の変更」の SB の項を見よ）
 - **表示と操作**: WS・SS は 12 ピクセルごとの行で、選んだ行が白黒反転。VL は `P_HALIGN` で横、無ければ縦で、clo〜chi を帯にする。SB は欄を空白 1 字で区切る。PA・PM は `BMAP_DATA` が無いので、onpat か offpat が 0 でなければ中に小さな四角を描く。離したのが矩形の中なら、WS・SS は行の選択（`P_NOSEL` で再クリックすると解除）、VL は近い方の端を動かす（clo = chi なら両方）、SB は押した欄を 1 つ進める（最大の次は最小、選択肢は一巡）、PA は反転。値が変わると `P_CHANGE`。
 - **値・定義**: `cget_val` は SB が欄の値、WS が番号、SS が [番号, 見える行数, 先頭番号]（番号は 1 起点）、MS・PM が 0、VL が clo・chi・lo・hi。`cset_val` は範囲を検査し、SS は見える所へスクロール。`cget_dat` は PA・PM が onpat・offpat、他は項目数・欄数・`patnum`。`cset_dat` は PA・PM が 2 語の番地、VL が `patnum`、SB・WS・SS は `EX_PAR`。
 - **`copn_par`**: データマネージャ（3.6、`data.mkn`）の `PARTS_DATA` の dnum 番から `ccre_par` と同じ手順で登録する（`pos` で左上を動かす。無ければ `EX_DNUM`、32 B 未満は `EX_PAR`）。
 
-【未対応】`P_NUMBER`（SS の番号付け）、SB のキー操作・数値欄の直接入力、VL のドラッグ・縦横の向きの検証、ピクトグラムの絵、矢印キー・ドラッグ選択・カーソルの点滅、点滅、パネルの所属、行程終了での自動削除。
+【未対応】`P_NUMBER`（SS の番号付け）、SB のキー操作・数値欄の直接入力（【後の変更】入れた）、VL のドラッグ・縦横の向きの検証、ピクトグラムの絵、矢印キー・ドラッグ選択・カーソルの点滅、点滅、パネルの所属、行程終了での自動削除。
 
 ## 原文との照合（2026-11-30、#42）
 
