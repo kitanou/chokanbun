@@ -443,7 +443,7 @@
 
 | 関数 | 原型 | 実装 | 引数 | 試験 | 原文のエラー | 本体に現れないエラー | 注記 |
 |---|---|---|---|---|---|---|---|
-| `ccre_par` | `PAID ccre_par(W wid, PARTS *parts)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` `EX_DNUM` | `EX_NOSPC` `EX_WID` `EX_DNUM` |  |
+| `ccre_par` | `PAID ccre_par(W wid, PARTS *parts)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_NOSPC` `EX_PAR` `EX_WID` `EX_DNUM` | `EX_NOSPC` `EX_WID` `EX_DNUM` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_tbx` | `PAID ccre_tbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_xbx` | `PAID ccre_xbx(W wid, UW ty, RECT *r, W txsize, TC *text, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_nbx` | `PAID ccre_nbx(W wid, UW ty, RECT *r, UW fmt, W *val, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
@@ -452,9 +452,9 @@
 | `ccre_msw` | `PAID ccre_msw(W wid, UW ty, RECT *r, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_pas` | `PAID ccre_pas(W wid, UW ty, RECT *r, W cv, W onp, W offp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `ccre_pms` | `PAID ccre_pms(W wid, UW ty, RECT *r, W onp, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `ccre_sel` | `PAID ccre_sel(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_scr` | `PAID ccre_scr(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
-| `ccre_vol` | `PAID ccre_vol(W wid, UW ty, RECT *r, W *val, W patnum, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  |  |
+| `ccre_sel` | `PAID ccre_sel(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_scr` | `PAID ccre_scr(W wid, UW ty, RECT *r, W cv, TC *name, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
+| `ccre_vol` | `PAID ccre_vol(W wid, UW ty, RECT *r, W *val, W patnum, PARTDISP *atr)` | `parts.mkn` | ○ | あり | — |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `copn_par` | `PAID copn_par(W wid, W dnum, PNT *pos)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_DNUM` `EX_NOSPC` `EX_PAR` `EX_WID` | `EX_NOSPC` `EX_PAR` | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `cdel_par` | `ERR cdel_par(W pid, W opt)` | `parts.mkn` | ○ | あり | `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cdel_pwd` | `ERR cdel_pwd(W wid, W opt)` | `parts.mkn` | ○ | あり | `EX_WID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -462,7 +462,7 @@
 | `cdsp_pwd` | `ERR cdsp_pwd(W wid, RECT *r, UW vis)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_WID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cchk_par` | `W cchk_par(W pid, PNT pos)` | `parts.mkn` | ○ | あり | `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cfnd_par` | `W cfnd_par(W wid, PNT pos, W *pid)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_WID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
-| `cact_par` | `W cact_par(W pid, WEVENT *ev)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  |  |
+| `cact_par` | `W cact_par(W pid, WEVENT *ev)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 | `cget_val` | `W cget_val(W pid, W size, W *value)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cset_val` | `W cset_val(W pid, W size, W *value)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PAR` `EX_PID` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cget_dat` | `ERR cget_dat(W pid, W *par)` | `parts.mkn` | ○ | あり | — |  | **適合確認済**（[台帳](btron3-ledger.md)） |
@@ -475,7 +475,7 @@
 | `cchg_par` | `ERR cchg_par(W pid, UW cmd)` | `parts.mkn` | ○ | あり | `EX_PAR` `EX_PID` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cchg_pwd` | `ERR cchg_pwd(W wid, UW cmd)` | `parts.mkn` | ○ | あり | `EX_PAR` `EX_WID` | `EX_PAR` | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `cidl_par` | `ERR cidl_par(W wid, PNT *pos)` | `parts.mkn` | ○ | なし | `EX_ADR` `EX_WID` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
-| `cexe_par` | `W cexe_par(W pid, WEVENT *ev)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  |  |
+| `cexe_par` | `W cexe_par(W pid, WEVENT *ev)` | `parts.mkn` | ○ | あり | `EX_ADR` `EX_PID` |  | **差を認めて確認済**（[台帳](btron3-ledger.md)） |
 
 ## 3.4 パネルマネージャ（12 関数）
 
@@ -664,3 +664,4 @@
 | `rlst_prn` | `WERR rlst_prn(PR_INFO *info, W cnt)` | `prn.mkn` | ○ | あり | `EX_ADR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rget_cnf` | `WERR rget_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_NOEXS` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
 | `rset_cnf` | `ERR rset_cnf(TC *prname, PR_CONF *cnf)` | `prn.mkn` | ○ | あり | `EX_ADR` `EX_LIMIT` `EX_EXS` `EX_NOEXS` `EX_PAR` |  | **適合確認済**（[台帳](btron3-ledger.md)） |
+
