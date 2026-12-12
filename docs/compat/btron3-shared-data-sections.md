@@ -3,8 +3,8 @@
 > 親Issue: [#42](https://github.com/kitanou/chokanbun/issues/42)。`python3 tools/spec_matrix.py shared <作業ディレクトリ>` で生成（原文の取得は `fetch`）。
 > 原文の本文は転載せず、節番号・表題・`#define` 名・構造体名だけを記録する。要求の要約は [btron3-shared-data.md](btron3-shared-data.md)。
 
-- 状態の判定は `tools/spec_matrix.py` の `SHARED_STATUS`（節番号の前置きで割り当てる。人が決める）。**「適合確認済み」は 0 件**。
-- 節の数: 68（実装済・未検証 4、未実装 19、部分適合 45）。
+- 状態の判定は、[共有データ編の台帳](btron3-shared-ledger.md)にその節の行があり、すべて確認済ならその状態（適合確認済・差を認めて確認済）。無ければ `tools/spec_matrix.py` の `SHARED_STATUS`（節番号の前置きで割り当てる。人が決める）。
+- 節の数: 68（実装済・未検証 4、差を認めて確認済 1、未実装 19、部分適合 44）。
 - 実装の列は `user/btron/` の関連ファイル。節の中の個々の欄・セグメントの配置は、`tad.mkn` が解釈していないものを含む。
 
 | 編章 | 節 | 表題 | `#define` 名 | 構造体名 | 関連する実装 | 状態 |
@@ -42,7 +42,7 @@
 | tad1 | 3.4.8 | 指定付箋セグメント | — | — | tad.mkn | 部分適合 |
 | tad2 | 3.5 | 文章付箋セグメント | — | — | tad.mkn・tadvec.mkn | 部分適合 |
 | tad2 | 3.5.1 | 概要 | — | — | tad.mkn・tadvec.mkn | 部分適合 |
-| tad2 | 3.5.2 | 文章ページ割付け指定付箋 | — | — | tad.mkn・tadvec.mkn | 部分適合 |
+| tad2 | 3.5.2 | 文章ページ割付け指定付箋 | — | — | tad.mkn・tadfld.mkn | 差を認めて確認済 |
 | tad2 | 3.5.3 | 行書式指定付箋 | — | — | tad.mkn・tadvec.mkn | 部分適合 |
 | tad2 | 3.5.4 | 文字指定付箋 | — | — | tad.mkn・tadvec.mkn | 部分適合 |
 | tad2 | 3.5.5 | 特殊文字指定付箋 | — | — | tad.mkn・tadvec.mkn | 部分適合 |
